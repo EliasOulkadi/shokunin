@@ -24,7 +24,18 @@
   let sample = 0, selected = 0, visible = false, draw, frame = 0, last = 0;
   let pan = 0, tilt = 0, yaw = 0, pitch = 0, current = 0, target = 0;
 
+  // Only selection changes start a sweep. A new selection interrupts the old one.
+  let startTime = -Infinity, source = points[0], phase = 1;
   function choose(index, rank) {
+    if (visible && draw && !reduced.matches && (index !== sample || rank !== selected)) {
+      const previous = points[selected];
+      source = rank === selected ? [0, .93] : [
+        lerp(source[0], previous[0], smooth(phase)),
+        lerp(source[1], previous[1], smooth(phase))
+      ];
+      startTime = performance.now();
+      phase = 0;
+    }
     sample = index;
     selected = rank;
     const ids = samples[index].dataset.ids.split(',');
@@ -108,6 +119,7 @@
   function renderer() {
     const gl = canvas.getContext('webgl', {alpha:true, antialias:false, powerPreference:'low-power'});
     if (!gl) return null;
+    const derivatives = gl.getExtension('OES_standard_derivatives');
     const program = gl.createProgram();
     function attach(type,source) {
       const shader = gl.createShader(type);
@@ -123,7 +135,10 @@
       uniform vec3 lens;
       uniform vec3 focus;
       varying vec3 tint;
+      varying vec3 surface;
+      uniform mediump vec4 sweep;
       void main() {
+        surface=pos;
         float x = dot(pos.xz, camera.xy);
         float depth = dot(pos.xz, vec2(-camera.y,camera.x));
         float zoom = lens.x/(1.-.19*depth);
@@ -133,19 +148,41 @@
         float fade = 1.-smoothstep(.72,1.35,length(pos.xz));
         fade *= 1.-smoothstep(.27,.615,y);
         float hot = 1.-smoothstep(.012,.115,length(pos.xz-focus.xy));
+        // Follow the ridge in model space so the pulse stays attached during a turn.
+        float distanceToPulse = length(pos.xz-sweep.xy);
+        float beam = exp(-distanceToPulse*distanceToPulse*75.) * sweep.z;
+        hot = max(hot,beam);
         float light = .08+.69*slope+.49*pos.y;
-        float tone = fade*light*(.71+.46*detail.y);
-        gl_PointSize = max(1.,lens.z*(.66+.77*slope+.45*detail.y+.24*pos.y)*zoom);
+        float tone = fade*light*(.71+.46*detail.y)*(1.-sweep.w*.3)+beam*.42;
+        gl_PointSize = max(1.,lens.z*(.66+.77*slope+.45*detail.y+.24*pos.y+.57*beam)*zoom);
         tint = vec3(tone, hot, fade);
       }`);
-    attach(gl.FRAGMENT_SHADER, `
+    const gradient = derivatives ? 'max(.002, fwidth(surface.y))' : '.007';
+    attach(gl.FRAGMENT_SHADER, `${derivatives ? '#extension GL_OES_standard_derivatives : enable' : ''}
       precision mediump float;
       uniform float dark;
+      uniform float solid;
+      uniform mediump vec4 sweep;
+      varying vec3 surface;
       varying vec3 tint;
       void main() {
         float dotAlpha = 1.-smoothstep(.27,.5,length(gl_PointCoord-.5));
         vec3 ink = mix(vec3(.08,.09,.11),vec3(.97,.975,1.),dark);
         vec3 accent = mix(vec3(.62,.16,.03),vec3(1.,.345,.145),dark);
+        if (solid > .5) {
+          // Intersect the actual triangles with horizontal planes. Antialias
+          // the lines in screen space as the camera rises above the terrain.
+          float width = min(.016,${gradient});
+          float offset = abs(fract(surface.y*16.+.5)-.5)/16.;
+          float contour = 1.-smoothstep(.0,width*1.35,offset);
+          float reveal = smoothstep(.015,.34,sweep.w+surface.y*.23);
+          float intensity = reveal*tint.z*(.13+.38*sweep.w)*smoothstep(.012,.13,surface.y);
+          float distanceToPulse = length(surface.xz-sweep.xy);
+          float pulse = exp(-distanceToPulse*distanceToPulse*52.)*sweep.z;
+          float a = min(1.,contour*intensity + pulse*(.15+.52*contour));
+          gl_FragColor = vec4(mix(ink,accent,max(pulse,tint.y*.86))*a,a);
+          return;
+        }
         float a = min(1.,tint.x+tint.y*.5)*dotAlpha;
         gl_FragColor = vec4(mix(ink,accent,tint.y)*a,a);
       }`);
@@ -166,23 +203,28 @@
       gl.vertexAttribPointer(loc,count,gl.FLOAT,false,20,offset);
     }
     const [camera,lens,focus,dark] = ['camera','lens','focus','dark'].map(name=>gl.getUniformLocation(program,name));
+    const solid = gl.getUniformLocation(program, 'solid');
+    const sweep = gl.getUniformLocation(program, 'sweep');
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
-    return (view,scale,shift) => {
+    return (view,scale,shift,t) => {
       const night = document.documentElement.dataset.theme === 'dark';
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.uniform4fv(camera,view);
       gl.uniform3f(lens,scale,shift,canvas.width/size*.62);
-      gl.uniform3fv(focus,points[selected]);
+      const peak = points[selected], u = smooth(phase);
+      gl.uniform3fv(focus,peak);
+      gl.uniform4f(sweep,lerp(source[0],peak[0],u),lerp(source[1],peak[1],u),min(1,phase*9,(1-phase)*4),t);
       gl.uniform1f(dark,night ? 1 : 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      // The first pass hides samples behind nearer ridges.
-      gl.colorMask(false,false,false,false);
+      // Write the nearest surface and its contour lines before the point cloud.
+      gl.disable(gl.BLEND);
+      gl.uniform1f(solid,1);
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.polygonOffset(1.3,1);
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
       gl.disable(gl.POLYGON_OFFSET_FILL);
-      gl.colorMask(true,true,true,true);
+      gl.uniform1f(solid,0);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
@@ -202,7 +244,7 @@
       peaks[i].style.left = (50+50*(x*ca+z*sa)*zoom)+'%';
       peaks[i].style.top = (50+75*(shift+(depth*se-h*ce)*zoom))+'%';
     });
-    if(draw) draw([ca,sa,se,ce],scale,shift);
+    if(draw) draw([ca,sa,se,ce],scale,shift,t);
   }
 
   function paint(now) {
@@ -215,9 +257,10 @@
     yaw += (dest-yaw)*factor;
     pitch += (tilt-pitch)*factor;
     const still = reduced.matches || !draw;
+    phase = still ? 1 : clamp((now-startTime)/820);
     project(still ? 0 : smooth(current),still ? 0 : yaw,still ? 0 : pitch);
     if(draw) stage.classList.add('rendered');
-    if(!still && abs(current-target)+abs(dest-yaw)+abs(tilt-pitch)>.0005) schedule();
+    if(!still && (phase<1 || abs(current-target)+abs(dest-yaw)+abs(tilt-pitch)>.0005)) schedule();
   }
   function schedule() {
     if(!frame && visible && !document.hidden) frame=requestAnimationFrame(paint);
@@ -265,7 +308,10 @@
   window.addEventListener('resize',resize);
   document.addEventListener('visibilitychange',schedule);
   document.addEventListener('themechange',schedule);
-  reduced.addEventListener('change',resize);
+  reduced.addEventListener('change',()=>{
+    startTime=-Infinity;
+    resize();
+  });
   if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
   if('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{
