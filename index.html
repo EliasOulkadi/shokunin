@@ -32,6 +32,16 @@
 <style>
   #studio { padding-bottom: clamp(32px, 3.2vw, 56px) }
   #studio-preview { margin: 0 var(--pad) clamp(36px, 5vw, 96px) }
+  #studio-preview .studio-window { position: relative; border-radius: 12px; box-shadow: 0 -12px 88px -32px color-mix(in srgb, var(--ink) 9%, transparent) }
+  @media (hover: hover) and (pointer: fine) and (min-width: 971px) {
+    #studio-preview .studio-window::after {
+      content: ""; position: absolute; inset: 72% -1px -1px; pointer-events: none;
+      background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--paper) 48%, transparent) 48%, var(--paper) 99%);
+      transition: opacity .32s var(--ease);
+    }
+    #studio-preview .studio-window:is(:hover, :focus-within, .engaged)::after { opacity: 0 }
+  }
+  @media (prefers-reduced-motion: reduce) { #studio-preview .studio-window::after { transition: none } }
   #studio-preview iframe { display: block; width: 100%; height: clamp(760px, 56vw, 1080px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
   #studio-preview iframe:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0 }
   #studio-preview figcaption { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted) }
@@ -236,9 +246,11 @@ memory_forget</pre>
   </div>
 </section>
 <figure id="studio-preview">
-  <iframe src="./studio-security.html" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
+  <div class="studio-window">
+    <iframe src="./studio-security.html" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
+  </div>
   <figcaption class="fine">
-    <span>Security · Interactive concept with simulated data</span>
+    <span>Security · Concept preview with simulated data</span>
     <a class="text" href="./studio-security.html" target="_blank" rel="noopener">Open full screen ↗</a>
   </figcaption>
 </figure>
@@ -246,6 +258,14 @@ memory_forget</pre>
   (() => {
     const frame = document.querySelector('#studio-preview iframe');
     const link = document.querySelector('#studio-preview a');
+    frame.addEventListener('load', () => {
+      const reveal = () => frame.parentElement.classList.add('engaged');
+      let preview;
+      try { preview = frame.contentDocument; } catch { return; }
+      preview?.addEventListener('focusin', reveal, { once: true });
+      preview?.addEventListener('pointerdown', reveal, { once: true });
+      preview?.addEventListener('keydown', reveal, { once: true });
+    });
     if (!document.fullscreenEnabled || !frame.requestFullscreen) {
       link.textContent = 'Open preview in a new tab ↗';
       return;
