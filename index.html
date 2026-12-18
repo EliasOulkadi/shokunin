@@ -32,7 +32,17 @@
 <style>
   #studio { padding-bottom: clamp(32px, 3.2vw, 56px) }
   #studio-preview { margin: 0 var(--pad) clamp(36px, 5vw, 96px) }
-  #studio-preview .studio-window { position: relative; border-radius: 12px; box-shadow: 0 -12px 88px -32px color-mix(in srgb, var(--ink) 9%, transparent) }
+  #studio-preview .studio-window { position: relative; isolation: isolate; border-radius: 12px; box-shadow: 0 8px 48px -16px color-mix(in srgb, var(--ink) 9%, transparent) }
+  [data-theme="dark"] #studio-preview .studio-window::before {
+    content: ""; pointer-events: none; position: absolute; z-index: 0;
+    top: -18px; left: 8%; right: 8%; height: 48px; border-radius: 50%;
+    background: rgb(245 244 237 / 18%); filter: blur(36px);
+  }
+  [data-theme="dark"] #studio-preview .studio-window {
+    box-shadow: 0 -14px 80px -24px color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  [data-theme="dark"] #studio-preview iframe { border-top-color: color-mix(in srgb, var(--ink) 35%, var(--paper)) }
+  @media (max-width: 970px) { [data-theme="dark"] #studio-preview .studio-window::before { top: -8px; height: 24px; filter: blur(22px) } }
   @media (hover: hover) and (pointer: fine) and (min-width: 971px) {
     #studio-preview .studio-window::after {
       content: ""; position: absolute; inset: 72% -1px -1px; pointer-events: none;
@@ -42,10 +52,23 @@
     #studio-preview .studio-window:is(:hover, :focus-within, .engaged)::after { opacity: 0 }
   }
   @media (prefers-reduced-motion: reduce) { #studio-preview .studio-window::after { transition: none } }
-  #studio-preview iframe { display: block; width: 100%; height: clamp(760px, 56vw, 1080px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
+  #studio-preview iframe { position: relative; display: block; width: 100%; height: clamp(760px, 56vw, 1080px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
   #studio-preview iframe:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0 }
-  #studio-preview figcaption { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted) }
-  #studio-preview .text { margin: 0; text-underline-offset: 3px }
+  #studio-preview figcaption { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; color: var(--muted) }
+  #studio-preview .cooking { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); font-size: 16px; font-weight: 480; letter-spacing: -.02em }
+  #studio-preview .cooking svg { color: var(--signal); overflow: visible }
+  @media (prefers-reduced-motion: no-preference) {
+    #studio-preview .steam { animation: studio-steam 2.4s ease-in-out infinite }
+    #studio-preview .steam:nth-child(2) { animation-delay: -.8s }
+    #studio-preview .steam:nth-child(3) { animation-delay: -1.6s }
+    @keyframes studio-steam { 0%, 100% { opacity: .6; transform: translateY(1px) } 50% { opacity: 1; transform: translateY(-1px) } }
+  }
+  @media (max-width: 860px) {
+    #studio-preview figcaption { grid-template-columns: 1fr auto }
+    #studio-preview .cooking { grid-column: 1 / -1; grid-row: 1; justify-self: center; margin-block: 4px }
+    #studio-preview figcaption > span:first-child, #studio-preview figcaption .text { font-size: 12px }
+  }
+  #studio-preview .text { justify-self: end; margin: 0; text-underline-offset: 3px }
   @media (max-width: 970px) {
     #studio-preview { margin-inline: 12px }
     #studio-preview iframe { height: min(840px, 86svh) }
@@ -251,6 +274,13 @@ memory_forget</pre>
   </div>
   <figcaption class="fine">
     <span>Security · Concept preview with simulated data</span>
+    <span class="cooking">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="steam" d="M7.5 9c2-2-2-3 0-5"/><path class="steam" d="M12 9c2.6-2.5-2.6-4 0-7"/><path class="steam" d="M16.5 9c2-2-2-3 0-5"/>
+        <path d="M2.5 12h19c-.8 4.5-4.3 7.5-9.5 7.5s-8.7-3-9.5-7.5ZM8.5 21h7"/>
+      </svg>
+      We are cooking...
+    </span>
     <a class="text" href="./studio-security.html" target="_blank" rel="noopener">Open full screen ↗</a>
   </figcaption>
 </figure>
