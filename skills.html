@@ -6,7 +6,7 @@
 <title>Shokunin — 62 Skills Browser</title>
 <meta name="description" content="Browse all 62 skills in the Shokunin ecosystem.">
 <meta name="theme-color" content="#f5f4ed">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Shokunin — 62 Skills Browser">
 <meta property="og:description" content="Browse all 62 skills in the Shokunin ecosystem for AI coding agents.">
 <meta property="og:type" content="website">
@@ -15,173 +15,57 @@
 <meta name="twitter:title" content="Shokunin — 62 Skills Browser">
 <meta name="twitter:description" content="Browse all 62 skills in the Shokunin ecosystem for AI coding agents.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%231B365D%22>職</text></svg>">
-<style>
-  :root {
-    --parchment: #f5f4ed;
-    --ivory: #faf9f5;
-    --ink-blue: #1B365D;
-    --ink-light: #2D5A8A;
-    --ink-tag: #E4ECF5;
-    --near-black: #141413;
-    --dark-warm: #3d3d3a;
-    --stone: #6b6a64;
-    --border: #e8e6dc;
-    --max-width: 900px;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --serif: Charter, Georgia, Palatino, "Times New Roman", serif;
-    --mono: "JetBrains Mono", "SF Mono", "Fira Code", Consolas, Monaco, monospace;
-  }
-
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; background: var(--parchment); overflow-x: hidden; }
-  body {
-    background: var(--parchment);
-    color: var(--near-black);
-    font-family: var(--serif);
-    font-size: clamp(16px, 1.1vw, 18px);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    max-width: 100vw;
-  }
-  body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
-
-  pre, code { font-family: var(--mono); }
-  a { color: var(--ink-blue); text-decoration: none; transition: opacity 150ms ease; }
-  a:hover { opacity: 0.7; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink-blue); outline-offset: 2px; border-radius: 2px; }
-
-  h1 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.02em; font-weight: 500; line-height: 1.1; }
-  h2 { font-size: clamp(20px, 2.5vw, 28px); font-weight: 500; letter-spacing: -0.01em; }
-  h3 { font-size: 16px; font-weight: 500; }
-
-  /* Nav */
-  .nav { display: flex; align-items: center; justify-content: space-between; max-width: var(--max-width); margin: 0 auto; padding: 24px; }
-  .nav-logo { font-size: 20px; font-weight: 500; color: var(--near-black); }
-  .nav-link { font-size: 15px; color: var(--stone); }
-  .nav-link::before { content: '← '; }
-
-  /* Hero */
-  .hero { padding: clamp(60px, 12vh, 120px) 24px clamp(40px, 6vh, 60px); max-width: var(--max-width); margin: 0 auto; }
-  .hero h1 { margin-bottom: 8px; }
-  .hero p { font-size: clamp(17px, 1.3vw, 20px); color: var(--dark-warm); max-width: 540px; line-height: 1.5; margin-bottom: 32px; }
-
-  /* Search */
-  .search-wrap { position: relative; max-width: 480px; }
-  .search-input {
-    width: 100%; padding: 12px 16px 12px 44px;
-    background: var(--ivory); border: 1px solid var(--border);
-    border-radius: 6px; font-family: var(--serif); font-size: 16px;
-    color: var(--near-black); outline: none; transition: border-color 200ms ease;
-  }
-  .search-input:focus { border-color: var(--ink-blue); }
-  .search-input::placeholder { color: var(--stone); }
-  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--stone); font-size: 16px; pointer-events: none; }
-  .no-results { display: none; color: var(--stone); font-size: 15px; margin-top: 12px; font-style: italic; }
-
-  /* Domain sections */
-  .section { max-width: var(--max-width); margin: 0 auto; padding: 0 24px clamp(80px, 12vh, 120px); }
-  .domain { margin-bottom: clamp(48px, 8vh, 80px); }
-  .domain-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-  .domain-count { font-size: 13px; color: var(--stone); }
-  .skills-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-
-  /* Skill cards */
-  .skill-card { background: var(--ivory); }
-  .skill-trigger {
-    width: 100%; display: flex; flex-direction: column; gap: 6px;
-    padding: 20px 24px; border: none; background: none;
-    font-family: var(--serif); text-align: left; cursor: pointer;
-    color: var(--near-black); transition: background 200ms ease;
-    min-height: 44px;
-  }
-  .skill-trigger:hover { background: #f0efe8; }
-  .skill-arrow { font-family: var(--mono); font-size: 14px; color: var(--stone); transition: transform 200ms var(--ease-out); display: inline-block; }
-  .skill-card[aria-expanded="true"] .skill-arrow { transform: rotate(45deg); }
-  .skill-name { font-size: 16px; color: var(--ink-blue); display: inline; }
-  .skill-lines { font-size: 12px; color: var(--stone); margin-left: 8px; }
-  .skill-desc { font-size: 14px; color: var(--dark-warm); line-height: 1.5; }
-  .skip-link { position: absolute; top: -100%; left: 16px; background: var(--ink-blue); color: #fff; padding: 8px 16px; border-radius: 4px; z-index: 100000; font-size: 14px; font-family: var(--serif); }
-  .skip-link:focus { top: 8px; }
-  html { transition: background-color 0.4s ease; }
-  body, body::after { transition: background-color 0.4s ease, color 0.3s ease; }
-  .skill-body { padding: 0 24px; overflow: hidden; }
-  .skill-closed { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease, padding 0.3s ease; }
-  .skill-body:not(.skill-closed) { max-height: 50vh; opacity: 1; padding: 0 24px 24px; transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease 0.1s; overflow-y: auto; }
-  .skill-content { font-size: 12px; line-height: 1.6; color: var(--dark-warm); white-space: pre-wrap; max-height: 50vh; overflow-y: auto; background: #fafaf8; padding: 16px; border-radius: 4px; border: 1px solid var(--border); }
-
-  /* Footer */
-  .footer { text-align: center; padding: 40px 24px 60px; color: var(--stone); font-size: 14px; }
-  .footer a { color: var(--stone); }
-  .footer span { opacity: 0.5; margin: 0 8px; }
-
-  /* Reveal on scroll */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); will-change: transform, opacity; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .skill-card { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1); transform-style: preserve-3d; }
-    .skill-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(27,54,93,0.08); }
-  }
-  @media (max-width: 640px) {
-    .nav { padding: 16px; }
-    .hero { padding: clamp(40px, 8vh, 80px) 16px clamp(24px, 4vh, 40px); }
-    .hero h1 { font-size: clamp(32px, 8vw, 48px); }
-    .hero p { font-size: clamp(15px, 3vw, 18px); }
-    .search-wrap { min-width: 100% !important; }
-    .search-input { font-size: 15px; padding: 10px 14px 10px 40px; }
-    code { font-size: 11px; white-space: normal; word-break: break-all; }
-    .skill-trigger { padding: 14px 16px; }
-    .skill-body:not(.skill-closed) { padding: 0 16px 16px; }
-    .skill-content { font-size: 11px; padding: 12px; }
-    .domain { margin-bottom: 40px; }
-    .domain-title { font-size: clamp(18px, 5vw, 24px); }
-    .domain-count { font-size: 12px; }
-  }
-  @media (max-width: 480px) {
-    .nav { padding: 12px; }
-    .hero { padding: 32px 12px 20px; }
-    .hero h1 { font-size: clamp(28px, 10vw, 40px); }
-    .hero p { font-size: clamp(14px, 3.5vw, 16px); margin-bottom: 20px; }
-    .skill-trigger { padding: 12px 14px; }
-    .skill-name { font-size: 15px; }
-    .skill-desc { font-size: 13px; }
-    .skill-lines { font-size: 11px; }
-    code { font-size: 10px; }
-    .skill-content { font-size: 10px; padding: 10px; }
-    .domain { margin-bottom: 32px; }
-    .footer { padding: 24px 12px 40px; font-size: 13px; }
-  }
-</style>
+<script>
+  // Resolve the palette before the stylesheet paints either page.
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  let themeChoice;
+  try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
+  if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
+  document.documentElement.dataset.theme = themeChoice || (systemDark.matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="./shokunin.css">
+<script src="./shokunin.js" defer></script>
+<noscript><style>
+  .search, .skill-arrow { display: none }
+  .skill-closed { display: block }
+</style></noscript>
 </head>
 <body>
-<a href="#skills-container" class="skip-link">Skip to content</a>
-<nav class="nav">
-  <a href="./" class="nav-logo">Shokunin</a>
-  <a href="./" class="nav-link">Back home</a>
-</nav>
-
-<header class="hero">
-  <h1>62 Skills</h1>
-  <p>Every skill in the Shokunin ecosystem. Browse by domain, search by name, expand to read full content.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px">
-    <div class="search-wrap" style="flex:1;min-width:280px">
-      <span class="search-icon" aria-hidden="true">&#8981;</span>
-      <input type="search" class="search-input" id="search" placeholder="Filter skills..." aria-label="Search skills">
-    </div>
-    <code style="font-size:12px;color:var(--stone);white-space:normal;word-break:break-all;overflow-wrap:anywhere">irm https://raw.githubusercontent.com/EliasOulkadi/shokunin/master/install-skills.ps1 | iex</code>
-  </div>
-  <p class="no-results" id="no-results">No skills found</p>
+<a class="skip" href="#skills-container">Skip to content</a>
+<header class="mast wrap">
+  <a href="./index.html" class="brand"><span lang="ja">職人</span> Shokunin</a>
+  <nav aria-label="Main">
+    <a class="wide" href="./index.html#architecture">Architecture</a>
+    <a href="./skills.html" aria-current="page">Skills</a>
+    <a class="wide" href="./index.html#benchmarks">Benchmarks</a>
+    <a class="wide" href="./index.html#faq">FAQ</a>
+    <a class="repo" href="https://github.com/EliasOulkadi/shokunin">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="moon"><path d="M20.8 14.7A9.2 9.2 0 0 1 9.3 3.2a9.2 9.2 0 1 0 11.5 11.5Z"/><path d="M17 3v5m-2.5-2.5h5"/></g>
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
+      </svg>
+    </button>
+  </nav>
 </header>
-
-<main class="section" id="skills-container">
+<main class="wrap" id="main">
+  <header class="catalog">
+    <div>
+      <a class="back" href="./index.html">← Back home</a>
+      <h1>62 Skills</h1>
+      <p>Every skill in the Shokunin ecosystem. Browse by domain, search by name, expand to read full content.</p>
+    </div>
+    <div>
+      <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="search" name="skill" autocomplete="off" spellcheck="false" placeholder="Filter skills…" aria-label="Search skills"></label>
+      <div class="command">
+        <code translate="no">irm https://raw.githubusercontent.com/EliasOulkadi/shokunin/master/install-skills.ps1 | iex</code>
+        <button type="button" class="copy" aria-label="Copy install command" title="Copy install command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+        <span class="feedback" role="status"></span>
+      </div>
+    </div>
+  </header>
+  <p id="results" role="status"></p>
+  <div id="skills-container" tabindex="-1">
     <section class="domain">
       <div class="domain-head">
         <h2 class="domain-title">Infrastructure</h2>
@@ -5287,7 +5171,7 @@ compatibility: opencode
 metadata:
   workflow: administration
   audience: developers
-  version: &quot;4.2.2&quot;
+  version: &quot;4.2.3&quot;
 ---
 
 # chromadb · Memory Storage
@@ -5726,76 +5610,12 @@ Add
         </article>
       </div>
     </section>
-  </main>
-
-
-
-<footer class="footer">
-  <div><a href="./">Home</a> <span>·</span> <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a> <span>·</span> MIT License <span>·</span> v4.2.3</div>
-  <div style="margin-top:8px;opacity:0.6">職人 — the artisan spirit. Built with care.</div>
+  </div>
+</main>
+<footer class="wrap">
+  <div><a href="./index.html">Home</a> <span>·</span> <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a> <span>·</span> MIT License <span>·</span> v4.2.3</div>
+  <div><span lang="ja">職人</span> — the artisan spirit. Built with care.</div>
 </footer>
 
-<script>
-(function() {
-  // Accordion
-  document.querySelectorAll('.skill-trigger').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var card = btn.parentElement;
-      var body = card.querySelector('.skill-body');
-      var expanded = card.getAttribute('aria-expanded') === 'true';
-      card.setAttribute('aria-expanded', !expanded);
-      body.classList.toggle('skill-closed');
-      btn.querySelector('.skill-arrow').textContent = expanded ? '+' : '−';
-    });
-  });
-
-  // Search filter
-  var searchInput = document.getElementById('search');
-  var noResults = document.getElementById('no-results');
-  searchInput.addEventListener('input', function() {
-    var query = this.value.toLowerCase().trim();
-    var cards = document.querySelectorAll('.skill-card');
-    var domains = document.querySelectorAll('.domain');
-    var totalVisible = 0;
-
-    cards.forEach(function(card) {
-      var name = card.getAttribute('data-name');
-      var match = !query || name.includes(query);
-      card.style.display = match ? '' : 'none';
-      if (match) totalVisible++;
-    });
-
-    domains.forEach(function(domain) {
-      var visible = domain.querySelectorAll('.skill-card[style*="display: none"]').length;
-      var total = domain.querySelectorAll('.skill-card').length;
-      domain.style.display = visible === total ? 'none' : '';
-    });
-
-    noResults.style.display = query && totalVisible === 0 ? 'block' : 'none';
-  });
-
-  // Keyboard support
-  document.querySelectorAll('.skill-trigger').forEach(function(btn) {
-    btn.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
-    });
-  });
-
-  // Reveal on scroll
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.domain').forEach(function(el) {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-})();
-</script>
 </body>
 </html>
