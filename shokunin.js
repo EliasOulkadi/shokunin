@@ -14,8 +14,21 @@ if (themeSwitch) {
     if (changed) document.dispatchEvent(new Event('themechange'));
   }
   let themeTransition;
-  themeSwitch.addEventListener('click', () => {
-    const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  let pendingTheme;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Keep the old snapshot intact while the new palette expands over it.
+  const transitionStyle = document.createElement('style');
+  transitionStyle.textContent = `
+    ::view-transition-group(root) { animation-duration: 550ms; }
+    ::view-transition-old(root), ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) { z-index: 1; }
+  `;
+  document.head.append(transitionStyle);
+  themeSwitch.addEventListener('click', event => {
+    const nextTheme = (pendingTheme || root.dataset.theme) === 'dark' ? 'light' : 'dark';
     const changeTheme = () => {
       themeChoice = nextTheme;
       try { localStorage.setItem('shokunin:theme', themeChoice); } catch {}
@@ -25,23 +38,42 @@ if (themeSwitch) {
       themeTransition.skipTransition();
       themeTransition = null;
     }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pendingTheme = nextTheme;
+    if (motion.matches) {
       changeTheme();
+      pendingTheme = null;
       return;
     }
+    const bounds = themeSwitch.getBoundingClientRect();
+    const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+    const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     if (typeof document.startViewTransition === 'function') {
       const transition = document.startViewTransition(changeTheme);
       themeTransition = transition;
+      transition.ready.then(() => {
+        if (themeTransition !== transition) return;
+        try {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 550, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        } catch { transition.skipTransition(); }
+      }, () => {});
       const clear = () => {
-        if (themeTransition === transition) themeTransition = null;
+        if (themeTransition === transition) {
+          themeTransition = null;
+          pendingTheme = null;
+        }
       };
       transition.finished.then(clear, clear);
       return;
     }
     changeTheme();
+    pendingTheme = null;
     themeSwitch.animate(
-      [{ transform: 'rotate(-20deg) scale(.85)' }, { transform: 'rotate(0) scale(1)' }],
-      { duration: 280, easing: 'ease-out' }
+      [{ transform: 'rotate(-35deg) scale(.8)' }, { transform: 'rotate(8deg) scale(1.08)' }, { transform: 'rotate(0) scale(1)' }],
+      { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' }
     );
   });
   function syncTheme() {
