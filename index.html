@@ -29,6 +29,20 @@
 <link rel="stylesheet" href="./shokunin.css">
 <script src="./shokunin.js" defer></script>
 <script src="./terrain.js" defer></script>
+<style>
+  #studio { padding-bottom: clamp(32px, 3.2vw, 56px) }
+  #studio-preview { margin: 0 var(--pad) clamp(36px, 5vw, 96px) }
+  #studio-preview iframe { display: block; width: 100%; height: clamp(760px, 56vw, 1080px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
+  #studio-preview iframe:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0 }
+  #studio-preview figcaption { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted) }
+  #studio-preview .text { margin: 0; text-underline-offset: 3px }
+  @media (max-width: 970px) {
+    #studio-preview { margin-inline: 12px }
+    #studio-preview iframe { height: min(840px, 86svh) }
+    #studio-preview figcaption { margin-inline: 8px }
+  }
+  @media (max-width: 430px) { #studio-preview { margin-inline: 5px } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -221,6 +235,28 @@ memory_forget</pre>
     <p class="fine">Planned capabilities. Studio is not yet available.</p>
   </div>
 </section>
+<figure id="studio-preview">
+  <iframe src="./studio-security.html" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
+  <figcaption class="fine">
+    <span>Security · Interactive concept with simulated data</span>
+    <a class="text" href="./studio-security.html" target="_blank" rel="noopener">Open full screen ↗</a>
+  </figcaption>
+</figure>
+<script>
+  (() => {
+    const frame = document.querySelector('#studio-preview iframe');
+    const link = document.querySelector('#studio-preview a');
+    if (!document.fullscreenEnabled || !frame.requestFullscreen) {
+      link.textContent = 'Open preview in a new tab ↗';
+      return;
+    }
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      frame.requestFullscreen().catch(() => { location.href = link.href; });
+    });
+  })();
+</script>
 <section class="split" id="faq">
   <div><h2>FAQ</h2><a class="text" href="./faq.html">Search all questions</a></div>
   <div class="reference">
