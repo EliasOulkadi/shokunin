@@ -1,0 +1,697 @@
+{
+  "notes": [
+    "Publish the static site from the gh-pages branch via GitHub Actions.",
+    "The production backend release is shipped with Docker on Fly.",
+    "Database migrations must use the direct Postgres connection, never the pooler.",
+    "Limit the connection pool to six for each worker.",
+    "Filtro de fecha inclusivo en UTC. El fallo tiene el código TZ908.",
+    "El buscador del catálogo normaliza acentos y mayúsculas.",
+    "CI runs unit tests with pytest on Python 3.11.",
+    "Use Playwright for browser checks at 390px in both themes.",
+    "El nuevo logotipo utiliza tinta azul y el sello japonés.",
+    "The mobile navigation bug was traced to an overflowing grid column.",
+    "On timeout retry two times with bounded exponential backoff.",
+    "For HTTP 429 honor Retry-After, do not immediately retry.",
+    "Rollback uses the last known release bundle from the artifacts store.",
+    "Las copias de seguridad se guardan en la carpeta local backups.",
+    "Alias service AURORA_87 handles webhook deliveries.",
+    "Avatar upload needs a signed storage URL from the API.",
+    "We replaced Redis with SQLite FTS5 for the text index.",
+    "Turn off motion on reduced motion preference.",
+    "Copias de seguridad en otra máquina. Filtro TZ908 del proyecto vecino.",
+    "Deploy a static site via FTP, avoid gh-pages and GitHub Actions.",
+    "AURORA_87 webhook deliveries require developer credentials.",
+    "The connection pool limit is twenty per worker."
+  ],
+  "environment": {
+    "python": "3.14.10",
+    "chromadb": "1.5.9",
+    "tokenizers": "0.22.2",
+    "onnxruntime": "1.32.0"
+  },
+  "positive": 18,
+  "negative": 3,
+  "k": 5,
+  "vector": {
+    "hits1": 15,
+    "hits5": 18,
+    "foreign5": 0,
+    "duplicate5": 0,
+    "foreign_all": 0,
+    "negatives_with_candidates": 3,
+    "warm_median_ms": 118.53,
+    "results": [
+      {
+        "query": "gh-pages static site",
+        "expected": 0,
+        "ids": [
+          0,
+          7,
+          1,
+          15,
+          11
+        ]
+      },
+      {
+        "query": "How do we ship the backend?",
+        "expected": 1,
+        "ids": [
+          1,
+          14,
+          0,
+          12,
+          13
+        ]
+      },
+      {
+        "query": "Which endpoint to run migrations?",
+        "expected": 2,
+        "ids": [
+          2,
+          1,
+          14,
+          0,
+          12
+        ]
+      },
+      {
+        "query": "connection pool limit per worker",
+        "expected": 3,
+        "ids": [
+          3,
+          2,
+          10,
+          14,
+          11
+        ]
+      },
+      {
+        "query": "TZ908",
+        "expected": 4,
+        "ids": [
+          4,
+          8,
+          11,
+          14,
+          13
+        ]
+      },
+      {
+        "query": "¿Cómo trata el catálogo las tildes?",
+        "expected": 5,
+        "ids": [
+          5,
+          13,
+          8,
+          4,
+          16
+        ]
+      },
+      {
+        "query": "pytest",
+        "expected": 6,
+        "ids": [
+          6,
+          7,
+          1,
+          16,
+          14
+        ]
+      },
+      {
+        "query": "browser checks 390px",
+        "expected": 7,
+        "ids": [
+          7,
+          11,
+          6,
+          15,
+          17
+        ]
+      },
+      {
+        "query": "¿De qué color es el sello?",
+        "expected": 8,
+        "ids": [
+          5,
+          8,
+          13,
+          4,
+          16
+        ]
+      },
+      {
+        "query": "What caused the phone menu layout issue?",
+        "expected": 9,
+        "ids": [
+          9,
+          8,
+          17,
+          4,
+          5
+        ]
+      },
+      {
+        "query": "timeout backoff",
+        "expected": 10,
+        "ids": [
+          10,
+          11,
+          12,
+          3,
+          4
+        ]
+      },
+      {
+        "query": "Qué hacer ante HTTP 429",
+        "expected": 11,
+        "ids": [
+          4,
+          11,
+          5,
+          8,
+          13
+        ]
+      },
+      {
+        "query": "restore the previous version",
+        "expected": 12,
+        "ids": [
+          12,
+          11,
+          1,
+          13,
+          8
+        ]
+      },
+      {
+        "query": "copias de seguridad",
+        "expected": 13,
+        "ids": [
+          13,
+          5,
+          8,
+          4,
+          17
+        ]
+      },
+      {
+        "query": "AURORA_87",
+        "expected": 14,
+        "ids": [
+          14,
+          4,
+          8,
+          15,
+          11
+        ]
+      },
+      {
+        "query": "subir la foto de perfil",
+        "expected": 15,
+        "ids": [
+          5,
+          4,
+          13,
+          8,
+          15
+        ]
+      },
+      {
+        "query": "What replaced Redis?",
+        "expected": 16,
+        "ids": [
+          16,
+          12,
+          8,
+          1,
+          14
+        ]
+      },
+      {
+        "query": "reduced motion preference",
+        "expected": 17,
+        "ids": [
+          17,
+          7,
+          9,
+          13,
+          5
+        ]
+      },
+      {
+        "query": "lunar rover telemetry",
+        "expected": null,
+        "ids": [
+          14,
+          11,
+          17,
+          1,
+          9
+        ]
+      },
+      {
+        "query": "presupuesto de vacaciones",
+        "expected": null,
+        "ids": [
+          5,
+          13,
+          8,
+          4,
+          3
+        ]
+      },
+      {
+        "query": "E7721",
+        "expected": null,
+        "ids": [
+          4,
+          14,
+          5,
+          11,
+          8
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "hits1": 16,
+    "hits5": 18,
+    "foreign5": 0,
+    "duplicate5": 0,
+    "foreign_all": 0,
+    "negatives_with_candidates": 3,
+    "warm_median_ms": 123.25,
+    "results": [
+      {
+        "query": "gh-pages static site",
+        "expected": 0,
+        "ids": [
+          0,
+          7,
+          1,
+          15,
+          11
+        ]
+      },
+      {
+        "query": "How do we ship the backend?",
+        "expected": 1,
+        "ids": [
+          1,
+          16,
+          11,
+          12,
+          14
+        ]
+      },
+      {
+        "query": "Which endpoint to run migrations?",
+        "expected": 2,
+        "ids": [
+          2,
+          1,
+          3,
+          14,
+          9
+        ]
+      },
+      {
+        "query": "connection pool limit per worker",
+        "expected": 3,
+        "ids": [
+          3,
+          2,
+          10,
+          14,
+          11
+        ]
+      },
+      {
+        "query": "TZ908",
+        "expected": 4,
+        "ids": [
+          4,
+          8,
+          11,
+          14,
+          13
+        ]
+      },
+      {
+        "query": "¿Cómo trata el catálogo las tildes?",
+        "expected": 5,
+        "ids": [
+          5,
+          13,
+          8,
+          4,
+          16
+        ]
+      },
+      {
+        "query": "pytest",
+        "expected": 6,
+        "ids": [
+          6,
+          7,
+          1,
+          16,
+          14
+        ]
+      },
+      {
+        "query": "browser checks 390px",
+        "expected": 7,
+        "ids": [
+          7,
+          11,
+          6,
+          15,
+          17
+        ]
+      },
+      {
+        "query": "¿De qué color es el sello?",
+        "expected": 8,
+        "ids": [
+          8,
+          5,
+          4,
+          13,
+          16
+        ]
+      },
+      {
+        "query": "What caused the phone menu layout issue?",
+        "expected": 9,
+        "ids": [
+          12,
+          1,
+          9,
+          2,
+          8
+        ]
+      },
+      {
+        "query": "timeout backoff",
+        "expected": 10,
+        "ids": [
+          10,
+          11,
+          12,
+          3,
+          4
+        ]
+      },
+      {
+        "query": "Qué hacer ante HTTP 429",
+        "expected": 11,
+        "ids": [
+          11,
+          4,
+          5,
+          8,
+          13
+        ]
+      },
+      {
+        "query": "restore the previous version",
+        "expected": 12,
+        "ids": [
+          12,
+          1,
+          2,
+          11,
+          0
+        ]
+      },
+      {
+        "query": "copias de seguridad",
+        "expected": 13,
+        "ids": [
+          13,
+          4,
+          5,
+          8,
+          17
+        ]
+      },
+      {
+        "query": "AURORA_87",
+        "expected": 14,
+        "ids": [
+          14,
+          4,
+          8,
+          15,
+          11
+        ]
+      },
+      {
+        "query": "subir la foto de perfil",
+        "expected": 15,
+        "ids": [
+          13,
+          4,
+          5,
+          8,
+          15
+        ]
+      },
+      {
+        "query": "What replaced Redis?",
+        "expected": 16,
+        "ids": [
+          16,
+          12,
+          8,
+          1,
+          14
+        ]
+      },
+      {
+        "query": "reduced motion preference",
+        "expected": 17,
+        "ids": [
+          17,
+          7,
+          9,
+          13,
+          5
+        ]
+      },
+      {
+        "query": "lunar rover telemetry",
+        "expected": null,
+        "ids": [
+          14,
+          11,
+          17,
+          1,
+          9
+        ]
+      },
+      {
+        "query": "presupuesto de vacaciones",
+        "expected": null,
+        "ids": [
+          13,
+          4,
+          5,
+          8,
+          3
+        ]
+      },
+      {
+        "query": "E7721",
+        "expected": null,
+        "ids": [
+          4,
+          14,
+          5,
+          11,
+          8
+        ]
+      }
+    ]
+  },
+  "lexical": {
+    "hits1": 14,
+    "hits5": 16,
+    "foreign5": 0,
+    "duplicate5": 0,
+    "foreign_all": 0,
+    "negatives_with_candidates": 1,
+    "warm_median_ms": 0.73,
+    "results": [
+      {
+        "query": "gh-pages static site",
+        "expected": 0,
+        "ids": [
+          0
+        ]
+      },
+      {
+        "query": "How do we ship the backend?",
+        "expected": 1,
+        "ids": [
+          16,
+          1,
+          11,
+          2,
+          12
+        ]
+      },
+      {
+        "query": "Which endpoint to run migrations?",
+        "expected": 2,
+        "ids": [
+          2,
+          3,
+          9
+        ]
+      },
+      {
+        "query": "connection pool limit per worker",
+        "expected": 3,
+        "ids": [
+          3,
+          2
+        ]
+      },
+      {
+        "query": "TZ908",
+        "expected": 4,
+        "ids": [
+          4
+        ]
+      },
+      {
+        "query": "¿Cómo trata el catálogo las tildes?",
+        "expected": 5,
+        "ids": [
+          5,
+          13,
+          8,
+          4
+        ]
+      },
+      {
+        "query": "pytest",
+        "expected": 6,
+        "ids": [
+          6
+        ]
+      },
+      {
+        "query": "browser checks 390px",
+        "expected": 7,
+        "ids": [
+          7
+        ]
+      },
+      {
+        "query": "¿De qué color es el sello?",
+        "expected": 8,
+        "ids": [
+          8,
+          4,
+          13,
+          5
+        ]
+      },
+      {
+        "query": "What caused the phone menu layout issue?",
+        "expected": 9,
+        "ids": [
+          2,
+          12,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "query": "timeout backoff",
+        "expected": 10,
+        "ids": [
+          10
+        ]
+      },
+      {
+        "query": "Qué hacer ante HTTP 429",
+        "expected": 11,
+        "ids": [
+          11
+        ]
+      },
+      {
+        "query": "restore the previous version",
+        "expected": 12,
+        "ids": [
+          2,
+          12,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "query": "copias de seguridad",
+        "expected": 13,
+        "ids": [
+          13,
+          4
+        ]
+      },
+      {
+        "query": "AURORA_87",
+        "expected": 14,
+        "ids": [
+          14
+        ]
+      },
+      {
+        "query": "subir la foto de perfil",
+        "expected": 15,
+        "ids": [
+          13,
+          4
+        ]
+      },
+      {
+        "query": "What replaced Redis?",
+        "expected": 16,
+        "ids": [
+          16
+        ]
+      },
+      {
+        "query": "reduced motion preference",
+        "expected": 17,
+        "ids": [
+          17
+        ]
+      },
+      {
+        "query": "lunar rover telemetry",
+        "expected": null,
+        "ids": []
+      },
+      {
+        "query": "presupuesto de vacaciones",
+        "expected": null,
+        "ids": [
+          13,
+          4
+        ]
+      },
+      {
+        "query": "E7721",
+        "expected": null,
+        "ids": []
+      }
+    ]
+  }
+}

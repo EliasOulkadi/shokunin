@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Memory — Shokunin</title>
+<meta name="description" content="Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="./seal.svg">
+<link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/memory.html">
+<meta property="og:title" content="Memory — Shokunin">
+<meta property="og:description" content="Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/memory.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Memory — Shokunin">
+<meta name="twitter:description" content="Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.">
+<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<script>
+  // Resolve the palette before the stylesheet paints either page.
+  let themeChoice;
+  try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
+  if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
+  document.documentElement.dataset.theme = themeChoice || 'dark';
+</script>
+<link rel="stylesheet" href="./shokunin.css">
+<script src="./shokunin.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="mast wrap">
+  <a class="brand" href="./index.html"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
+  <nav aria-label="Main" id="nav">
+    <a href="./memory.html" aria-current="page">Memory</a>
+    <a href="./skills.html">Skills</a>
+    <a href="./benchmarks.html">Benchmarks</a>
+    <a href="./faq.html">FAQ</a>
+  </nav>
+  <a class="repo" aria-label="GitHub" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
+    <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="moon"><path d="M20.8 14.7A9.2 9.2 0 0 1 9.3 3.2a9.2 9.2 0 1 0 11.5 11.5Z"/><path d="M17 3v5m-2.5-2.5h5"/></g>
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
+      </svg>
+    </button>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
+</div></header>
+<main class="wrap guide" id="main" tabindex="-1">
+<section class="catalog"><h1>Memory</h1><p>Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.</p></section>
+
+<section class="split notebook">
+  <div>
+    <h2>Save a decision</h2>
+    <p>Write a short note for a future session. The examples and your edits stay in this tab until you leave or reload.</p>
+    <form id="save-note">
+      <label for="decision">Session 1 · Project note</label>
+      <textarea id="decision" required rows="3" maxlength="300">Run database migrations using the direct Postgres connection.</textarea>
+      <button class="primary" type="submit">Save note</button>
+    </form>
+  </div>
+  <div>
+    <h2>Recall it later</h2>
+    <label for="lookup">Session 2 · Search saved notes</label>
+    <input id="lookup" type="search" placeholder="Try “Postgres”">
+    <output id="found" aria-live="polite"></output>
+    <ol id="notes">
+      <li><code>Session 0</code><p>The production backend release is shipped with Docker on Fly.</p></li>
+      <li><code>Session 0</code><p>We replaced Redis with SQLite FTS5 for the text index.</p></li>
+    </ol>
+    <button id="reset-notes" class="text" type="button">Reset example</button>
+  </div>
+</section>
+<noscript>Enable JavaScript to try the temporary notebook.</noscript>
+<section class="split" id="architecture">
+  <div><h2>Architecture</h2><p>The 4.3 development version filters by project before ranking results.</p></div>
+  <div class="reference">
+    <details open><summary>How recall works</summary>
+      <p>BM25 matches names and exact terms. A local embedding model finds related text. Reciprocal rank fusion combines the two lists by record ID. Date filters use UTC.</p>
+      <p>Save a revision under the same topic to replace an older decision in search results.</p>
+    </details>
+    <details id="sessions"><summary>Session management</summary>
+      <p>List recent sessions, read a summary or load the saved entries for a session. Only messages explicitly sent to <code>save_message</code> appear in the transcript.</p>
+      <pre>shokunin memory session list
+shokunin memory recall "release process"</pre>
+    </details>
+    <details id="tools"><summary>MCP tools</summary>
+      <h3>Read only</h3>
+      <pre>search_context       multi_search_context
+list_sessions        get_session_summary
+continue_session     memory_stats
+verify_file_path</pre>
+      <h3>Also available with write access</h3>
+      <pre>store_context        save_message
+memory_index         consolidate_memories
+memory_forget</pre>
+    </details>
+    <details><summary>Files on disk</summary>
+      <dl>
+        <dt>Client configuration</dt><dd>Each client reads its own MCP settings.</dd>
+        <dt>Instructions</dt><dd>AGENTS.md and CLAUDE.md</dd>
+        <dt>Updates</dt><dd>~/.shokunin/shokunin.json</dd>
+        <dt>Commands</dt><dd>~/.shokunin/scripts/</dd>
+        <dt>Project memory</dt><dd>~/.shokunin/memory/</dd>
+        <dt>Skills</dt><dd>Client-specific directories</dd>
+        <dt>Runtime</dt><dd>~/.shokunin/venv/</dd>
+      </dl>
+    </details>
+    <details id="comparison"><summary>Comparison with Hindsight</summary>
+      <p>Shokunin retrieves saved notes from ChromaDB. It can rank them without calling a language model. <a href="https://github.com/vectorize-io/hindsight">Hindsight</a> uses PostgreSQL and includes model-based fact extraction and reflection.</p>
+      <p>The benchmark only measures Shokunin. The two projects have different evaluation sets.</p>
+    </details>
+  </div>
+</section>
+<section class="split"><h2>Try a ranked search</h2><div><p>The installed engine also finds related wording. Compare its results for questions about deployment and databases.</p><a class="text" href="./benchmarks.html">Explore 21 recorded searches</a></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="./index.html"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
+  <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
+  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="#main">Back to top</a>
+</footer>
+</body>
+</html>

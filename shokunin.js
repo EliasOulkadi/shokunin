@@ -5,7 +5,7 @@ if (themeSwitch) {
   const root = document.documentElement;
   const chromeColor = document.querySelector('meta[name="theme-color"]');
   function applyTheme() {
-    const theme = themeChoice || (systemDark.matches ? 'dark' : 'light');
+    const theme = themeChoice || 'dark';
     const changed = theme !== root.dataset.theme;
     root.dataset.theme = theme;
     themeSwitch.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -18,7 +18,6 @@ if (themeSwitch) {
     try { localStorage.setItem('shokunin:theme', themeChoice); } catch {}
     applyTheme();
   });
-  systemDark.addEventListener('change', applyTheme);
   function syncTheme() {
     try {
       const value = localStorage.getItem('shokunin:theme');
@@ -55,139 +54,185 @@ for (const button of document.querySelectorAll('.copy')) {
   });
 }
 
-const search = document.querySelector('#search');
-if (search) {
-  const results = document.querySelector('#results');
-  const domains = Array.from(document.querySelectorAll('.domain'), domain => ({
-    domain,
-    count: domain.querySelector('.domain-count'),
-    cards: domain.querySelectorAll('.skill-card')
-  }));
+const mast = document.querySelector('.mast');
+const menu = mast.querySelector('.menu');
+menu.hidden = false;
+function toggleMenu(open) {
+  mast.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', () => toggleMenu(!mast.classList.contains('open')));
+document.addEventListener('click', e => {
+  if (!mast.contains(e.target) || e.target.closest('a')) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mast.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+mast.addEventListener('focusout', e => {
+  if (e.relatedTarget && !mast.contains(e.relatedTarget)) toggleMenu(false);
+});
 
-  for (const button of document.querySelectorAll('.skill-trigger')) {
-    const body = button.nextElementSibling;
-    body.id = 'skill-' + button.parentElement.dataset.name;
-    button.setAttribute('aria-controls', body.id);
-    const name = button.parentElement.dataset.name;
-    button.setAttribute('aria-label', name);
-    const description = button.querySelector('.skill-desc');
-    description.id = 'summary-' + name;
-    button.setAttribute('aria-describedby', description.id);
-    const content = body.querySelector('pre');
-    content.tabIndex = 0;
-    content.setAttribute('role', 'region');
-    content.setAttribute('aria-label', name + ' instructions');
-    button.addEventListener('click', () => {
-      const expanded = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(expanded));
-      body.classList.toggle('skill-closed', !expanded);
-      if (expanded) enter(body, 'translateY(-5px)', 200);
-      button.querySelector('.skill-arrow').textContent = expanded ? '−' : '+';
+const client = document.querySelector('#client');
+if (client) {
+  const os = document.querySelector('#os');
+  const [install, connect] = document.querySelectorAll('.command code');
+  const access = document.querySelector('#access');
+  const help = access.textContent;
+  function refreshSetup() {
+    install.textContent = os.value === 'windows' ? '.\\install.ps1' : 'bash install.sh';
+    const windows = os.value === 'windows';
+    const python = windows ? 'python' : 'python3';
+    const script = windows ? '$HOME\\.shokunin\\memory\\mcp-server.py' : '~/.shokunin/memory/mcp-server.py';
+    const test = windows ? 'Test-Path "' + script + '"' : 'test -f ' + script + ' && echo "Server installed"';
+    const args = python + ' ' + (windows ? '"' + script + '"' : script);
+    const commands = {
+      codex: 'codex mcp add shokunin -- ' + args,
+      claude: 'claude mcp add --transport stdio shokunin -- ' + args,
+      opencode: 'opencode mcp list',
+      gemini: 'gemini mcp add shokunin ' + args,
+      cursor: test, vscode: test, 'claude-desktop': test
+    };
+    connect.textContent = commands[client.value];
+    const instructions = {
+      opencode: 'The full installer supplies an OpenCode configuration. Verify that memory appears in the list before use.',
+      vscode: 'Check the file, then use MCP: Add Server in VS Code. Choose stdio and enter the Python command below.',
+      cursor: 'Check the file, then add a local stdio server in Cursor’s MCP settings using the command below.',
+      'claude-desktop': 'Check the file, then add a local MCP server in Claude Desktop’s developer settings using the command below.'
+    };
+    access.textContent = instructions[client.value] || help;
+    if (commands[client.value] === test) {
+      const example = document.createElement('code');
+      example.textContent = args;
+      access.append(document.createElement('br'),example,document.createElement('br'),'Use absolute paths to Python and the script in desktop settings.');
+    }
+    for (const msg of document.querySelectorAll('.feedback')) msg.textContent = '';
+  }
+  if (/Windows/i.test(navigator.userAgent)) os.value = 'windows';
+  for (const select of [client, os]) select.addEventListener('change', refreshSetup);
+  for (const link of document.querySelectorAll('[data-client]')) {
+    link.addEventListener('click', () => {
+      client.value = link.dataset.client;
+      refreshSetup();
     });
   }
-
-  function filterSkills() {
-    const query = search.value.toLowerCase().trim();
-    let total = 0;
-    for (const {domain, count, cards} of domains) {
-      let visible = 0;
-      for (const card of cards) {
-        card.hidden = !card.dataset.name.toLowerCase().includes(query);
-        if (!card.hidden) visible++;
-      }
-      domain.hidden = !visible;
-      count.textContent = visible + (visible === 1 ? ' skill' : ' skills');
-      total += visible;
-    }
-    results.textContent = !query ? '' : total === 0 ? 'No skills found'
-      : total + (total === 1 ? ' skill found' : ' skills found');
-  }
-  search.addEventListener('input', filterSkills);
-  filterSkills();
+  refreshSetup();
 }
 
-// The same fine lines form the circular engraving and the ribbon of ink.
-const rosette = document.querySelector('.rosette');
-if (rosette) {
-  const waves = document.querySelector('.waves');
-  for (let i=0; i<36; i++) {
-    const ellipse = document.createElementNS(rosette.namespaceURI, 'ellipse');
-    ellipse.setAttribute('rx', '257');
-    ellipse.setAttribute('ry', '179');
-    ellipse.setAttribute('transform', 'rotate(' + i*5 + ')');
-    rosette.append(ellipse);
-    const line = document.createElementNS(waves.namespaceURI, 'path');
-    line.setAttribute('d', 'M-10 ' + (40+i*6) + ' C320 ' + (-156+i*6) +
-      ' 780 ' + (255-i*9) + ' 1210 ' + (40+i*3));
-    waves.append(line);
-    const reflection = line.cloneNode();
-    reflection.setAttribute('transform', 'rotate(180 600 200)');
-    waves.append(reflection);
-  }
-}
-
-const movement = matchMedia('(prefers-reduced-motion: no-preference)');
-const easeOut = 'cubic-bezier(.23, 1, .32, 1)';
-function enter(node, transform, duration, delay=0) {
-  if (!movement.matches || !node.animate) return;
-  node.animate([{opacity:.18, transform}, {opacity:1, transform:'none'}],
-    {duration, delay, easing:easeOut, fill:'backwards'});
-}
-const title = document.querySelector('.hero h1');
-if (title && movement.matches && title.animate) {
-  title.setAttribute('aria-label', title.textContent);
-  const letters = Array.from(title.textContent, (char, i)=>{
-    const glyph=document.createElement('span');
-    glyph.textContent=char;
-    glyph.setAttribute('aria-hidden','true');
-    glyph.style.display='inline-block';
-    glyph.style.transformOrigin='center bottom';
-    enter(glyph,'perspective(400px) translateY(.23em) rotateX(-37deg)',630,Math.round(205*(1-Math.pow(.75,i))));
-    return glyph;
+const search = document.querySelector('#search');
+if (search) {
+  const category = document.querySelector('#category');
+  const results = document.querySelector('#results');
+  const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const domains = Array.from(document.querySelectorAll('.domain'), domain => {
+    const title = domain.querySelector('h2').textContent;
+    category.add(new Option(title, title));
+    const items = Array.from(domain.querySelectorAll('details'), item => ({
+      item, words: normalize(title + ' ' + item.querySelector('summary').innerText + ' ' + item.id.replaceAll('-', ' '))
+    }));
+    return { domain, title, items };
   });
-  title.replaceChildren(...letters);
-}
-if ('IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver(entries=>{
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      reveal.unobserve(target);
-      if (target.matches('.bench-chart')) {
-        target.querySelectorAll('.bench-bar').forEach((bar,i)=>{
-          bar.style.transformOrigin='left';
-          enter(bar,'scaleX(.04)',740,[0,70,120,165][Math.floor(i/2)]);
-        });
-      } else if (target.matches('.runtimes')) {
-        [...target.children].forEach((item,i)=>enter(item,'translateY(14px)',380,[0,65,112,150,184,215][i]));
-      } else if (target.matches('.features')) {
-        [...target.children].forEach((item,i)=>enter(item,'translateY(18px)',520,[0,80,135][i]));
-      } else {
-        enter(target,'translateY(22px)',560);
+  function filter() {
+    const terms = normalize(search.value).split(/\s+/);
+    let count = 0;
+    for (const {domain, title, items} of domains) {
+      const previous = count;
+      for (const {item, words} of items) {
+        item.hidden = (category.value !== '' && category.value !== title) || !terms.every(term => words.includes(term));
+        if (!item.hidden) count++;
       }
+      domain.hidden = count === previous;
     }
-  },{rootMargin:'0px 0px -4% 0px'});
-  document.querySelectorAll('.section h2,.features,.runtimes,.stats-line,.bench-chart,.bench-highlight,.domain-title').forEach(node=>reveal.observe(node));
-}
-document.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',()=>{
-  if (item.open) enter(item.querySelector('.faq-a'),'translateY(-5px)',210);
-}));
-
-// Move the engraved lines only as the band crosses the viewport.
-const band = document.querySelector('.waves');
-if (band) {
-  let pending = false;
-  function moveBand() {
-    pending = false;
-    const rect = band.parentElement.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > innerHeight) return;
-    const progress = (innerHeight - rect.top) / (innerHeight + rect.height);
-    band.style.transform = 'translateY(' + (progress * 16 - 8) + '%)';
+    results.textContent = count ? count + (count === 1 ? ' skill' : ' skills') : 'No matches. Try a shorter search.';
   }
-  window.addEventListener('scroll', () => {
-    if (movement.matches && !pending) {
-      pending = true;
-      requestAnimationFrame(moveBand);
+  search.addEventListener('input', filter);
+  category.addEventListener('change', filter);
+  function openSkill() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('#catalog details')) {
+      search.value = category.value = '';
+      filter();
+      target.open = true;
+      target.scrollIntoView();
     }
-  }, {passive:true});
-  movement.addEventListener('change', () => { band.style.transform = ''; });
+  }
+  window.addEventListener('hashchange', openSkill);
+  filter();
+  openSkill();
+}
+
+const filterBox = document.querySelector('#filter');
+if (filterBox) {
+  const outcome = document.querySelector('#outcome');
+  const matches = document.querySelector('#matches');
+  const groups = [...document.querySelectorAll('.domain')];
+  const clean = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+  function filterRows() {
+    const terms = clean(filterBox.value).split(/\s+/);
+    let count = 0;
+    for (const group of groups) {
+      const previous = count;
+      for (const row of group.querySelectorAll('details')) {
+        const words = clean(row.textContent);
+        row.hidden = (outcome?.value && outcome.value !== row.dataset.outcome) || !terms.every(term => words.includes(term));
+        if (!row.hidden) count++;
+      }
+      group.hidden = previous === count;
+    }
+    matches.textContent = count ? count + (count === 1 ? ' result' : ' results') : 'No matches. Try a shorter search.';
+  }
+  filterBox.addEventListener('input', filterRows);
+  outcome?.addEventListener('change', filterRows);
+  filterRows();
+}
+
+const form = document.querySelector('#save-note');
+if (form) {
+  const lookup = document.querySelector('#lookup');
+  const decision = document.querySelector('#decision');
+  const notes = document.querySelector('#notes');
+  const found = document.querySelector('#found');
+  const examples = [...notes.children];
+  function filterNotes() {
+    const term = lookup.value.trim().toLowerCase();
+    let count = 0;
+    for (const note of notes.children) {
+      note.hidden = !note.textContent.toLowerCase().includes(term);
+      if (!note.hidden) count++;
+    }
+    found.textContent = count ? count + (count === 1 ? ' note' : ' notes') : 'No notes match this text.';
+  }
+  decision.addEventListener('input', () => decision.setCustomValidity(''));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = decision.value.trim();
+    if (!text) {
+      decision.setCustomValidity('Enter a decision to save.');
+      decision.reportValidity();
+      return;
+    }
+    const note = document.createElement('li');
+    const source = document.createElement('code');
+    source.textContent = 'Session 1';
+    const value = document.createElement('p');
+    value.textContent = text;
+    note.append(source,value);
+    notes.prepend(note);
+    decision.value = lookup.value = '';
+    filterNotes();
+    found.textContent = 'Saved in this tab. ' + found.textContent;
+    lookup.focus();
+  });
+  lookup.addEventListener('input', filterNotes);
+  document.querySelector('#reset-notes').addEventListener('click', () => {
+    notes.replaceChildren(...examples);
+    form.reset();
+    decision.setCustomValidity('');
+    lookup.value = '';
+    filterNotes();
+    decision.focus();
+  });
+  filterNotes();
 }

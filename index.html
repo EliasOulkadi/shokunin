@@ -1,356 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <title>Shokunin — Persistent AI Memory for Developers</title>
-<meta name="description" content="Multi-strategy memory for AI agents across sessions. 62 skills + BM25 + vector search + temporal filtering + reciprocal rank fusion. Open source, single-command install.">
-<meta name="theme-color" content="#f5f4ed">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%231B365D%22>職</text></svg>">
+<meta name="description" content="Multi-strategy memory for AI agents across sessions. 62 skills + BM25 + vector search + temporal filtering + reciprocal rank fusion. Open source with local storage.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="./seal.svg">
+<link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://eliasoulkadi.github.io/shokunin">
 <meta property="og:title" content="Shokunin — AI Memory + 62 Skills for Developers">
-<meta property="og:description" content="Persistent memory for AI agents. BM25 + vector + temporal + RRF. One command install. Open source.">
+<meta property="og:description" content="Persistent memory for AI agents. BM25 + vector + temporal + RRF. Local storage. Open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eliasoulkadi.github.io/shokunin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shokunin — AI Memory for Developers">
-<meta name="twitter:description" content="Persistent AI memory. Open source. One command.">
+<meta name="twitter:description" content="Persistent AI memory. Open source. Local storage.">
 <meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Shokunin","description":"Multi-strategy memory for AI agents","url":"https://eliasoulkadi.github.io/shokunin","operatingSystem":"Cross-platform","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Elias Oulkadi"}}
-</script>
 <script>
   // Resolve the palette before the stylesheet paints either page.
-  const systemDark = matchMedia('(prefers-color-scheme: dark)');
   let themeChoice;
   try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
-  document.documentElement.dataset.theme = themeChoice || (systemDark.matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = themeChoice || 'dark';
 </script>
 <link rel="stylesheet" href="./shokunin.css">
 <script src="./shokunin.js" defer></script>
-<script src="./press.js" defer></script>
+<script src="./terrain.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap">
-  <a href="./index.html" class="brand"><span lang="ja">職人</span> Shokunin</a>
-  <nav aria-label="Main">
-    <a class="wide" href="#architecture">Architecture</a>
+<header><div class="mast wrap">
+  <a class="brand" href="./index.html"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
+  <nav aria-label="Main" id="nav">
+    <a href="./memory.html">Memory</a>
     <a href="./skills.html">Skills</a>
-    <a class="wide" href="#benchmarks">Benchmarks</a>
-    <a class="wide" href="#faq">FAQ</a>
-    <a class="repo" href="https://github.com/EliasOulkadi/shokunin">GitHub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="./benchmarks.html">Benchmarks</a>
+    <a href="./faq.html">FAQ</a>
+  </nav>
+  <a class="repo" aria-label="GitHub" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
     <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <g class="moon"><path d="M20.8 14.7A9.2 9.2 0 0 1 9.3 3.2a9.2 9.2 0 1 0 11.5 11.5Z"/><path d="M17 3v5m-2.5-2.5h5"/></g>
         <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
       </svg>
     </button>
-  </nav>
-</header>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
+</div></header>
 <main class="wrap" id="main" tabindex="-1">
 <div class="story">
-<section class="hero" aria-labelledby="name">
-  <div class="intro">
-    <h1 id="name">Shokunin</h1>
-    <p class="dek">Multi-strategy AI memory with 62 expert skills. Your context persists between sessions. Zero servers. No API calls. One command.</p>
-    <ul class="proof"><li>62 skills</li><li>6 runtimes</li><li>Open source</li></ul>
-  </div>
-  <div class="actions">
-    <div class="command">
-      <code translate="no">bash &lt;(curl -sL https://raw.githubusercontent.com/EliasOulkadi/shokunin/master/install.sh)</code>
-      <button type="button" class="copy" aria-label="Copy install command" title="Copy install command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
-      <span class="feedback" role="status"></span>
+  <section class="hero" aria-labelledby="name">
+    <h1 id="name">Project memory<br>for coding agents.</h1>
+    <p>Keep decisions on your machine and find them again in a new coding session, with the original note and its source.</p>
+    <div class="actions">
+      <a class="primary" href="#install"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="m3 4 6 6-6 6m7 0h8"/></svg> Get started</a>
+      <a class="secondary" href="./skills.html">Browse 62 skills <svg viewBox="0 0 20 20" width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <div class="links">
-      <a class="primary" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View on GitHub</a>
-      <a class="more" href="./skills.html">Browse all 62 skills <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </section>
+  <figure class="landscape" aria-label="Five search results, ranked from the highest peak to the lowest">
+    <div class="terrain">
+      <img src="./terrain.webp" width="1440" height="960" alt="" fetchpriority="high">
+      <canvas aria-hidden="true"></canvas>
+      <div class="peaks" role="group" aria-label="Inspect a ranked note">
+        <button type="button" class="peak" aria-pressed="true" aria-label="Rank 1, Docker on Fly"><span><b>#1</b> <span>Docker on Fly</span></span></button>
+        <button type="button" class="peak" aria-pressed="false" aria-label="Rank 2, SQLite FTS5"><span><b>#2</b> <span>SQLite FTS5</span></span></button>
+        <button type="button" class="peak" aria-pressed="false" aria-label="Rank 3, Retry-After"><span><b>#3</b> <span>Retry-After</span></span></button>
+        <button type="button" class="peak" aria-pressed="false" aria-label="Rank 4, Release rollback"><span><b>#4</b> <span>Release rollback</span></span></button>
+        <button type="button" class="peak" aria-pressed="false" aria-label="Rank 5, AURORA_87"><span><b>#5</b> <span>AURORA_87</span></span></button>
+      </div>
     </div>
-    <a class="overview" href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg> Read the technical overview</a>
-  </div>
-</section>
-<div class="rail">
-  <div class="press">
-    <svg class="engraving" viewBox="-300 -300 600 600" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width=".7">
-        <circle r="274" stroke-dasharray="1 9.76" stroke-width="6"/>
-        <circle r="263"/><circle r="186"/>
-        <g class="rosette"></g>
-      </g>
-    </svg>
-    <div class="cast" aria-hidden="true"></div>
-    <div class="cast" aria-hidden="true"></div>
-    <img src="./type-1.webp" width="800" height="800" alt="職" lang="ja" decoding="async" fetchpriority="high">
-    <img src="./type-2.webp" width="800" height="800" alt="人" lang="ja" decoding="async" fetchpriority="high">
-    <canvas aria-hidden="true"></canvas>
-  </div>
+    <figcaption>
+      <label class="prompt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+        <select id="query" aria-label="Replay a benchmark query">
+          <option value="0">How do we ship the backend?</option>
+          <option value="1">What replaced Redis?</option>
+          <option value="2">lunar rover telemetry</option>
+        </select>
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </label>
+    </figcaption>
+  </figure>
+  <section class="example" id="what">
+    <h2>What did we decide?</h2>
+    <p>Each peak is a saved note. Higher peaks rank earlier in the search. Choose a query or select a peak to read the original text.</p>
+    <div class="demo">
+      <div class="samples" aria-label="Example searches" role="group">
+        <button type="button" aria-pressed="true" data-ids="1,16,11,12,14">Deployment</button>
+        <button type="button" aria-pressed="false" data-ids="16,12,8,1,14">Database</button>
+        <button type="button" aria-pressed="false" data-ids="14,11,17,1,9">Unrelated query</button>
+      </div>
+      <div class="trace" aria-live="polite" aria-atomic="true">
+        <div class="question"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+          <div class="alternatives">
+          <strong aria-hidden="false">How do we ship the backend?</strong>
+          <strong aria-hidden="true">What replaced Redis?</strong>
+          <strong aria-hidden="true">lunar rover telemetry</strong>
+          </div>
+        </div>
+        <div class="alternatives quotes">
+          <blockquote data-name="Docker on Fly" data-id="1" aria-hidden="false">The production backend release is shipped with Docker on Fly.</blockquote>
+          <blockquote data-name="SQLite FTS5" data-id="16" aria-hidden="true">We replaced Redis with SQLite FTS5 for the text index.</blockquote>
+          <blockquote data-name="Retry-After" data-id="11" aria-hidden="true">For HTTP 429 honor Retry-After, do not immediately retry.</blockquote>
+          <blockquote data-name="Release rollback" data-id="12" aria-hidden="true">Rollback uses the last known release bundle from the artifacts store.</blockquote>
+          <blockquote data-name="AURORA_87" data-id="14" aria-hidden="true">Alias service AURORA_87 handles webhook deliveries.</blockquote>
+          <blockquote data-name="Brand colors" data-id="8" lang="es" aria-hidden="true">El nuevo logotipo utiliza tinta azul y el sello japonés.</blockquote>
+          <blockquote data-name="Reduced motion" data-id="17" aria-hidden="true">Turn off motion on reduced motion preference.</blockquote>
+          <blockquote data-name="Menu overflow" data-id="9" aria-hidden="true">The mobile navigation bug was traced to an overflowing grid column.</blockquote>
+        </div>
+        <code>alpha / case-1</code>
+        <div class="alternatives verdict">
+          <p aria-hidden="false">This is the expected note for this query.</p>
+          <p aria-hidden="true">This note was retrieved, but a different note answers the question.</p>
+          <p aria-hidden="true">The project has no answer to this query. Even the top result is unrelated.</p>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Recorded searches from the <a href="./benchmarks.html">4.3 benchmark</a>. <a href="./memory.html">Try your own note</a>.</p>
+  </section>
 </div>
-<!-- FEATURES -->
-<section class="section" id="what">
-  <header>
-    <h2>What it does</h2>
-    <p>Your AI agent forgets between sessions. Vector search alone misses exact keywords and can't filter by date. Shokunin fixes all three.</p>
-  </header>
-  <div class="features">
-    <div class="feature-card">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>
-      <h3>Multi-strategy recall</h3>
-      <p>ChromaDB vector search combined with BM25 keyword matching, temporal date-range filters, and reciprocal rank fusion. Pure Python. Zero dependencies.</p>
-    </div>
-    <div class="feature-card">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9l3 3-3 3m6 0h4"/></svg>
-      <h3>Session management</h3>
-      <p><code>session list</code> shows recent sessions with metadata. <code>session continue</code> loads full context (decisions, files, commands parsed automatically). No more guessing which session to resume.</p>
-    </div>
-    <div class="feature-card">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4v18h16V3h-4M9 2h6v4H9zM8 11h8m-8 5h5"/></svg>
-      <h3>MCP auto-logging</h3>
-      <p>Every MCP tool call logged to sessions/&lt;id&gt;.jsonl. 12 tools across 6 AI coding runtimes. Works in OpenCode, Claude Code, Cursor, Windsurf, Cline, and Continue. Zero agent coordination needed.</p>
-    </div>
+<!-- Client marks from @lobehub/icons-static-svg. See fonts/lobe-icons-LICENSE.txt. -->
+<nav class="clients" aria-label="Set up a coding agent">
+  <a href="#install" data-client="codex" aria-label="Set up Codex"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Codex</title><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"></path></svg>Codex</a>
+  <a href="#install" data-client="claude" aria-label="Set up Claude Code"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg>Claude Code</a>
+  <a href="#install" data-client="cursor" aria-label="Set up Cursor"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Cursor</title><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"></path></svg>Cursor</a>
+  <a href="#install" data-client="opencode" aria-label="Set up OpenCode"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>opencode</title><path d="M16 6H8v12h8V6zm4 16H4V2h16v20z"></path></svg>OpenCode</a>
+  <a href="#install" data-client="gemini" aria-label="Set up Gemini CLI"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path></svg>Gemini CLI</a>
+</nav>
+<section class="split" id="install">
+  <div><h2>Get started</h2>
+  <p>Run the 4.2.3 installer from a local checkout. You’ll need Git, Python 3.11+, Node.js 18+ and OpenCode.</p>
+  <a class="text" href="https://github.com/EliasOulkadi/shokunin#readme">Installation guide</a></div>
+  <div class="setup">
+    <div class="choice"><h3>Install Shokunin</h3><select aria-label="Operating system" id="os"><option value="linux">Linux</option><option value="windows">Windows</option></select></div>
+    <div class="command"><code translate="no">bash install.sh</code><button type="button" class="copy" aria-label="Copy command" title="Copy command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+    <p>Review the installer first. It changes your shell profile and OpenCode configuration.</p>
+    <div class="choice"><h3>MCP setup</h3><select id="client" aria-label="Coding agent"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="cursor">Cursor</option><option value="opencode">OpenCode</option><option value="gemini">Gemini CLI</option><option value="vscode">VS Code</option><option value="claude-desktop">Claude Desktop</option></select></div>
+    <div class="command"><code translate="no">codex mcp add shokunin -- python3 ~/.shokunin/memory/mcp-server.py</code><button type="button" class="copy" aria-label="Copy command" title="Copy command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+    <p id="access">Run after installation. Review the server permissions in your client.</p>
   </div>
 </section>
-
-</div>
-
-<!-- STATS -->
-<section class="section" id="stats">
-  <svg class="waves" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <p class="stats-line">Built on <strong>99+</strong> memory entries, <strong>62</strong> expert skills, <strong>12</strong> MCP tools, <strong>25+</strong> CI checks, and <strong>6</strong> AI runtimes.</p>
-</section>
-
-<!-- ARCHITECTURE -->
-<section class="section" id="architecture">
-  <header>
-    <h2>Architecture</h2>
-    <p>Seven layers. Clear boundaries. No server processes. Everything runs on your machine.</p>
-    <div class="assembly" aria-hidden="true">
-      <div class="cast"></div>
-      <img src="./memory-core.webp" width="560" height="560" alt="" loading="lazy" decoding="async">
-      <canvas></canvas>
-    </div>
-  </header>
-  <ol class="layers">
-    <li><strong>Config</strong> <code>~/.config/opencode/</code> <span>provider setup, MCP servers, agents, commands</span></li>
-    <li><strong>Instructions</strong> <code>~/AGENTS.md + CLAUDE.md</code> <span>global rules, session startup workflow</span></li>
-    <li><strong>Update</strong> <code>~/.shokunin/shokunin.json</code> <span>declarative manifest, drift detection</span></li>
-    <li><strong>Orchestration</strong> <code>~/.shokunin/scripts/</code> <span>session wrapping, healthchecks, cleanup</span></li>
-    <li><strong>Memory</strong> <code>~/.shokunin/memory/</code> <span>ChromaDB, MCP server, auto-log JSONL</span></li>
-    <li><strong>Skills</strong> <code>~/.config/opencode/skills/</code> <span>62 SKILL.md, automatic activation</span></li>
-    <li><strong>Infrastructure</strong> <code>~/.shokunin/backups/</code> <span>backups, logs, database files</span></li>
-  </ol>
-</section>
-
-<!-- SESSION MANAGEMENT -->
-<section class="section" id="sessions">
-  <header>
-    <h2>Session management</h2>
-  </header>
-  <div class="features">
-    <div class="feature-card">
-      <h3>List</h3>
-      <p><code>session list 3</code> shows recent sessions with date, project, entries, and summary. The agent runs it automatically at startup so you can pick where to continue.</p>
-    </div>
-    <div class="feature-card">
-      <h3>Continue</h3>
-      <p><code>session continue &lt;id&gt;</code> loads the full session. Parses text from session_end entries to extract decisions, files modified, and commands. Even if saved as one blob.</p>
-    </div>
-    <div class="feature-card">
-      <h3>Auto-log</h3>
-      <p>Every MCP tool call (<code>store_context</code>, <code>search_context</code>, <code>save_message</code>) writes to <code>sessions/&lt;id&gt;.jsonl</code> automatically. No agent coordination needed.</p>
-    </div>
-  </div>
-</section>
-
-<!-- MCP TOOLS -->
-<section class="section" id="tools">
-  <header>
-    <h2>MCP tools</h2>
-    <p>Twelve tools across six AI coding runtimes. All tools auto-logged to JSONL.</p>
-  </header>
-  <dl class="tools">
-    <div><dt><code>store_context</code></dt><dd>save text with type, tags, project, session_id</dd></div>
-    <div><dt><code>search_context</code></dt><dd>vector similarity search with project/tag filters</dd></div>
-    <div><dt><code>multi_search_context</code></dt><dd>vector + BM25 + temporal filter + RRF fusion (v4.2.1)</dd></div>
-    <div><dt><code>consolidate_memories</code></dt><dd>group old entries by project with keyword extraction</dd></div>
-    <div><dt><code>list_sessions</code></dt><dd>list recent sessions with metadata (v4.2.2)</dd></div>
-    <div><dt><code>continue_session</code></dt><dd>load full session context with parsed decisions/files (v4.2.2)</dd></div>
-    <div><dt><code>save_message</code></dt><dd>record individual message in session JSONL transcript</dd></div>
-    <div><dt><code>verify_file_path</code></dt><dd>verify file/directory exists with metadata (v4.2.2)</dd></div>
-    <div><dt><code>get_session_summary</code></dt><dd>summarize all entries in a given session</dd></div>
-    <div><dt><code>memory_index</code></dt><dd>generate MEMORY.md index from recent sessions, decisions, files</dd></div>
-    <div><dt><code>memory_stats</code></dt><dd>entries by type, signal-to-noise ratio, storage usage</dd></div>
-    <div><dt><code>memory_forget</code></dt><dd>mark memories as superseded, preserving original entries</dd></div>
-  </dl>
-  <div class="runtimes">
-    <div class="tool-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 512 512" fill="none"><rect width="512" height="512" rx="64" fill="#131010"/><path d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="white"/></svg><span>OpenCode</span></div>
-    <div class="tool-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></div>
-    <div class="tool-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="#000"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span></div>
-    <div class="tool-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4A90D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>Cline</span></div>
-    <div class="tool-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Continue</span></div>
-    <div class="tool-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="#3B82F6"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></svg><span>Windsurf</span></div>
-  </div>
-</section>
-
-<!-- HINDSIGHT -->
-<section class="section" id="comparison">
-  <header>
-    <h2>Comparison with Hindsight</h2>
-    <p>Hindsight (vectorize-io/hindsight) leads memory benchmarks (91.4% LongMemEval). We took the ideas that make sense for a local tool and left the enterprise dependencies.</p>
-  </header>
-  <table role="table" aria-label="Comparison with Hindsight">
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Aspect</th><th role="columnheader" scope="col">Shokunin</th><th role="columnheader" scope="col">Hindsight</th></tr></thead>
-    <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">Storage</th><td role="cell">ChromaDB (file, 30 MB)</td><td role="cell">PostgreSQL + pgvector</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Search strategies</th><td role="cell">2 (vector + BM25) + temporal</td><td role="cell">4 (semantic, BM25, graph, temporal)</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Result fusion</th><td role="cell">Reciprocal Rank Fusion</td><td role="cell">RRF + cross-encoder rerank</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">LLM dependency</th><td role="cell">None for memory ops</td><td role="cell">Required per retain() call</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Install</th><td role="cell">1 shell script</td><td role="cell">Docker or pip + PostgreSQL</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Offline</th><td role="cell">Full (no network)</td><td role="cell">Partial (needs LLM API)</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">MCP auto-log</th><td role="cell">Built-in</td><td role="cell">Not available</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Session mgmt</th><td role="cell">list/continue/save + text parsing</td><td role="cell">Not available</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- SKILLS -->
-<section class="section" id="skills">
-  <header>
-    <h2>Skills</h2>
-    <p>62 skills across 10 domains. Powered by Emil Kowalski (Sonner 13M+ weekly downloads, Linear), Paul Bakaus (ex-Google, ex-Disney, ex-Unity), and Leon Lin + blueemi. Each skill is a real engineering guide with Before/After tables, exact specs, pre-flight checklists, and cited sources.</p>
-    <a class="more" href="./skills.html">Browse all 62 skills <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-  </header>
-  <div>
-    <div class="domains">
-      <div class="feature-card"><h3>Infrastructure</h3><p>docker, kubernetes, terraform, ci-cd, db-admin</p></div>
-      <div class="feature-card"><h3>Backend</h3><p>api-forge, auth-architect, db-sculptor, error-handler, neon-postgres</p></div>
-      <div class="feature-card"><h3>Frontend</h3><p>component-forge, responsive-engine, motion-craft, landing-craft, aesthetic-web, ui-ux-pro-max, emil-design-eng, impeccable, taste, taste-soft, taste-minimalist</p></div>
-      <div class="feature-card"><h3>Mobile</h3><p>flutter, react-native</p></div>
-      <div class="feature-card"><h3>Quality</h3><p>test-commander, performance-profiler, code-review, comprehensive-review, cross-review, zen-review, zen-comprehensive-review</p></div>
-      <div class="feature-card"><h3>Content & Business</h3><p>communication, content-marketing, business-proposals, seo-geo, translate-craft, documentation</p></div>
-      <div class="feature-card"><h3>Documents</h3><p>kami (PDF), portfolio-auto, kagen (AI images)</p></div>
-      <div class="feature-card"><h3>Productivity</h3><p>git-workflow, windows-powershell, runbook-gen, strategy, brand-design, finance, legal-counsel, whendone-plus</p></div>
-      <div class="feature-card"><h3>AI Agents</h3><p>agent-browser, agent-tools, find-skills, skill-creator, research, humanize</p></div>
-      <div class="feature-card"><h3>System</h3><p>memory, chromadb, shokunin-update, init, efficient-coding, senior-engineer, plan, playwright, neon-postgres, web-security</p></div>
-    </div>
-    <p>Every skill follows the same v4.0 structure: YAML frontmatter for auto-discovery, sub-commands (design / audit / optimize), exact specifications (100-160ms for button press, hash passwords with Argon2id memory=19456), Before/After review tables, error handling tables, pre-flight production checklists, banned patterns, and cited sources. The motion-craft skill, for example, is 20 KB covering Emil Kowalski's exact easing curves, duration tables by element type, and a mandatory review format.</p>
-  </div>
-</section>
-
-<!-- BENCHMARKS -->
-<section class="section" id="benchmarks">
-  <header>
-    <h2>Benchmarks</h2>
-    <p>Measured on 15 queries (3 iterations x 5 queries) against 120+ real ChromaDB entries. The multi-strategy returns real-world sessions 60% of the time that vector-only misses completely.</p>
-  </header>
-
-  <div class="bench-highlight">
-    <div class="bench-highlight-item">
-      <span class="big-num good">100%</span>
-      <span class="sub">Any relevant hit</span>
-      <span class="vs">Both strategies</span>
-    </div>
-    <div class="bench-highlight-item bench-highlight-item--emphasis">
-      <span class="big-num good">60%</span>
-      <span class="sub">Real session hits</span>
-      <span class="vs">vs 0% vector-only</span>
-    </div>
-    <div class="bench-highlight-item">
-      <span class="big-num neutral">1.4s</span>
-      <span class="sub">Avg latency</span>
-      <span class="vs">+13.8% overhead</span>
-    </div>
-  </div>
-
-  <div class="bench-callout">
-    <p class="lead">The multi-strategy finds real sessions that vector-only never returns.</p>
-    <p class="detail">While the synthetic probe hit rate is lower (40% vs 100%), BM25 correctly prioritizes semantically richer real entries above the probe. 100% of queries return at least one relevant result.</p>
-  </div>
-
-  <div class="bench-chart">
-    <div class="bench-row">
-      <span class="bench-label">Real session hits</span>
-      <div class="bench-track"><span class="sr-only">Vector-only</span><div class="bench-bar vec" style="width: 0%"></div></div>
-      <span class="bench-val">0%</span>
-      <div class="bench-track"><span class="sr-only">Multi-strategy</span><div class="bench-bar mul" style="width: 60%"></div></div>
-      <span class="bench-val">60%</span>
-    </div>
-    <div class="bench-row">
-      <span class="bench-label">Any relevant hit</span>
-      <div class="bench-track"><span class="sr-only">Vector-only</span><div class="bench-bar vec" style="width: 100%"></div></div>
-      <span class="bench-val">100%</span>
-      <div class="bench-track"><span class="sr-only">Multi-strategy</span><div class="bench-bar mul" style="width: 100%"></div></div>
-      <span class="bench-val">100%</span>
-    </div>
-    <div class="bench-row">
-      <span class="bench-label">Probe hit rate</span>
-      <div class="bench-track"><span class="sr-only">Vector-only</span><div class="bench-bar vec" style="width: 100%"></div></div>
-      <span class="bench-val">100%</span>
-      <div class="bench-track"><span class="sr-only">Multi-strategy</span><div class="bench-bar mul" style="width: 40%"></div></div>
-      <span class="bench-val">40%</span>
-    </div>
-    <div class="bench-row">
-      <span class="bench-label">Avg latency</span>
-      <div class="bench-track"><span class="sr-only">Vector-only</span><div class="bench-bar vec" style="width: 87%"></div></div>
-      <span class="bench-val">1293ms</span>
-      <div class="bench-track"><span class="sr-only">Multi-strategy</span><div class="bench-bar mul" style="width: 100%"></div></div>
-      <span class="bench-val">1471ms</span>
-    </div>
-    <div class="bench-legend">
-      <span><span class="ldot vec"></span> Vector-only</span>
-      <span><span class="ldot mul"></span> Multi-strategy</span>
-    </div>
-  </div>
-
-  <div class="bench-footnote">
-    <span>Embedding: all-MiniLM-L6-v2 (22M, 384-dim) · BM25: k1=1.5, b=0.75 · Fusion: RRF k=60</span>
-    <a href="https://github.com/EliasOulkadi/shokunin/tree/master/benchmarks">Full methodology and reproduction steps</a>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <header>
-    <h2>FAQ</h2>
-  </header>
-  <div>
-    <details class="faq-item">
-      <summary class="faq-q">Does it work offline?</summary>
-      <p class="faq-a">Yes. Everything runs locally. No cloud dependency, no API calls per memory operation, no telemetry.</p>
+<section class="split" id="architecture">
+  <div><h2>Architecture</h2><p>The 4.3 development version filters by project before ranking results. <a href="./memory.html">Explore how memory works</a>.</p></div>
+  <div class="reference">
+    <details open><summary>How recall works</summary>
+      <p>BM25 matches names and exact terms. A local embedding model finds related text. Reciprocal rank fusion combines the two lists by record ID. Date filters use UTC.</p>
+      <p>Save a revision under the same topic to replace an older decision in search results.</p>
     </details>
-    <details class="faq-item">
-      <summary class="faq-q">What runtimes are supported?</summary>
-      <p class="faq-a">OpenCode, Claude Code, Cursor, Cline, Continue.dev, and Windsurf. MCP templates included for each.</p>
+    <details id="sessions"><summary>Session management</summary>
+      <p>List recent sessions, read a summary or load the saved entries for a session. Only messages explicitly sent to <code>save_message</code> appear in the transcript.</p>
+      <pre>shokunin memory session list
+shokunin memory recall "release process"</pre>
     </details>
-    <details class="faq-item">
-      <summary class="faq-q">Do I need an NVIDIA API key?</summary>
-      <p class="faq-a">No. OpenCode Go is the default provider and works without any key. NVIDIA is optional.</p>
+    <details id="tools"><summary>MCP tools</summary>
+      <h3>Read only</h3>
+      <pre>search_context       multi_search_context
+list_sessions        get_session_summary
+continue_session     memory_stats
+verify_file_path</pre>
+      <h3>Also available with write access</h3>
+      <pre>store_context        save_message
+memory_index         consolidate_memories
+memory_forget</pre>
     </details>
-    <details class="faq-item">
-      <summary class="faq-q">How is this different from Hindsight?</summary>
-      <p class="faq-a">Shokunin is local-first (no servers, no Docker). Hindsight is enterprise (better benchmarks, heavier infrastructure). They solve overlapping problems at different scales.</p>
+    <details><summary>Files on disk</summary>
+      <dl>
+        <dt>Client configuration</dt><dd>Each client reads its own MCP settings.</dd>
+        <dt>Instructions</dt><dd>AGENTS.md and CLAUDE.md</dd>
+        <dt>Updates</dt><dd>~/.shokunin/shokunin.json</dd>
+        <dt>Commands</dt><dd>~/.shokunin/scripts/</dd>
+        <dt>Project memory</dt><dd>~/.shokunin/memory/</dd>
+        <dt>Skills</dt><dd>Client-specific directories</dd>
+        <dt>Runtime</dt><dd>~/.shokunin/venv/</dd>
+      </dl>
     </details>
-    <details class="faq-item">
-      <summary class="faq-q">How do I install?</summary>
-      <p class="faq-a">Full install (Windows): <code>irm https://raw.githubusercontent.com/EliasOulkadi/shokunin/master/install.ps1 | iex</code>. Linux: <code translate="no">bash &lt;(curl -sL https://raw.githubusercontent.com/EliasOulkadi/shokunin/master/install.sh)</code>. <br>Skills-only (no ChromaDB): <code>irm https://raw.githubusercontent.com/EliasOulkadi/shokunin/master/install-skills.ps1 | iex</code></p>
+    <details id="comparison"><summary>Comparison with Hindsight</summary>
+      <p>Shokunin retrieves saved notes from ChromaDB. It can rank them without calling a language model. <a href="https://github.com/vectorize-io/hindsight">Hindsight</a> uses PostgreSQL and includes model-based fact extraction and reflection.</p>
+      <p>The benchmark only measures Shokunin. The two projects have different evaluation sets.</p>
     </details>
   </div>
 </section>
-
+<section class="split" id="benchmarks">
+  <div><h2>Benchmarks</h2><p>We tested the 4.3 development version on 22 notes across two projects. For 18 questions with known answers, we checked where the correct note appeared.</p>
+  <a class="text" href="./benchmarks.html">Inspect the benchmark</a></div>
+  <div><table aria-label="Correct notes found in 18 searches">
+    <thead><tr><th scope="col">Search</th><th scope="col">First result</th><th scope="col">Top five</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lexical</th><td>14 / 18</td><td>16 / 18</td></tr>
+      <tr><th scope="row">Vector</th><td>15 / 18</td><td>18 / 18</td></tr>
+      <tr><th scope="row">Hybrid</th><td>16 / 18</td><td>18 / 18</td></tr>
+    </tbody></table>
+    <p class="fine">Three more queries had no answer. Hybrid search still returned candidates for all three. Check the source before acting on a result.</p>
+  </div>
+</section>
+<section class="split" id="skills">
+  <div><h2>Skills</h2><p>Keep a workflow alongside the project. Choose individual guides or install the full collection.</p>
+    <a class="text" href="./skills.html">Browse all 62 skills</a></div>
+  <div class="shortlist">
+    <a href="./skills.html#docker"><code>docker</code>Build a smaller container image</a>
+    <a href="./skills.html#playwright"><code>playwright</code>Test a browser workflow</a>
+    <a href="./skills.html#impeccable"><code>impeccable</code>Review an interface</a>
+    <a href="./skills.html#memory"><code>memory</code>Save a project decision</a>
+  </div>
+</section>
+<section class="split" id="faq">
+  <div><h2>FAQ</h2><a class="text" href="./faq.html">Search all questions</a></div>
+  <div class="reference">
+    <details><summary>What stays on my machine?</summary><p>Shokunin stores notes and computes embeddings locally. The installer and the initial model download need a connection. Your agent may send retrieved context to its configured provider.</p></details>
+    <details><summary>Does Shokunin save every conversation?</summary><p>No. A client or user has to send a note or message. To save a note on Linux, run</p><pre>python3 ~/.shokunin/scripts/chroma-helper.py save "Use the direct Postgres connection for migrations" db-setup decision</pre></details>
+    <details><summary>Can I use skills without memory?</summary><p>Yes. Run <code>bash install-skills.sh</code> on Linux or <code>.\install-skills.ps1</code> in PowerShell to install just the OpenCode guides.</p></details>
+    <details><summary>Which version can I install?</summary><p>The public installer ships 4.2.3. The project filters, read-only client connections and updated guides shown here are in development for 4.3.</p></details>
+    <details><summary>How can I check the installation?</summary><p>Restart your shell, then check the MCP server list in your client. For Codex, run <code>codex mcp list</code>. Approve the project and server only if you trust them.</p></details>
+  </div>
+</section>
 </main>
-<footer class="wrap">
-  <p>
-    <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="https://github.com/EliasOulkadi/shokunin/blob/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="https://github.com/EliasOulkadi/shokunin#readme">Docs</a>
-    <span class="sep" aria-hidden="true">·</span>
-    MIT License · v4.2.3
-  </p>
-  <p><span lang="ja">職人</span> the artisan spirit. Built with care.</p>
+<footer class="wrap"><a class="brand" href="./index.html"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
+  <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
+  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="#main">Back to top</a>
 </footer>
 </body>
 </html>
