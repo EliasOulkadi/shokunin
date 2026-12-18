@@ -31,7 +31,8 @@
 <script src="./terrain.js" defer></script>
 <style>
   #studio { padding-bottom: clamp(32px, 3.2vw, 56px) }
-  #studio-preview { margin: 0 var(--pad) clamp(36px, 5vw, 96px) }
+  /* Keep the app's expanded sidebar on smaller laptops where it already fits. */
+  #studio-preview { margin: 0 max(var(--pad), min(7vw, 50vw - 612px)) clamp(36px, 5vw, 96px) }
   #studio-preview .studio-window { position: relative; isolation: isolate; border-radius: 12px; box-shadow: 0 8px 48px -16px color-mix(in srgb, var(--ink) 9%, transparent) }
   [data-theme="dark"] #studio-preview .studio-window::before {
     content: ""; pointer-events: none; position: absolute; z-index: 0;
@@ -52,7 +53,7 @@
     #studio-preview .studio-window:is(:hover, :focus-within, .engaged)::after { opacity: 0 }
   }
   @media (prefers-reduced-motion: reduce) { #studio-preview .studio-window::after { transition: none } }
-  #studio-preview iframe { position: relative; display: block; width: 100%; height: clamp(760px, 56vw, 1080px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
+  #studio-preview iframe { position: relative; display: block; width: 100%; height: clamp(736px, 54vw, 1040px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
   #studio-preview iframe:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0 }
   #studio-preview figcaption { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; color: var(--muted) }
   #studio-preview .cooking { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); font-size: 16px; font-weight: 480; letter-spacing: -.02em }
