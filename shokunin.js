@@ -13,10 +13,36 @@ if (themeSwitch) {
     chromeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim();
     if (changed) document.dispatchEvent(new Event('themechange'));
   }
+  let themeTransition;
   themeSwitch.addEventListener('click', () => {
-    themeChoice = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('shokunin:theme', themeChoice); } catch {}
-    applyTheme();
+    const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const changeTheme = () => {
+      themeChoice = nextTheme;
+      try { localStorage.setItem('shokunin:theme', themeChoice); } catch {}
+      applyTheme();
+    };
+    if (themeTransition) {
+      themeTransition.skipTransition();
+      themeTransition = null;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      changeTheme();
+      return;
+    }
+    if (typeof document.startViewTransition === 'function') {
+      const transition = document.startViewTransition(changeTheme);
+      themeTransition = transition;
+      const clear = () => {
+        if (themeTransition === transition) themeTransition = null;
+      };
+      transition.finished.then(clear, clear);
+      return;
+    }
+    changeTheme();
+    themeSwitch.animate(
+      [{ transform: 'rotate(-20deg) scale(.85)' }, { transform: 'rotate(0) scale(1)' }],
+      { duration: 280, easing: 'ease-out' }
+    );
   });
   function syncTheme() {
     try {
