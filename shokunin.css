@@ -91,7 +91,7 @@ p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
 .terrain :is(canvas,img) { mask-image: linear-gradient(90deg, transparent, black 23%) }
 .terrain img { filter: invert(1); mix-blend-mode: multiply }
 [data-theme=dark] .terrain img { filter: none; mix-blend-mode: screen }
-.rendered img, .terrain:not(.rendered) canvas:not(.snow) { opacity: 0 }
+.rendered img, .terrain:not(.rendered) canvas { opacity: 0 }
 .peak { pointer-events: auto; position: absolute; width: 42px; height: 42px; margin: -21px; border-radius: 50%; display: grid; place-items: center }
 .peak::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper) }
 .peak[aria-pressed=true], .peak:focus-visible { z-index: 1 }
@@ -122,19 +122,6 @@ p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
   width: min(47ch, 84%); min-height: 3em;
 }
 .peak-note[data-warning] { color: var(--signal) }
-.terrain-controls { display: flex; align-items: center; gap: 6px; max-width: 100% }
-.snow-toggle {
-  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
-  color: var(--muted); border-radius: 50%;
-}
-.snow-toggle:hover, .snow-toggle:focus-visible { color: var(--ink); background: var(--soft) }
-.snow-toggle:not(.paused) .play, .snow-toggle.paused .pause { display: none }
-@media (max-width: 360px) {
-  .terrain-controls { gap: 0 }
-  .terrain-controls .prompt select { padding-inline: 35px }
-  .terrain-controls .prompt svg { left: 11px }
-  .terrain-controls .prompt svg:last-child { left: auto; right: 11px }
-}
 .prompt { display: grid; grid-template-columns: 1fr; position: relative; max-width: 100%; align-items: center }
 .prompt select {
   appearance: none; background: var(--paper); padding: 12px 42px; width: 100%; border: 1px solid var(--strong);
