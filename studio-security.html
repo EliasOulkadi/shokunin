@@ -605,78 +605,118 @@ const controlNotes=[
 </script>
 <script>
 /*
- * An orthographic point surface for a fixed set of review priorities.
- * Based on Shokunin's deterministic ridge field (MIT, see Shokunin-LICENSE.txt).
- * Screen positions stay fixed while reviewing evidence. The pulse follows selection.
+ * Studio's relief map. Each entry is [east, depth, priority, width, length].
+ * The map and the interactive markers share the same oblique projection.
  */
-const summits=[[.517,-.14,.83],[.204,-.28,.53],[.813,-.21,.438],[.342,.355,.32],[.693,.425,.238]];
-function summitPos([x,z,h]){return [100*(x-.027*z),100*(.854+.32*z-.704*h)]}
-const surfaceCache=new Map();
+const summits=[
+  [.51,.550,1,   .174,.205],
+  [.19,.615,.73, .139,.183],
+  [.810,.642,.56, .125,.161],
+  [.35,.765,.40, .122,.126],
+  [.612,.840,.30, .117,.104]
+];
+function summitPos([x,z,h]){return [100*(x+.045*h),100*(z-.31*h)]}
+
+function reliefContours(){
+  const cols=202,rows=118,stride=cols+1;
+  const samples=new Float32Array(stride*(rows+1));
+  const {sin,cos,exp}=Math;
+  for(let j=1;j<rows;j++){
+    const z=j/rows;
+    for(let i=1;i<cols;i++){
+      const x=i/cols;
+      let height=0;
+      // Warp the slopes, leaving the summit coordinates fixed.
+      const bend=.025*sin(x*23+z*13)+.012*cos(z*29-x*41)+.005*sin(z*63+x*74);
+      const fold=.038*cos(x*17-z*11)+.017*sin(x*49+z*18)+.009*cos(z*58-x*51);
+      for(const [a,b,peak,rx,rz] of summits){
+        const dx=x-a,dz=z-b;
+        const weight=1-exp(-60*(dx*dx+dz*dz));
+        const u=(dx+weight*bend+.19*dz)/rx,v=(dz+weight*fold)/rz;
+        const hill=peak*exp(-1.5*(u*u+v*v));
+        height+=hill**4;
+      }
+      const edge=Math.min(1,x*15,(1-x)*15,z*12,(1-z)*12);
+      samples[j*stride+i]=height**.25*edge;
+    }
+  }
+
+  // Join crossings by grid edge. Closed paths let each terrace hide the
+  // slope behind it, without painting over the interactive HTML controls.
+  const contours=[];
+  for(let level=1;level<=31;level++){
+    const h=level/32,links=new Map(),vertices=new Map();
+    function cross(edge,k,step){
+      if(vertices.has(edge))return edge;
+      const t=(h-samples[k])/(samples[k+step]-samples[k]);
+      const x=(k%stride+(step===1?t:0))/cols;
+      const z=(Math.floor(k/stride)+(step===stride?t:0))/rows;
+      vertices.set(edge,summitPos([x,z,h]));
+      return edge;
+    }
+    function join(a,b){
+      if(!links.has(a))links.set(a,[]);
+      if(!links.has(b))links.set(b,[]);
+      links.get(a).push(b);links.get(b).push(a);
+    }
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const k=j*stride+i;
+      const a=samples[k]>=h,b=samples[k+1]>=h,c=samples[k+stride+1]>=h,d=samples[k+stride]>=h;
+      if(a===b&&b===c&&c===d)continue;
+      const edges=[];
+      if(a!==b)edges.push(cross(2*k,k,1));
+      if(b!==c)edges.push(cross(2*(k+1)+1,k+1,stride));
+      if(c!==d)edges.push(cross(2*(k+stride),k+stride,1));
+      if(d!==a)edges.push(cross(2*k+1,k,stride));
+      if(edges.length===4){
+        if(a)edges.unshift(edges.pop());
+        join(edges[2],edges[3]);
+      }
+      join(edges[0],edges[1]);
+    }
+    for(const start of links.keys()){
+      const path=[];
+      let next=start;
+      while(links.has(next)){
+        path.push(vertices.get(next));
+        const [a,b]=links.get(next);
+        links.delete(next);
+        next=links.has(a)?a:b;
+      }
+      contours.push({path,level});
+    }
+  }
+  return contours;
+}
+
+let relief;
 function terrainImage(canvas,selection,light){
   if(!canvas)return;
-  const w=1980,h=960,key=selection+':'+light;
-  canvas.width=w;canvas.height=h;
+  const w=canvas.width=1980,h=canvas.height=960;
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx)return;
-  if(surfaceCache.has(key)){ctx.drawImage(surfaceCache.get(key),0,0);return}
-  const {min,max,sqrt,floor,abs,exp}=Math, clamp=x=>max(0,min(1,x)),curve=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
-  let seed=9842;
-  const field=Float32Array.from({length:65536},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296});
-  function noise(x,z){
-    let a=floor(x),b=floor(z),u=curve(x-a),v=curve(z-b),p=(a+256*b)&65535;
-    return lerp(lerp(field[p],field[(p+1)&65535],u),lerp(field[(p+256)&65535],field[(p+257)&65535],u),v)
-  }
-  const cols=305,rows=226, depth=2.6,dx=1/cols,dz=depth/rows;
-  const data=new Float32Array((cols+1)*(rows+1)), [cx,cz]=summits[selection];
-  for(let j=0;j<=rows;j++){
-    const z=j*dz-1.42;
-    for(let i=0;i<=cols;i++){
-      const x=i*dx;let top=0,dist=2;
-      for(let [a,b,t] of summits){
-        let d=Math.hypot((x-a)*2.09,(z-b)*.855);
-        dist=min(dist,d);top=max(top,t*exp(-d*(2.05+1.3*d)/(.74+.46*t)))
-      }
-      let u=9*x+1.15*noise(6*x,3*z),v=3.3*z+noise(4*z,8*x),amp=.108,rough=0;
-      for(let f=0;f<5;f++){
-        rough+=amp*(.53-abs(noise(u,v)*2-1));
-        [u,v]=[1.71*u+1.16*v,1.71*v-1.16*u];amp*=.54
-      }
-      data[j*(cols+1)+i]=top+min(1,dist*7)*rough*(.4+top*1.55)
+  const paper=light?'#faf9f5':'#050505',ink=light?'#141413':'#f5f4ed',signal=light?'#ae310c':'#ff7148';
+  ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);
+  ctx.lineJoin='round';
+  relief??=reliefContours();
+  const [sx,sz,peak,rx,rz]=summits[selection];
+  for(const {path,level} of relief){
+    const t=level/32;
+    const accent=t>Math.max(peak*.44,peak-.29)&&t<=peak+.005&&path.every(([x,y])=>
+      Math.hypot((x/100-.045*t-sx)/rx,(y/100+.31*t-sz)/rz)<1.1);
+    ctx.beginPath();
+    for(const [x,y] of path)ctx.lineTo(w*x/100,h*y/100);
+    ctx.closePath();
+    ctx.fillStyle=paper;ctx.globalAlpha=1;ctx.fill();
+    if(accent){
+      ctx.fillStyle=signal;ctx.globalAlpha=.035+.09*t/peak;ctx.fill();
     }
-  }
-  const base=light?'#faf9f5':'#050505',ink=light?'#141413':'#f5f4ed',signal=light?'#ae310c':'#ff7148';
-  ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
-  const horizon=new Float32Array(w).fill(h);
-  for(let j=rows-1;j>0;j--){
-    let z=j*dz-1.42;
-    for(let i=1;i<cols;i++){
-      let x=i*dx, k=j*(cols+1)+i,t=data[k],y=.854+.32*z-.704*t,px=(x-.027*z)*w,py=y*h;
-      const offset=floor(px);
-      if(py>horizon[offset]+1.1||offset<0||offset>=w)continue;
-      horizon.fill(py,max(0,offset-3),offset+4);
-      let fade=curve(clamp((1-y)/.235))*curve(clamp((1.05-Math.hypot((x-.5)*1.3,z))/.49))*curve(clamp(min(x,1-x)*9));
-      if(fade<.005)continue;
-      let sx=(data[k+1]-data[k-1])/(4*dx),sz=(data[k+cols+1]-data[k-cols-1])/(2*dz);
-      let slope=clamp((.59+.83*sx-.18*sz)/sqrt(1+sx*sx+sz*sz));
-      let grain=field[k%65536],glow=curve(clamp(1-Math.hypot((x-cx)*2.2,z-cz)/.16));
-      let alpha=fade*clamp((.10+.80*slope+.45*t)*(.68+.56*grain)+glow*.52);
-      const r=(.54+1.13*slope+.55*grain+.37*t+glow*.52);
-      ctx.fillStyle=glow>.085?signal:ink;
-      ctx.globalAlpha=clamp(alpha*(light?1.05:1));
-      ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill();
-      if(t>.06&&i<cols-1){
-        const tn=data[k+1],band=t*11;
-        if(abs(band-Math.round(band))<.064||t>.46&&abs(t*24-Math.round(t*24))<.045){
-          ctx.strokeStyle=ctx.fillStyle;ctx.globalAlpha=fade*(.085+slope*.16);ctx.lineWidth=1.3;
-          ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+dx*w,py+(t-tn)*h*.704);ctx.stroke()
-        }
-      }
-    }
+    ctx.lineWidth=level%4===0?3.5:2.1;
+    ctx.strokeStyle=accent?signal:ink;
+    ctx.globalAlpha=accent ? .54+.44*t/peak:Math.min(.88,.16+.8*t+(level%4===0 ? .19:0));
+    ctx.stroke();
   }
   ctx.globalAlpha=1;
-  let cache=document.createElement('canvas');cache.width=w;cache.height=h;cache.getContext('2d').drawImage(canvas,0,0);
-  if(surfaceCache.size>=4)surfaceCache.delete(surfaceCache.keys().next().value);
-  surfaceCache.set(key,cache)
 }
 
 </script>
