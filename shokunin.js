@@ -154,6 +154,10 @@ if (client) {
       cursor: test, vscode: test, 'claude-desktop': test
     };
     connect.textContent = commands[client.value];
+    for (const link of document.querySelectorAll('[data-client]')) {
+      if (link.dataset.client === client.value) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
     const instructions = {
       opencode: 'The full installer supplies an OpenCode configuration. Verify that memory appears in the list before use.',
       vscode: 'Check the file, then use MCP: Add Server in VS Code. Choose stdio and enter the Python command below.',
@@ -179,71 +183,129 @@ if (client) {
   refreshSetup();
 }
 
-const search = document.querySelector('#search');
-if (search) {
-  const category = document.querySelector('#category');
-  const results = document.querySelector('#results');
-  const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-  const domains = Array.from(document.querySelectorAll('.domain'), domain => {
-    const title = domain.querySelector('h2').textContent;
-    category.add(new Option(title, title));
-    const items = Array.from(domain.querySelectorAll('details'), item => ({
-      item, words: normalize(title + ' ' + item.querySelector('summary').innerText + ' ' + item.id.replaceAll('-', ' '))
-    }));
-    return { domain, title, items };
+// Keep the numbers in the table as the single source for the visual comparison.
+for (const cell of document.querySelectorAll('.report tbody td')) {
+  const [hits, total] = cell.textContent.split('/').map(Number);
+  const score = document.createElement('span');
+  score.className = 'score';
+  score.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < total; i++) {
+    const tick = document.createElement('i');
+    if (i >= hits) tick.className = 'miss';
+    score.append(tick);
+  }
+  cell.prepend(score);
+}
+
+// Display the instructions first. The source view and clipboard retain the
+// front matter, so a copied guide can still be saved as SKILL.md.
+function prepareGuide(guide) {
+  const block = guide.querySelector('pre');
+  const source = block.textContent;
+  const instructions = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n\s*/, '');
+  const toolbar = document.createElement('div');
+  toolbar.className = 'guide-tools';
+  const toggle = document.createElement('button');
+  const copy = document.createElement('button');
+  copy.textContent = 'Copy SKILL.md';
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  toolbar.append(toggle, status, copy);
+  block.before(toolbar);
+
+  function showSource(full) {
+    toggle.textContent = full ? 'Read instructions' : 'View source';
+    block.textContent = full ? source : instructions;
+    block.scrollTop = 0;
+  }
+  showSource(false);
+  toggle.addEventListener('click', () => showSource(block.textContent !== source));
+  let timer;
+  copy.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(source);
+      status.textContent = 'Copied';
+    } catch {
+      showSource(true);
+      window.getSelection().selectAllChildren(block);
+      status.textContent = 'Selected';
+    }
+    timer = setTimeout(() => { status.textContent = ''; }, 2500);
   });
-  function filter() {
+}
+
+const filters = document.querySelector('.filters');
+if (filters) {
+  const search = filters.querySelector('input');
+  const select = filters.querySelector('select');
+  const results = filters.querySelector('output');
+  const skills = search.id === 'search';
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'clear';
+  reset.textContent = 'Clear';
+  reset.setAttribute('aria-label', 'Clear search and filters');
+  filters.append(reset);
+  const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const groups = Array.from(document.querySelectorAll('.domain'), domain => {
+    const title = domain.querySelector('h2').textContent;
+    if (skills) select.add(new Option(title, title));
+    const items = Array.from(domain.querySelectorAll('details'), item => ({
+      item,
+      category: skills ? title : item.dataset.outcome,
+      words: normalize(skills
+        ? title + ' ' + item.querySelector('summary').textContent + ' ' + item.id.replaceAll('-', ' ')
+        : item.textContent)
+    }));
+    return { domain, items };
+  });
+  function filter(event) {
+    // When filtering far down the list, show the first match below the toolbar.
+    const pinned = event && filters.getBoundingClientRect().top <= 0;
     const terms = normalize(search.value).split(/\s+/);
     let count = 0;
-    for (const {domain, title, items} of domains) {
+    for (const {domain, items} of groups) {
       const previous = count;
-      for (const {item, words} of items) {
-        item.hidden = (category.value !== '' && category.value !== title) || !terms.every(term => words.includes(term));
+      for (const {item, category, words} of items) {
+        item.hidden = !!(select?.value && category !== select.value) || !terms.every(term => words.includes(term));
         if (!item.hidden) count++;
       }
       domain.hidden = count === previous;
     }
-    results.textContent = count ? count + (count === 1 ? ' skill' : ' skills') : 'No matches. Try a shorter search.';
+    const label = skills ? 'skill' : 'result';
+    results.textContent = count ? count + ' ' + label + (count === 1 ? '' : 's') : 'No matches';
+    reset.hidden = !search.value && !select?.value;
+    if (pinned) {
+      const top = filters.previousElementSibling.getBoundingClientRect().bottom + scrollY;
+      window.scrollTo({top, behavior: 'instant'});
+    }
   }
   search.addEventListener('input', filter);
-  category.addEventListener('change', filter);
+  select?.addEventListener('change', filter);
+  reset.addEventListener('click', event => {
+    search.value = '';
+    if (select) select.value = '';
+    filter(event);
+    search.focus({preventScroll: true});
+  });
   function openSkill() {
     const target = document.getElementById(location.hash.slice(1));
     if (target?.matches('#catalog details')) {
-      search.value = category.value = '';
+      search.value = select.value = '';
       filter();
       target.open = true;
       target.scrollIntoView();
     }
   }
-  window.addEventListener('hashchange', openSkill);
   filter();
-  openSkill();
-}
-
-const filterBox = document.querySelector('#filter');
-if (filterBox) {
-  const outcome = document.querySelector('#outcome');
-  const matches = document.querySelector('#matches');
-  const groups = [...document.querySelectorAll('.domain')];
-  const clean = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
-  function filterRows() {
-    const terms = clean(filterBox.value).split(/\s+/);
-    let count = 0;
-    for (const group of groups) {
-      const previous = count;
-      for (const row of group.querySelectorAll('details')) {
-        const words = clean(row.textContent);
-        row.hidden = (outcome?.value && outcome.value !== row.dataset.outcome) || !terms.every(term => words.includes(term));
-        if (!row.hidden) count++;
-      }
-      group.hidden = previous === count;
+  if (skills) {
+    for (const guide of document.querySelectorAll('#catalog details')) {
+      guide.addEventListener('toggle', () => prepareGuide(guide), {once: true});
     }
-    matches.textContent = count ? count + (count === 1 ? ' result' : ' results') : 'No matches. Try a shorter search.';
+    window.addEventListener('hashchange', openSkill);
+    openSkill();
   }
-  filterBox.addEventListener('input', filterRows);
-  outcome?.addEventListener('change', filterRows);
-  filterRows();
 }
 
 const form = document.querySelector('#save-note');
@@ -273,6 +335,7 @@ if (form) {
     }
     const note = document.createElement('li');
     const source = document.createElement('code');
+    note.className = 'saved';
     source.textContent = 'Session 1';
     const value = document.createElement('p');
     value.textContent = text;

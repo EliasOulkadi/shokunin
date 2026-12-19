@@ -48,10 +48,10 @@ button, select, summary { cursor: pointer }
 [hidden], .theme-switch[aria-pressed=false] .sun, .theme-switch[aria-pressed=true] .moon { display: none !important }
 .skip { position: absolute; background: var(--panel); padding: 10px; left: 10px; top: -90px; z-index: 4 }
 .skip:focus { top: 10px }
-.wrap { width: 100%; padding-inline: var(--pad) }
+.wrap { width: 100%; max-width: 1920px; margin-inline: auto; padding-inline: var(--pad) }
 body > header { border-bottom: 1px solid var(--line) }
 .mast, .brand, .mast nav, .repo, .actions, .clients a, .actions a, footer, .choice, .filters, .question, .command, .shortlist a { display: flex; align-items: center }
-.mast { min-height: 74px; gap: 20px; position: relative; z-index: 2 }
+.mast { min-height: 68px; gap: 20px; position: relative; z-index: 2 }
 .brand { gap: 9px; font-size: 22px; font-weight: 620; letter-spacing: -.04em }
 .mast nav { margin-left: 32px; gap: clamp(18px, 2.4vw, 34px); color: var(--muted) }
 .mast nav, .repo, footer, .fine, .setup p, .text { font-size: 14px; font-weight: 450 }
@@ -130,42 +130,55 @@ p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
 .prompt select:hover { border-color: var(--muted) }
 .prompt svg { position: absolute; left: 16px; pointer-events: none; color: var(--muted); width: 16px }
 .prompt svg:last-child { left: auto; right: 16px }
-.example { grid-column: 1; padding: 52px 0 76px var(--pad); margin-right: 6%; z-index: 1; position: relative }
+.example { grid-column: 1; padding: 56px 0 72px var(--pad); margin-right: 6%; z-index: 1; position: relative }
 .example::before { content: ''; height: 1px; background: var(--line); position: absolute; inset: 0 0 auto var(--pad) }
 .example > p { max-width: 51ch }
+.example-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline }
+.example-links a + a { color: var(--muted) }
 .example .demo { margin-top: 24px }
 .alternatives { display: grid; min-width: 0 }
 .alternatives > * { grid-area: 1 / 1 }
 .alternatives [aria-hidden=true] { visibility: hidden }
-.verdict p { align-self: center }
+
 .trace .verdict p:last-child { color: var(--signal) }
 [data-theme=dark] .brand img { filter: invert(1) }
 
 .clients, .split, .filters, .domain { border-top: 1px solid var(--line); position: relative }
-.clients { display: flex; justify-content: space-between; padding: 21px var(--pad) }
+.clients { display: flex; justify-content: space-between; padding: 20px var(--pad) }
 .clients a { gap: 9px; min-height: 52px; justify-content: center; color: var(--muted); font-size: clamp(16px,1.5vw,20px); font-weight: 580; letter-spacing: -.035em }
 .clients svg { font-size: 1.35em }
+.clients [aria-current] { color: var(--ink) }
+.clients [aria-current]::after { background: var(--signal) }
+.clients a { position: relative }
+.clients a::after { content: ''; position: absolute; inset: auto 0 0; height: 2px }
 .split, .domain { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 8%; padding: clamp(56px, 5vw, 96px) var(--pad) }
-.split > div > p:not(.fine) { font-size: clamp(17px,1.25vw,20px); max-width: 43ch }
+.split > div:not(.setup) > p:not(.fine) { font-size: clamp(17px,1.25vw,20px); max-width: 43ch }
 .text, p a, .reference a { text-decoration: underline; color: var(--blue) }
 .text { display: inline-block; margin-top: 22px }
 
 .demo { border: 1px solid var(--line); border-radius: 12px; background: var(--panel) }
-.samples { display: flex; gap: 21px; border-bottom: 1px solid var(--line); padding-inline: 24px }
-.samples button { min-height: 50px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--muted); font-weight: 500 }
-.samples [aria-pressed=true] { border-color: var(--ink); color: var(--ink) }
+.samples { display: flex; gap: 24px; border-bottom: 1px solid var(--line); padding-inline: 24px }
+.samples button { min-height: 48px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--muted); font-weight: 500 }
+.samples [aria-pressed=true] { border-color: var(--signal); color: var(--ink) }
 .trace { padding: 24px }
 .question { gap: 10px; font-size: 15px }
 .question svg { flex: none }
 strong { font-weight: 570 }
-blockquote { color: var(--blue); margin-block: 18px; font: 24px/1.3 Charter, Georgia, 'Palatino Linotype', serif; text-wrap: pretty }
-.trace code, .trace p { font-size: 13px; color: var(--muted) }
+blockquote { color: var(--blue); margin-block: 20px 24px; font: clamp(22px,1.9vw,30px)/1.3 Charter, Georgia, 'Palatino Linotype', serif; text-wrap: pretty }
+.trace code, .trace p { font-size: 13px; letter-spacing: 0; color: var(--muted) }
+.trace code { display: block; padding-top: 16px; border-top: 1px solid var(--line) }
+.verdict p { margin-top: 8px; align-self: start }
+.example-links a:hover { color: var(--ink) }
+.choice { counter-increment: step }
+.choice h3 { display: flex; align-items: center; gap: 12px }
+.choice h3::before { content: counter(step, decimal-leading-zero); font: 13px 'Geist Mono',monospace; color: var(--muted) }
+.setup { min-width: 0; counter-reset: step }
 .choice { justify-content: space-between; gap: 12px }
 .choice + .command, .command + p { margin-top: 12px }
 .setup p + .choice { margin-top: 32px }
 code, pre { font-family: 'Geist Mono', monospace; font-size: .88em; letter-spacing: -.02em; overflow-wrap: anywhere }
 .command, pre { background: var(--soft); border-radius: 6px; border: 1px solid var(--line); padding: 14px 16px; white-space: pre-wrap }
-.command { justify-content: space-between; position: relative; padding: 4px 6px 4px 16px }
+.command { justify-content: space-between; position: relative; padding: 8px 6px 8px 16px; gap: 8px }
 .copy { flex: none }
 .feedback { position: absolute; right: 0; bottom: 100%; font-size: 13px; background: var(--panel); color: var(--blue) }
 .feedback:not(:empty) { padding: 6px; border: 1px solid var(--line) }
@@ -181,26 +194,61 @@ summary + p { margin: 0 }
 details pre, details h3 + pre { margin: 14px 0 }
 dd { color: var(--muted); margin: 0 0 10px; overflow-wrap: anywhere }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
-td, th { text-align: right; padding: 15px 0 }
+td, th { text-align: right; padding: 16px 0 }
+.report td { font: 500 14px 'Geist Mono', monospace; vertical-align: middle }
+.report .score { display: inline-flex; gap: 2px; margin-right: 12px; vertical-align: middle; height: 16px }
+.score i { width: clamp(3px, .34vw, 6px); background: var(--ink) }
+.score i.miss { background: var(--strong) }
+.report > div:last-child { container-type: inline-size }
+@container (max-width: 510px) {
+  .report .score { display: flex; margin: 8px 0 0; height: 10px; justify-content: flex-end }
+  .score i { width: clamp(2px, .82cqw, 4px) }
+  .report td { position: relative; padding-bottom: 32px }
+  .report .score { position: absolute; bottom: 12px; right: 0 }
+}
 th { font-weight: 520 }
 thead { font-size: 14px; color: var(--muted) }
 th:first-child { text-align: left }
 .shortlist a { padding: 18px 0; gap: 16px; color: var(--muted) }
 .shortlist code { color: var(--blue); min-width: 12ch }
+.shortlist a::after { content: ''; width: 7px; height: 7px; border: solid var(--muted); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin: 0 4px 0 auto; flex: none }
+.shortlist a:hover::after { border-color: var(--signal) }
 footer { border-top: 1px solid var(--line); gap: 24px; padding-block: 36px; flex-wrap: wrap }
 footer .brand { margin-right: auto; font-size: 18px }
-.catalog { padding: 72px var(--pad) 0 }
-.catalog p { font-size: 18px }
-.filters { margin-top: 32px; padding-block: 24px; gap: 12px }
+.catalog { padding: clamp(44px, 5vw, 80px) var(--pad); display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: 8%; align-items: center }
+.catalog h1 { font-size: clamp(40px, 4.8vw, 80px) }
+.catalog p { font-size: clamp(17px, 1.3vw, 20px); margin: 0; max-width: 48ch }
+.filters { position: sticky; top: 0; z-index: 1; background: var(--paper); padding: 16px var(--pad); gap: 12px; box-shadow: 0 1px var(--line); overflow-anchor: none }
+.filters + .domain, #catalog .domain:first-child { border-top: 0 }
+.filters .clear { padding: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px }
+.filters select { max-width: 100% }
+.filters input::placeholder, .notebook input::placeholder { color: var(--muted); opacity: 1 }
+.filters output { font-variant-numeric: tabular-nums }
+.domain details, .domain summary { scroll-margin-top: 76px }
+.domain summary > span { min-width: 0; overflow-wrap: anywhere }
+@media (min-width: 761px) {
+  .domain h2 { position: sticky; top: 96px; align-self: start; overflow-wrap: anywhere }
+}
+@media (max-height: 480px) {
+  .filters, .domain h2 { position: static }
+}
 .filters input { width: min(420px,50%) }
 .filters output { margin-left: auto; font-size: 14px; color: var(--muted) }
-.domain { grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 5%; padding-block: 42px }
+.domain { grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 5%; padding-block: 44px }
 .domain h2 { font-size: 25px; letter-spacing: -.03em }
 .domain details:first-child summary { padding-top: 0 }
 .domain details:last-child { border: none }
 .domain summary span { display: grid; gap: 6px }
-.domain small { font-size: 15px; font-weight: 400; color: var(--muted) }
-.domain pre { font-size: 13px; max-height: 65vh; overflow: auto; line-height: 1.65 }
+.domain small { max-width: 72ch; font-size: 15px; font-weight: 400; color: var(--muted) }
+.domain pre { font-size: 13px; max-height: 62svh; overflow: auto; line-height: 1.7; letter-spacing: 0; scrollbar-width: thin }
+.guide-tools { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--panel); padding-inline: 16px; border-radius: 8px 8px 0 0; font-size: 13px; color: var(--muted) }
+.guide-tools button { min-height: 44px; font-weight: 500; color: var(--ink) }
+.guide-tools button:hover { text-decoration: underline; text-underline-offset: 4px }
+.guide-tools span { margin-left: auto }
+.guide-tools + pre { margin-top: 0; border-top: 0; border-radius: 0 0 8px 8px; padding: 20px 16px }
+@media (max-width: 380px) {
+  .guide-tools { font-size: 12px; padding-inline: 8px; gap: 6px }
+}
 @media (hover:hover) {
   .peak:hover { z-index: 2 }
   .peak:hover > span { visibility: visible }
@@ -209,8 +257,9 @@ footer .brand { margin-right: auto; font-size: 18px }
   nav a:hover, .clients a:hover, .samples button:hover, [aria-current=page] { color: var(--ink) }
   .theme-switch:hover, .menu:hover, .secondary:hover, .copy:hover { background: var(--soft) }
   .primary:hover { background: var(--blue) }
+  .shortlist a:hover { color: var(--ink) }
   .actions a:hover { transform: translateY(-2px) }
-  summary:hover, footer a:hover, .shortlist a:hover, .repo:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px }
+  summary:hover, footer a:hover, .repo:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px }
 }
 @media (max-width: 970px) {
   .story { --frame: 485px }
@@ -252,7 +301,7 @@ footer .brand { margin-right: auto; font-size: 18px }
   .example::before { left: 0 }
   .landscape {
     position: relative; top: auto; height: auto; grid-column: 1; grid-row: 2; width: min(100%,560px);
-    margin: 14px auto 36px; --stem: clamp(24px,6.6vw,36px);
+    margin: 16px auto 20px; --stem: clamp(24px,6.6vw,36px);
   }
   .landscape figcaption { margin-top: -3% }
   .peak-note { font-size: 13px; width: min(46ch, 90%); min-height: 4.4em }
@@ -272,17 +321,29 @@ footer .brand { margin-right: auto; font-size: 18px }
   .clients { padding: 14px var(--pad); display: flex; justify-content: center; flex-wrap: wrap; column-gap: 16px }
   .clients a { font-size: 14px; min-height: 40px; gap: 5px }
   .split, .domain { padding-block: 36px; gap: 26px }
-  .split > div > p:not(.fine), .catalog p { font-size: 16px; margin-top: 12px }
+  .split > div:not(.setup) > p:not(.fine), .catalog p { font-size: 16px; margin-top: 12px }
   .hero p, .split p { max-width: 50ch }
   .trace { padding: 18px }
   blockquote { font-size: 21px }
   .samples { justify-content: space-around; padding-inline: 7px; gap: 5px }
-  .samples button { font-size: 12px; line-height: 1.25 }
+  .samples button { font-size: 13px; line-height: 1.25 }
   .shortlist a { font-size: 14px; gap: 8px }
-  .catalog { padding-top: 38px }
-  .filters { margin-top: 20px; flex-wrap: wrap; gap: 9px }
+  .shortlist code { min-width: 10.5ch }
+  .choice h3 { gap: 8px; font-size: 15px }
+  .choice select { min-width: 0; max-width: 48% }
+  .choice { gap: 8px }
+  .setup .command code { min-width: 0; font-size: 13px }
+  .catalog { padding-block: 36px 28px; display: block }
+  .catalog h1 { font-size: clamp(32px, 9.6vw, 52px) }
+  .domain details, .domain summary { scroll-margin-top: 132px }
+  .filters { flex-wrap: wrap; gap: 8px; padding-block: 12px }
+  .filters .clear { font-size: 13px; padding: 8px 0 }
+  .filters select { font-size: 14px; flex: 0 1 auto; min-width: 0 }
+  .filters output { font-size: 13px }
+  .filters output { order: 2 }
+  .filters .clear { order: 3 }
   .filters input { width: 100% }
-  .filters :is(input, select) { font-size: 16px }
+  .filters input { font-size: 16px }
   footer { gap: 16px; padding: 24px 0 }
   footer .brand { width: 100% }
 }
@@ -290,7 +351,7 @@ footer .brand { margin-right: auto; font-size: 18px }
   .peak > span { font-size: 11px; padding-inline: 4px; gap: 3px }
   .actions a { flex: auto; font-size: 13px; padding-inline: 7px }
   .actions svg { display: none }
-  .choice, .shortlist a { flex-wrap: wrap }
+  .choice { flex-wrap: wrap }
   .clients { column-gap: 10px }
   .clients a { font-size: 13px }
 }
@@ -301,7 +362,8 @@ footer .brand { margin-right: auto; font-size: 18px }
   @keyframes recall { from { opacity: .4; transform: translateY(4px) } }
 }
 @media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after { transition: none !important; transform: none !important }
+  *, *::before, *::after { transition: none !important }
+  .actions a:hover, .peak[aria-pressed=false]:hover::after { transform: none }
 }
 @media (scripting:none) {
   .filters, .samples, .peaks, .landscape figcaption, .setup select { display: none }
@@ -311,8 +373,7 @@ footer .brand { margin-right: auto; font-size: 18px }
 
 .mast nav [aria-current=page] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .52em }
 .guide { min-height: 85vh }
-.guide .catalog { padding-bottom: 48px }
-.guide > .filters { padding-inline: var(--pad); margin: 0 }
+
 .guide .filters output { min-width: 0 }
 .guide .domain summary { gap: 12px }
 .guide .domain summary span { display: flex; justify-content: space-between; gap: 16px; flex: 1; align-items: baseline }
@@ -323,19 +384,20 @@ footer .brand { margin-right: auto; font-size: 18px }
 .cases ol { padding-left: 1.4em }
 .cases li { margin-block: 10px }
 .guide .report { padding-block: 44px }
-.notebook form { margin-top: 24px }
+.notebook form, .notebook p + label { margin-top: 24px }
 .notebook label, .notebook output { display: block; font-size: 14px; margin-block: 16px 8px; color: var(--muted) }
 .notebook input, .notebook textarea { width: 100%; font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--strong); padding: 12px; border-radius: 6px }
 .notebook textarea { resize: vertical }
 .notebook .primary { padding: 12px 20px; font-size: 15px; font-weight: 520; border-radius: 8px; margin-top: 12px }
 .notebook ol { list-style: none; padding: 0; margin: 0 }
 .notebook li { border-top: 1px solid var(--line); padding-block: 13px; overflow-wrap: anywhere }
-.notebook li code { color: var(--signal); font-size: 13px }
+.notebook li code { color: var(--muted); font-size: 13px }
+.notebook li.saved code { color: var(--signal) }
 .notebook li p { margin-top: 5px; color: var(--ink); white-space: pre-wrap }
 .notebook .text { margin-top: 5px }
 .guide .split > div { min-width: 0 }
 @media (max-width:760px) {
-  .guide .catalog { padding-bottom: 32px }
+  .guide .report { padding-block: 36px }
   .guide .domain summary span { display: grid; gap: 4px }
   .guide .filters output { margin-left: 0 }
   .guide .filters { justify-content: space-between }

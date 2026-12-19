@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Memory — Shokunin</title>
-<meta name="description" content="Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.">
+<meta name="description" content="Save a note in one session and look it up in the next. This demo searches text in your browser and resets when you reload or leave.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/memory.html">
 <meta property="og:title" content="Memory — Shokunin">
-<meta property="og:description" content="Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.">
+<meta property="og:description" content="Save a note in one session and look it up in the next. This demo searches text in your browser and resets when you reload or leave.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/memory.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Memory — Shokunin">
-<meta name="twitter:description" content="Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.">
+<meta name="twitter:description" content="Save a note in one session and look it up in the next. This demo searches text in your browser and resets when you reload or leave.">
 <meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <script>
@@ -26,8 +26,8 @@
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
   document.documentElement.dataset.theme = themeChoice || 'dark';
 </script>
-<link rel="stylesheet" href="./shokunin.css">
-<script src="./shokunin.js" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=review1">
+<script src="./shokunin.js?v=review1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,12 +50,12 @@
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main" tabindex="-1">
-<section class="catalog"><h1>Memory</h1><p>Try saving a decision, then look it up from another session. This browser example uses a temporary list and a simple text filter.</p></section>
+<section class="catalog"><h1>Memory</h1><p>Save a note in one session and look it up in the next. This demo searches text in your browser and resets when you reload or leave.</p></section>
 
 <section class="split notebook">
   <div>
     <h2>Save a decision</h2>
-    <p>Write a short note for a future session. The examples and your edits stay in this tab until you leave or reload.</p>
+    <p>Edit the migration note or write a decision of your own.</p>
     <form id="save-note">
       <label for="decision">Session 1 · Project note</label>
       <textarea id="decision" required rows="3" maxlength="300">Run database migrations using the direct Postgres connection.</textarea>
@@ -64,12 +64,13 @@
   </div>
   <div>
     <h2>Recall it later</h2>
+    <p>After saving the example, search for “Postgres”.</p>
     <label for="lookup">Session 2 · Search saved notes</label>
-    <input id="lookup" type="search" placeholder="Try “Postgres”">
+    <input id="lookup" type="search" placeholder="Search notes">
     <output id="found" aria-live="polite"></output>
     <ol id="notes">
-      <li><code>Session 0</code><p>The production backend release is shipped with Docker on Fly.</p></li>
-      <li><code>Session 0</code><p>We replaced Redis with SQLite FTS5 for the text index.</p></li>
+      <li><code>Example note</code><p>The production backend release is shipped with Docker on Fly.</p></li>
+      <li><code>Example note</code><p>We replaced Redis with SQLite FTS5 for the text index.</p></li>
     </ol>
     <button id="reset-notes" class="text" type="button">Reset example</button>
   </div>

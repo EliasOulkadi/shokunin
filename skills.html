@@ -23,8 +23,8 @@
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
   document.documentElement.dataset.theme = themeChoice || 'dark';
 </script>
-<link rel="stylesheet" href="./shokunin.css">
-<script src="./shokunin.js" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=review1">
+<script src="./shokunin.js?v=review1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +49,13 @@
 <main class="wrap" id="main" tabindex="-1">
 <section class="catalog">
   <h1>Skills</h1>
-  <p>62 guides from the 4.3 development catalogue. Search by task or open a guide to read its instructions. The installed 4.2.3 versions may differ.</p>
-  <div class="filters">
+  <p>Browse 62 task guides for coding agents. This catalogue previews version 4.3, so some instructions differ from the 4.2.3 release.</p>
+</section>
+<div class="filters">
     <input type="search" id="search" aria-label="Search skills" placeholder="Search skills, tools or tasks" autocomplete="off">
     <select aria-label="Category" id="category"><option value="">All categories</option></select>
     <output id="results" aria-live="polite"></output>
-  </div>
-</section>
+</div>
 <div id="catalog">
 <!-- guides -->
 <section class="domain"><h2>Infrastructure</h2><div>

@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Benchmarks — Shokunin</title>
-<meta name="description" content="Inspect the 4.3 development run. Compare keyword, vector and hybrid search for each question, including the misses.">
+<meta name="description" content="Compare how three search methods ranked the same notes in the 4.3 development version.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/benchmarks.html">
 <meta property="og:title" content="Benchmarks — Shokunin">
-<meta property="og:description" content="Inspect the 4.3 development run. Compare keyword, vector and hybrid search for each question, including the misses.">
+<meta property="og:description" content="Compare how three search methods ranked the same notes in the 4.3 development version.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/benchmarks.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmarks — Shokunin">
-<meta name="twitter:description" content="Inspect the 4.3 development run. Compare keyword, vector and hybrid search for each question, including the misses.">
+<meta name="twitter:description" content="Compare how three search methods ranked the same notes in the 4.3 development version.">
 <meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <script>
@@ -26,8 +26,8 @@
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
   document.documentElement.dataset.theme = themeChoice || 'dark';
 </script>
-<link rel="stylesheet" href="./shokunin.css">
-<script src="./shokunin.js" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=review1">
+<script src="./shokunin.js?v=review1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,8 +50,8 @@
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main" tabindex="-1">
-<section class="catalog"><h1>Benchmarks</h1><p>Inspect the 4.3 development run. Compare keyword, vector and hybrid search for each question, including the misses.</p></section>
-<section class="split report"><div><h2>Search accuracy</h2><p>18 questions have an expected note. Three have no answer. The collection contains 22 notes split between two projects.</p><a class="text" download href="./recall-results.json">Download the run (JSON)</a></div><div><table aria-label="Correct notes found in 18 searches">
+<section class="catalog"><h1>Benchmarks</h1><p>Compare how three search methods ranked the same notes in the 4.3 development version.</p></section>
+<section class="split report"><div><h2>Search accuracy</h2><p>Of 21 questions, 18 had an answer among the 22 sample notes. Hybrid search ranked the right note first 16 times.</p><a class="text" download href="./recall-results.json">Download the run (JSON)</a></div><div><table aria-label="Correct notes found in 18 searches">
     <thead><tr><th scope="col">Search</th><th scope="col">First result</th><th scope="col">Top five</th></tr></thead>
     <tbody>
       <tr><th scope="row">Lexical</th><td>14 / 18</td><td>16 / 18</td></tr>

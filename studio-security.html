@@ -148,9 +148,6 @@ th{font-size:12px;font-weight:460;color:var(--muted);padding:0 12px}
 .compare>div+div{border-left:1px solid var(--line);padding-left:18px}
 .compare span{color:var(--muted);font-size:12px}
 .compare strong{display:block;font-size:14px;font-weight:530;line-height:1.3;margin-top:5px}
-.ask{margin:10px var(--g) var(--g);border:1px solid var(--strong);border-radius:7px;justify-content:flex-start;padding:0 14px;height:46px;color:var(--muted);white-space:nowrap;font-size:13px;font-weight:440;flex:none}
-.ask:hover{color:var(--ink);border-color:var(--muted)}
-.ask svg:first-child{color:var(--ink)}.ask svg:last-child{margin-left:auto}
 .hideInspector{display:none}
 .success{display:flex;align-items:center;gap:8px}
 .questions{margin-top:18px}
@@ -254,7 +251,7 @@ dialog .compare{margin-block:20px}
 @media(min-width:1650px) and (min-height:970px){
   h1{font-size:36px}.inspectHead h2{font-size:30px}
   .tabs button,.name,.inspectHead p,.pane>p,.side>p,.trail h4,.compare strong{font-size:15px}
-  .status,.severity,.trail p,.scope,.ask,.fTable td code{font-size:14px}
+  .status,.severity,.trail p,.scope,.fTable td code{font-size:14px}
   .gcell{font-size:15px}.trail li+li{margin-top:30px}.trail{margin-block:26px 32px}.pane{padding-top:30px}
 }
 @media(max-height:870px){
@@ -263,7 +260,7 @@ dialog .compare{margin-block:20px}
  .tabs{margin-top:14px}.pane{padding-top:16px}
  .trail{margin:13px 0 18px}.trail li+li{margin-top:16px}
  .compare{padding-block:12px}.pane .wide{margin-top:18px}
- .ask{margin-block:6px 20px;height:42px}
+
  .mapFoot{bottom:8px}.pin{--stem:26px}.pin.under{--stem:17px}
  .list{padding-bottom:10px}.timeline button{padding-block:10px}
  .mapHead{margin-top:22px}.page{padding-top:26px}
@@ -272,7 +269,7 @@ dialog .compare{margin-block:20px}
  :root{--header:56px;--g:22px;--tr:40px}
  .inspectHead{padding-top:12px}.inspectHead p{line-height:1.45}.inspectHead h2{font-size:23px;margin-top:5px}
  .pane{padding-block:12px}.trail{margin-block:11px 16px}.trail li+li{margin-top:12px}.trail li+li:before{height:20px}
- .ask{margin-block:4px 14px;height:39px}
+
  .mapHead{margin-top:18px}.pin span{font-size:13px}
  .graph{inset-block:26% 12%}
 }
@@ -353,7 +350,7 @@ dialog .compare{margin-block:20px}
  .matrix th:first-child{position:sticky;left:0;background:var(--paper);width:100px;text-align:left;z-index:1}.matrix th code{font-size:12px}
  .result code{max-width:100px}
 }
-@media(max-width:385px){.brand{font-size:14px;gap:5px}.brand span{white-space:normal}.brand img{width:22px;height:22px}.demo{max-width:61px;white-space:normal;line-height:1.15}.pin span{font-size:10px}.mapHead h1{font-size:21px}.scope{font-size:11px}.meta{gap:7px}.ask{padding:0 8px;font-size:12px}.fTable .status svg{display:none}}
+@media(max-width:385px){.brand{font-size:14px;gap:5px}.brand span{white-space:normal}.brand img{width:22px;height:22px}.demo{max-width:61px;white-space:normal;line-height:1.15}.pin span{font-size:10px}.mapHead h1{font-size:21px}.scope{font-size:11px}.meta{gap:7px}.fTable .status svg{display:none}}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -436,7 +433,7 @@ kbd{font:450 11px var(--mono);letter-spacing:0;border:1px solid var(--strong);bo
 #main{margin-left:var(--rail);padding:0 var(--edge) var(--edge) 0}
 .workspace{height:calc(100dvh - var(--header) - var(--edge));gap:var(--edge);min-height:632px}
 .left,.page,.inspector{border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);overflow:hidden}
-.page,.inspector.side{overflow:auto;min-width:0;scrollbar-width:thin}.inspector{background:var(--panel)}.ask{border-radius:24px;padding:0 16px}
+.page,.inspector.side{overflow:auto;min-width:0;scrollbar-width:thin}.inspector{background:var(--panel)}
 .primary,.secondary,.subtle,.gcell,.segments button,.pin span,.tool,.cell{border-radius:var(--button)}.segments{border-radius:11px}dialog{border-radius:14px}.noRank .pin code{display:none}.still *,.still *:before,.still *:after{transition:none!important;animation:none!important}
 .fTable{border-collapse:separate}.fTable td{border-top:1px solid var(--line)}.fTable tr.current td{border-color:transparent}.fTable tr.current+tr td{border-color:transparent}.fTable tr td:first-child{border-radius:8px 0 0 8px}.fTable tr td:last-child{border-radius:0 8px 8px 0}
 @media(min-width:931px){
@@ -503,7 +500,7 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
 @media(min-width:931px) and (max-height:825px){
  .inspectHead{padding-top:12px}.inspectHead p{line-height:1.45;margin-top:8px}.inspectHead h2{font-size:23px;margin-top:6px}.meta{margin-top:9px}
  .tabs{margin-top:8px}.tabs button{height:38px}.pane{padding-block:11px 14px}.pane .wide{margin-top:13px}.trail{margin-block:9px 13px}.trail li+li{margin-top:11px}.trail li+li:before{height:19px}
- .ask{margin-block:4px 14px;height:40px}.compare{padding-block:10px}
+ .compare{padding-block:10px}
 }
 @media(min-width:931px) and (max-width:1150px){.fTable td:nth-child(3),.fTable th:nth-child(3){display:none}.segments svg,.gcell svg{display:none}.fTable td,.fTable th{padding-inline:6px}.progressCell{display:none}.itemRow .grow strong{font-size:14px}.triage .thinIcon{display:none}.treeGroup>div:first-child{width:37%}}
 @media(max-width:420px){.land{top:26%;height:62%}.pin.under{--stem:10px}.switches .segments button{font-size:11px}.switches{gap:2px}.mapHead{gap:4px}}
@@ -512,6 +509,63 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
 @media(max-width:720px){.treeGroup>div:first-child:after{right:-8.5%;width:8.5%}}
 @media(max-width:930px){body.menuOpen #rail{z-index:10}.railNav{overscroll-behavior:contain}.side .underTabs{justify-content:flex-start}.pagehead .line{flex-wrap:wrap}}
 
+
+/* The header already identifies the project when there is room for it. */
+.mapSummary { margin-top: 8px; font-size: 13px; letter-spacing: 0 }
+.mapHead .scope { display: none }
+.mapFoot .openFinding { color: var(--ink); font-weight: 520 }
+.noTip .mapFoot [data-do="legend"] { display: none }
+.noTip .mapFoot { justify-content: flex-end }
+.reviewFix { margin: 8px var(--g) 16px; flex: none }
+.inspector .scroll { min-height: 0; overscroll-behavior: contain }
+.inspector .tabs { position: sticky; top: 0; z-index: 2; background: var(--panel) }
+.inspector .tabs button { scroll-margin-block: 8px }
+.inspector .pane { scroll-margin-top: 48px }
+.inspector .pane button { scroll-margin-top: 52px }
+.inspector .pane:has(.trail) { padding-bottom: 8px }
+.trail p, .inspectHead p { letter-spacing: 0 }
+.pin span, .segments button, .tabs button { letter-spacing: 0 }
+@media (max-width: 1070px) {
+  .mapHead .scope { display: inline-flex }
+  .mapSummary { display: none }
+}
+@media (max-width: 930px) {
+  .mapFoot { align-items: center; gap: 8px }
+  .mapFoot .quiet, .switches .segments button, .tabs button, .tool { min-height: 40px }
+  .mapFoot .openFinding { flex: none }
+  .inspector.shown { --g: 20px }
+  .inspectHead h2 { font-size: 24px; margin-top: 8px }
+  .inspectHead p, .meta { margin-top: 12px }
+  .inspectHead { padding-top: 12px }
+  .trail { margin-block: 12px 16px }
+  .trail li + li { margin-top: 12px }
+  .trail li + li::before { height: 20px }
+  .reviewFix { margin-bottom: max(16px, env(safe-area-inset-bottom)) }
+  .graph { inset-block: 26% 14% }
+}
+@media (max-width: 540px) {
+  .demo { font-size: 11px; max-width: 60px }
+  .mapFoot .quiet { font-size: 12px }
+  .left { grid-template-rows: 368px auto }
+  .land { top: 22%; height: 62% }
+  .fTable .name { font-size: 13px; line-height: 1.35 }
+  .fTable td, .fTable th { padding-inline: 5px }
+  .fTable { width: calc(100% + 10px); margin-inline: -5px }
+  .fTable td:nth-child(4) { width: 1% }
+  .gcell { font-size: 11px; line-height: 1.2 }
+  .mapHead h1 { font-size: 20px }
+  .switches .segments button { min-height: 34px }
+}
+@media (max-width: 360px) {
+  .mapFoot .quiet { font-size: 11px; gap: 4px }
+  .mapHead h1 { font-size: 18px }
+  .mapHead .segments button { font-size: 11px; padding-inline: 5px }
+  .fTable .severity i, .mapFoot .quiet:first-child svg { display: none }
+  .gcell { font-size: 10px }
+  .inspector.shown { --g: 16px }
+  .tabs button { font-size: 12px }
+  .meta { gap: 8px }
+}
 </style>
 </head>
 <body>
@@ -525,14 +579,14 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
 // All records below are fixtures for the product concept. No network or model calls.
 const issues = [
  {id:'SEC-042',name:'Cross-account invoice access',asset:'billing-api',label:'Billing API',level:'High',state:'Confirmed',owner:'Payments',time:'10:42',control:0,kind:'file',ref:'EV-18',
-  impact:'A customer could read an invoice belonging to another account. The review used two synthetic accounts and a single test invoice.',
+  impact:'Account A could read an invoice owned by Account B. Both accounts were simulated.',
   trail:['Customer portal','Billing API','Invoice record'],context:['Member · Account A','Account scope missing','Owned by Account B'],
   expected:'Access denied',observed:'Invoice visible',fixed:'Access denied',scope:'Account A viewing a fixture owned by Account B',
   why:'Account B could read its own invoice as expected. Account A could also read it, which breaks account isolation. The evidence covers staging only.',
   proof:'The same test invoice was visible to its owner and to the member from Account A. The owner remained Account B in both records.',
   fix:'Require the signed-in customer’s account to match the invoice owner before returning any billing details.',test:'Keep the owner’s invoice visible. Deny the second account and return no invoice data.',guard:'Invoice ownership',branch:'payments / invoices',rank:'One unauthorized read, compared with one read by the owner.'},
  {id:'SEC-039',name:'Session survives sign-out',asset:'identity',label:'Identity',level:'High',state:'In review',owner:'Identity',time:'10:31',control:1,kind:'key',ref:'EV-15',
-  impact:'A test session stayed active after sign-out. The identity team needs to confirm whether the delay exceeds the intended grace period.',
+  impact:'The session was still active a minute after sign-out. The identity team is checking the grace period.',
   trail:['Customer portal','Identity service','Session record'],context:['Test session','Sign-out acknowledged','Still active after 60 s'],
   expected:'Session ended',observed:'Session active',fixed:'Session ended',scope:'Synthetic session one minute after sign-out',
   why:'An active session after sign-out can put account data at risk. There is only one observation, so the review is still open.',
@@ -827,7 +881,7 @@ function shell(){
  document.body.classList.toggle('still',w.prefs.reduce);
  $('#head').innerHTML='<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAxMjgwIDEyODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyODAiIGhlaWdodD0iMTI4MCIgcng9IjE5NCIgZmlsbD0iIzE4MTgxNyIvPjxwYXRoIGZpbGw9IiNmYWY5ZjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0MCA2NDApIHNjYWxlKDEgLTEpIiBkPSJNMjMgNDE1IDM5IDQxOSA1MCA0MjUgNTcgNDMzIDYwIDQ0MyAtMTM0IDQ2MSAtMTM0IDM0MCAtMTM4IDIxOSAtMTQyIDE1OSAtMTQ5IDEwMCAtMTU5IDQxIC0xNzIgLTE4IC0xODkgLTc2IC0yMTIgLTEzMyAtMjM5IC0xOTAgLTI3MiAtMjQ2IC0zMTEgLTMwMSAtMzU3IC0zNTUgLTQxMSAtNDA5IC00NDAgLTQzNSAtNDcyIC00NjEgLTQ2MiAtNDc0IC0zOTQgLTQ0MCAtMzMyIC00MDQgLTI3NyAtMzY3IC0yMjkgLTMyOCAtMTg1IC0yODggLTE0OCAtMjQ2IC0xMTUgLTIwMyAtODcgLTE1OSAtNjMgLTExNCAtNDMgLTY4IC0yNyAtMjEgLTE0IDI3IC0zIDc1IDUgMTI0IDE1IDIyMiAyMCAxNjEgMjYgMTAzIDMzIDQ3IDQyIC03IDUzIC01OCA2NiAtMTA4IDgxIC0xNTQgOTggLTE5OSAxMTggLTI0MSAxNDAgLTI4MSAxNjYgLTMxOCAxOTUgLTM1MiAyMjcgLTM4NSAyNjMgLTQxNCAzMDIgLTQ0MSAzNDUgLTQ2NiAzNTIgLTQzOCAzNjIgLTQxMiAzNzUgLTM4OCAzOTEgLTM2OCA0MDkgLTM1MCA0MzAgLTMzNiA0NTMgLTMyNCA0NzkgLTMxNyA0ODAgLTMwNSA0MTkgLTI4MyAzNjQgLTI1OSAzMTQgLTIzMiAyNjkgLTIwMiAyMjggLTE2OSAxOTIgLTEzMyAxNjAgLTk0IDEzMiAtNTIgMTA4IC02IDg3IDQzIDcwIDk2IDU2IDE1MiA0NCAyMTIgMzUgMjc2IDI4IDM0M1oiLz48L3N2Zz4K" width="27" height="27" alt=""><span>Shokunin Studio</span><em>/</em><strong>Security</strong></div>'+
  tool('rail','Toggle navigation','panel','railToggle',18)+'<div class="context">'+btn('scope',icon('cube',16)+'Aster Store '+icon('down',13),'project')+'<i>/</i>'+btn('config:1','Staging','stage')+'</div>'+
- '<div class="utils">'+btn('search',icon('search')+'<span>Search</span><kbd>Ctrl K</kbd>','searchBtn','aria-label="Search workspace"')+btn('about','<span class="concept">Concept · </span>Simulated data','demo')+
+ '<div class="utils">'+btn('search',icon('search')+'<span>Search</span><kbd>Ctrl K</kbd>','searchBtn','aria-label="Search workspace"')+btn('about','Simulated data','demo')+
  tool('page:9',waiting+' pending approvals','shield','waitIcon '+(waiting&&w.prefs.decisionAlerts?'pending':''),18)+tool('theme','Switch to '+(app.light?'dark':'light')+' mode',app.light?'moon':'sun','',19)+'</div>';
  $('#rail').innerHTML=rail();
 }
@@ -1189,14 +1243,16 @@ function scope(){
 }
 function mapView(){
  const title=app.mode?'Evidence paths':'Exposure map';
- return '<section class="map" aria-label="'+title+'"><div class="mapHead"><div><h1>'+title+'</h1>'+scope()+'</div><div class="row switches">'+tabs('mode',[icon('mountain',16)+'Terrain',icon('path',16)+'Paths'],app.mode,'segments')+tool('expand',app.expand?'Restore workspace':'Expand map',app.expand?'unfit':'fit')+'</div></div>'+
+ const high=issues.filter(d=>d.level==='High').length;
+ const summary='<p class="mapSummary">'+issues.length+' findings · '+high+' high severity</p>';
+ return '<section class="map" aria-label="'+title+'"><div class="mapHead"><div><h1>'+title+'</h1>'+summary+scope()+'</div><div class="row switches">'+tabs('mode',[icon('mountain',16)+'Terrain',icon('path',16)+'Paths'],app.mode,'segments')+tool('expand',app.expand?'Restore workspace':'Expand map',app.expand?'unfit':'fit')+'</div></div>'+
  (app.mode?graph():'<div class="land"><canvas aria-hidden="true"></canvas>'+
  summits.map((p,i)=>{
  let [x,y]=summitPos(p),d=issues[i];
  return btn('pin:'+i,'<i></i><span>'+code('#'+(i+1))+' '+d.asset+'</span>','pin '+(i>2?'under':'')+' p'+i,'style="left:'+x+'%;top:'+y+'%" aria-pressed="'+(app.sel===i)+'" aria-label="Rank '+(i+1)+', '+d.asset+', '+d.name+'"')
  }).join('')+'</div>')+
- '<div class="mapFoot">'+btn('legend',icon('info',15)+(app.mode?'How to read paths':'Height shows review priority'),'quiet')+
- (app.expand?btn('inspect','Open finding '+arrow,'subtle'):'')+'</div></section>'
+ '<div class="mapFoot">'+btn('legend',icon('info',15)+(app.mode?'How to read paths':'Higher peaks need review first'),'quiet')+
+ (app.expand||smallScreen.matches?btn('inspect','Details '+arrow,'quiet openFinding','aria-label="View '+issues[app.sel].asset+' details"'):'')+'</div></section>'
 }
 function graph(){
  const selected=app.sel;
@@ -1225,7 +1281,7 @@ function comparison(d,after=false){
 function evidence(d){
  return '<section class="pane">'+heading('Evidence path',btn('raw',d.ref+icon('link',14),'eRef','aria-label="Inspect evidence '+d.ref+'"'))+trail(d)+comparison(d)+
  (fixed(d)?'<p class="success">'+tick+' Passed the simulated recheck. Original evidence retained.</p>':'')+
- btn('tab:1','Review fix '+arrow,'primary wide')+'</section>'
+ '</section>'
 }
 function remediate(d){
  return '<section class="pane remedy">'+heading(d.guard,icon('lock',17))+'<p>'+d.fix+'</p><dl class="facts"><dt>Owner</dt><dd>'+w.assign[app.sel]+'</dd><dt>Area</dt><dd>'+code(d.branch)+'</dd></dl><h3>Acceptance check</h3><p>'+d.test+'</p>'+
@@ -1240,9 +1296,9 @@ function inspector(){
  const d=issues[app.sel];
  return '<aside class="inspector '+(app.open?'shown':'')+'" aria-label="Selected finding"><div class="scroll"><div class="inspectHead"><div class="line">'+code(d.id)+'<div class="row">'+tool('triageJump:'+app.sel,'Assign owner or add note','edit')+tool('previous','Previous finding','up')+tool('next','Next finding','down')+tool('hide','Close finding','close','hideInspector')+'</div></div>'+
  '<h2 tabindex="-1">'+d.name+'</h2><div class="meta">'+sev(d)+mark(d)+code(d.asset)+'</div><p>'+d.impact+'</p></div>'+
- tabs('tab',['Evidence','Remediation','Ask Studio'],app.tab,'tabs')+
+ tabs('tab',['Evidence','Proposed fix','Ask Studio'],app.tab,'tabs')+
  [evidence,remediate,ai][app.tab](d)+'</div>'+
- (app.tab===2?'':btn('ask',icon('ai',21)+'<span>Ask Studio about this finding</span>'+icon('next',16),'ask'))+'</aside>'
+ (app.tab===0?btn('review',(fixed(d)?'View recheck':'Review fix')+' '+arrow,'primary reviewFix'):'')+'</aside>'
 }
 function overview(){
  return '<div class="workspace '+(app.expand?'expanded':'')+'"><div class="left">'+mapView()+(app.expand?'':list())+'</div>'+(app.expand?'':inspector())+'</div>'
@@ -1302,7 +1358,7 @@ function openDialog(kind,num){
  const texts={p:'The original check met its stated policy. This result applies only to the sample reviewed.',e:'The approved plan excludes this control for this service.',w:'One request is waiting for review.',a:'Approved for comparison. No result has been recorded.',d:'Review declined. No result has been recorded.'};
  showDialog(issues[i].asset+' · '+checks[j],'<h3 class="cellTitle">'+cell(s)+meanings[s]+'</h3><p>'+(['p','e'].includes(s)?controlNotes[i][j]:texts[s])+'</p>'+(['w','d','a'].includes(s)?btn('request:0','See request '+arrow,'primary wide'):''));return
  }
- 
+
  if(kind==='about'){
  showDialog('Shokunin Studio Security','<p>This is a concept preview of a future desktop workspace. Aster Store is fictional. All data, AI answers, approvals and rechecks are simulated.</p><p>The preview runs locally. It does not run scans or send data anywhere. Refresh to clear your review decisions.</p><dl class="facts"><dt>Search</dt><dd>Ctrl / ⌘ K</dd><dt>Move between findings</dt><dd>J and K</dd><dt>Close or exit focus</dt><dd>Esc</dd></dl>'+btn('confirmReset',icon('reset',16)+' Reset preview','secondary wide'));return
  }
@@ -1337,11 +1393,11 @@ function navigate(act,num,src){
  if(modalActions.includes(act)){openDialog(act,num);return}
  if($('#dialog').open)$('#dialog').close();
  if(act==='close')return;
- 
+
  const previousFocus=src?.dataset.do;
  let focus=previousFocus;
  switch(act){
- 
+
  case 'theme':app.light=!app.light;persist();break;
  case 'mode':app.mode=num;break;
  case 'expand':app.expand=!app.expand;app.open=false;break;
@@ -1362,10 +1418,10 @@ function navigate(act,num,src){
  if(act==='select')focus='select:'+index;break
  }
  case 'hide':app.open=false;focus='select:'+app.sel;break;
- case 'tab':case 'ask':app.tab=act==='ask'?2:num;app.answer=app.tab===2?0:-1;focus='tab:'+app.tab;break;
+ case 'review':case 'tab':app.tab=act==='review'?1:num;app.answer=app.tab===2?0:-1;focus='tab:'+app.tab;break;
  case 'answer':app.answer=app.answer===num?-1:num;break;
  case 'recheck':if(!app.retested.includes(app.sel)){app.retested.push(app.sel);logEvent(issues[app.sel].id+' · Simulated recheck passed','select:'+app.sel,'Evidence')}app.filter='All';notify('Simulated recheck passed · Report updated');focus='tab:1';break;
- 
+
  case 'reset':resetWorkspace();Object.assign(app,{light:false,page:0,sel:0,mode:0,tab:0,decision:'Pending',retested:[],open:false,answer:-1,expand:false,filter:'All'});break
  }
  const keyboard=src?.matches(':focus-visible');
@@ -1376,7 +1432,10 @@ function navigate(act,num,src){
  if(act==='hide')document.querySelector('.current .name')?.focus({preventScroll:true});
  if(act==='recheck')$('.scroll')?.scrollTo(0,$('.scroll').scrollHeight);
  if(act==='answer')$('.response')?.scrollIntoView({block:'nearest'});
- if(act==='tab'&&num===1&&$('.scroll').scrollHeight>$('.scroll').clientHeight)$('.remedy .wide')?.scrollIntoView({block:'nearest'});
+ if(act==='review'||(act==='tab'&&num===1)){
+  const panel=$('.scroll');
+  if(panel.scrollHeight>panel.clientHeight)panel.scrollTop=Math.min(panel.scrollHeight-panel.clientHeight,$('.tabs').offsetTop);
+ }
 }
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-do]');
@@ -1408,6 +1467,16 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('popstate',readUrl);
 if(self!==top){
+ // The landing page can jump back into this specific example from any workspace view.
+ document.addEventListener('studio:invoice',()=>{
+  if($('#dialog').open)$('#dialog').close();
+  w.drawer=false;
+  if(innerWidth<=1220)w.collapsed=true;
+  app.mode=1;
+  app.filter='All';
+  navigate('select',0);
+  $('.inspectHead h2')?.focus({preventScroll:true});
+ });
  try{
  const host=parent.document.documentElement;
  const inheritTheme=()=>{app.light=host.dataset.theme==='light';draw()};
