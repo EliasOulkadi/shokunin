@@ -122,9 +122,209 @@
       indices[k++] = i; indices[k++] = i+1; indices[k++] = i+n;
       indices[k++] = i+n; indices[k++] = i+1; indices[k++] = i+n+1;
     }
-    return {vertices, indices};
+    return {vertices, indices, heights, step};
   }
 
+  // Draw only the moving grains on a transparent layer. The WebGL mesh can
+  // sleep between camera changes, even while the snow is falling.
+  function createSnow(heights, n, step) {
+    const layer = stage.querySelector('.snow');
+    const toggle = document.querySelector('.snow-toggle');
+    const ctx = layer?.getContext('2d');
+    if (!ctx || !toggle) return null;
+    const random = Math.random;
+    const spread = () => random()+random()-1;
+    const ground = (x,z) => {
+      const u = (x+1.5)/step, v = (z+1.5)/step;
+      if (u<0 || v<0 || u>=n-1 || v>=n-1) return 0;
+      const i = floor(u), j = floor(v), k = j*n+i;
+      const a = u-i, b = v-j;
+      // Use the same triangle diagonal as the indexed terrain.
+      return a+b<=1
+        ? heights[k]*(1-a-b)+heights[k+1]*a+heights[k+n]*b
+        : heights[k+n+1]*(a+b-1)+heights[k+1]*(1-b)+heights[k+n]*(1-a);
+    };
+
+    // The snowfields sit just below the three highest crests. Each one
+    // releases a narrow slab which can split around the ridges below it.
+    const fields = [[0,.64],[0,-.72],[1,.54],[0,.12],[2,-.68]];
+    const flakes = [], grains = [], powder = [];
+    let clock = 0, release = 5.8, field = 0, paused = false, previous = 0, raf = 0;
+    let ca,sa,se,ce,scale,shift,ratio,night;
+    const small = mobile.matches;
+    const sprites = ['#f2f6ff','#536679'].map(color => {
+      const sprite = document.createElement('canvas');
+      sprite.width = sprite.height = 64;
+      const c = sprite.getContext('2d');
+      const g = c.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0,color); g.addColorStop(.4,color+'70'); g.addColorStop(1,color+'00');
+      c.fillStyle=g; c.fillRect(0,0,64,64);
+      return sprite;
+    });
+
+    function flake(p,initial) {
+      const [x,z] = points[0];
+      p.x = x+spread()*.49;
+      p.z = z+spread()*.28+.032;
+      p.y = 1.18+random()*.2;
+      if (initial) p.y=lerp(ground(p.x,p.z),p.y,random());
+      p.speed = .092+random()*.117;
+      p.size = .48+random()**2*.85;
+      p.phase = random()*6.28;
+      p.stuck = 0;
+      return p;
+    }
+    for (let i=0;i<(small?92:164);i++) flakes.push(flake({},true));
+
+    function slide() {
+      const [id,angle] = fields[field], [x,z] = points[id];
+      const dir = angle+spread()*.14, dx = sin(dir), dz = cos(dir);
+      const count = (small?340:670)*(id===0?1:.72);
+      for (let i=0;i<count;i++) {
+        const lateral = spread()*.072, forward = .086+spread()*.036;
+        const u=x+dx*forward+dz*lateral, v=z+dz*forward-dx*lateral;
+        const speed=.055+random()*.105;
+        grains.push({
+          x:u,z:v,y:ground(u,v),vx:dx*speed+spread()*.055,vz:dz*speed+spread()*.04,vy:0,
+          age:-random()*.46-abs(lateral)*2, life:1.55+random()*1.25,
+          size:.63+random()*1.18, drag:.68+random()*.85
+        });
+      }
+      field=(field+1+floor(random()*(fields.length-1)))%fields.length;
+      release=clock+13+random()*9;
+    }
+
+    function advance(dt) {
+      clock+=dt;
+      if (clock>=release) slide();
+      const wind=.019+.034*sin(clock*.82)+.011*sin(clock*1.93);
+      for (const p of flakes) {
+        if (p.stuck>0) {
+          p.stuck-=dt;
+          if (p.stuck<=0) flake(p,false);
+          continue;
+        }
+        p.x+=dt*(wind+.032*sin(1.7*clock+p.phase));
+        p.z+=dt*.019*cos(clock*1.24+p.phase);
+        p.y-=dt*p.speed;
+        const h=ground(p.x,p.z);
+        if (p.y<=h) { p.y=h+.002; p.stuck=.7+random()*1.4; }
+      }
+      for (let i=grains.length-1;i>=0;i--) {
+        const p=grains[i];
+        p.age+=dt;
+        if (p.age<0) continue;
+        if (p.age>p.life) { grains.splice(i,1); continue; }
+        const h=ground(p.x,p.z);
+        if (p.y<=h+.009) {
+          // Tangential gravity on a smoothed normal keeps the moving front
+          // responsive to gullies without trapping grains in a single cell.
+          const r=.038, gx=(ground(p.x-r,p.z)-ground(p.x+r,p.z))/(2*r);
+          const gz=(ground(p.x,p.z-r)-ground(p.x,p.z+r))/(2*r);
+          const downhill=1.48/(1+gx*gx+gz*gz);
+          p.vx+=(gx*downhill-p.drag*p.vx)*dt;
+          p.vz+=(gz*downhill-p.drag*p.vz)*dt;
+          p.vy=-(gx*p.vx+gz*p.vz);
+          if (p.age>.18 && random()<dt*.55 && (p.vx*p.vx+p.vz*p.vz)>.022) {
+            powder.push({x:p.x,z:p.z,y:h+.008,vx:p.vx*.48+spread()*.07,vz:p.vz*.55,
+              age:0,life:.42+random()*.64,size:.018+random()*.035});
+          }
+        }
+        p.x+=p.vx*dt; p.z+=p.vz*dt;
+        p.vy-=1.48*dt;
+        p.y=max(ground(p.x,p.z),p.y+p.vy*dt);
+      }
+      for (let i=powder.length-1;i>=0;i--) {
+        const p=powder[i];
+        p.age+=dt;
+        if (p.age>=p.life) { powder.splice(i,1); continue; }
+        p.x+=(p.vx+wind)*dt; p.z+=p.vz*dt;
+        p.y=max(ground(p.x,p.z),p.y-.39*dt)+dt*.055;
+      }
+    }
+
+    function dot(p,radius,opacity,mist) {
+      const {x,y,z}=p;
+      const depth=z*ca-x*sa, zoom=scale/(1-.19*depth);
+      const px=layer.width*(.5+.5*(x*ca+z*sa)*zoom);
+      const py=.5+.75*(shift+(depth*se-y*ce)*zoom);
+      if (py<0 || py>1 || opacity<=0) return;
+      // Test toward the camera so the far face disappears behind a crest.
+      if (y<.85) {
+        for (let d=.024;d<.8;d*=1.68) {
+          if (ground(x-sa*d,z+ca*d)>y+d*se/ce+.016) return;
+        }
+      }
+      const a=opacity*smooth(clamp(py*10))*(1-smooth(clamp((py-.75)*5)));
+      if (a<.005) return;
+      ctx.globalAlpha=min(1,a);
+      const cy=py*layer.height;
+      if (mist) {
+        const r=radius*zoom*layer.width;
+        ctx.drawImage(sprites[night?0:1],px-r,cy-r,2*r,2*r);
+      } else {
+        const r=ratio*radius*zoom;
+        ctx.beginPath(); ctx.arc(px,cy,r,0,Math.PI*2); ctx.fill();
+      }
+    }
+    function render() {
+      if (layer.width!==canvas.width || layer.height!==canvas.height) {
+        layer.width=canvas.width; layer.height=canvas.height;
+      }
+      night=document.documentElement.dataset.theme==='dark';
+      ctx.clearRect(0,0,layer.width,layer.height);
+      ctx.fillStyle=night?'#f2f6ff':'#43566c';
+      for (const p of flakes) {
+        const a=smooth(clamp((p.y-.23)*3.1))*(p.stuck ? min(.67,p.stuck) : .74);
+        dot(p,p.size,a*(night?1:.81),false);
+      }
+      for (const p of powder) {
+        const u=p.age/p.life;
+        dot(p,p.size*(.31+u),.022*sin(Math.PI*u)*(night ? 1 : .68),true);
+      }
+      for (const p of grains) {
+        if (p.age<0) continue;
+        const a=min(1,p.age*7,(p.life-p.age)*1.95);
+        dot(p,p.size,a*(night ? .74 : .55),false);
+      }
+      ctx.globalAlpha=1;
+    }
+    function tick(now) {
+      raf=0;
+      if (!visible || paused || reduced.matches || document.hidden) { previous=0; return; }
+      const elapsed=previous ? now-previous : 0;
+      if (!previous || elapsed>=1000/30-1) {
+        previous=now;
+        let dt=min(.08,elapsed/1000);
+        while (dt>0) { const stepTime=min(dt,1/60); advance(stepTime); dt-=stepTime; }
+        render();
+      }
+      raf=requestAnimationFrame(tick);
+    }
+    function sync() {
+      if (toggle.hidden!==reduced.matches) toggle.hidden=reduced.matches;
+      const hidden=paused || reduced.matches;
+      if (layer.hidden!==hidden) layer.hidden=hidden;
+      if (layer.hidden || !visible || document.hidden) {
+        if (raf) cancelAnimationFrame(raf);
+        raf=previous=0;
+      } else if (!raf) raf=requestAnimationFrame(tick);
+    }
+    toggle.addEventListener('click',()=>{
+      paused=!paused;
+      toggle.title=paused?'Resume snowfall':'Pause snowfall';
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.classList.toggle('paused',paused);
+      sync();
+    });
+    return {sync,view(camera,s,h) {
+      [ca,sa,se,ce]=camera; scale=s; shift=h;
+      ratio=canvas.width/displayWidth*min(1.25,max(.79,displayWidth/735));
+      sync();
+    }};
+  }
+
+  let snow, displayWidth;
   function renderer() {
     const gl = canvas.getContext('webgl', {alpha:true, antialias:false, powerPreference:'low-power'});
     if (!gl) return null;
@@ -199,7 +399,7 @@
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) return null;
     gl.useProgram(program);
     const size = mobile.matches ? 168 : 248;
-    const {vertices,indices} = geometry(size);
+    const {vertices,indices,heights,step} = geometry(size);
     function buffer(type,data) {
       gl.bindBuffer(type,gl.createBuffer());
       gl.bufferData(type,data,gl.STATIC_DRAW);
@@ -216,6 +416,7 @@
     const sweep = gl.getUniformLocation(program, 'sweep');
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
+    if (!snow) snow=createSnow(heights,size,step);
     return (view,scale,shift,t) => {
       const night = document.documentElement.dataset.theme === 'dark';
       gl.viewport(0,0,canvas.width,canvas.height);
@@ -253,7 +454,9 @@
       peaks[i].style.left = (50+50*(x*ca+z*sa)*zoom)+'%';
       peaks[i].style.top = (50+75*(shift+(depth*se-h*ce)*zoom))+'%';
     });
-    if(draw) draw([ca,sa,se,ce],scale,shift,t);
+    const camera=[ca,sa,se,ce];
+    if(draw) draw(camera,scale,shift,t);
+    snow?.view(camera,scale,shift);
   }
 
   function paint(now) {
@@ -282,8 +485,9 @@
     schedule();
   }
   function resize() {
-    if(!stage.clientWidth || !visible) return;
-    const w = min(1800,Math.round(stage.clientWidth*min(2,max(1.5,devicePixelRatio))));
+    displayWidth=stage.clientWidth;
+    if(!displayWidth || !visible) return;
+    const w = min(1800,Math.round(displayWidth*min(2,max(1.5,devicePixelRatio))));
     if(canvas.width!==w) {
       canvas.width=w;
       canvas.height=Math.round(w/1.5);
@@ -294,6 +498,12 @@
   function start() {
     if(draw === undefined) {
       try { draw=renderer(); } catch { draw=null; }
+    }
+    // Keep snow aligned with the static fallback on devices without WebGL.
+    if (!draw && !snow && stage.querySelector('.snow')) {
+      const n=mobile.matches ? 168 : 248;
+      const {heights,step}=geometry(n);
+      snow=createSnow(heights,n,step);
     }
     resize();
   }
@@ -315,10 +525,11 @@
   canvas.addEventListener('webglcontextrestored',()=>{draw=undefined;start();});
   window.addEventListener('scroll',measure,{passive:true});
   window.addEventListener('resize',resize);
-  document.addEventListener('visibilitychange',schedule);
+  document.addEventListener('visibilitychange',()=>{ snow?.sync(); schedule(); });
   document.addEventListener('themechange',schedule);
   reduced.addEventListener('change',()=>{
     startTime=-Infinity;
+    snow?.sync();
     resize();
   });
   if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
@@ -326,6 +537,7 @@
     new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting;
       if(visible) start();
+      else snow?.sync();
     }).observe(stage);
   } else { visible=true; start(); }
 })();

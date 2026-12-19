@@ -26,9 +26,9 @@
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
   document.documentElement.dataset.theme = themeChoice || 'dark';
 </script>
-<link rel="stylesheet" href="./shokunin.css">
+<link rel="stylesheet" href="./shokunin.css?v=snow1">
 <script src="./shokunin.js" defer></script>
-<script src="./terrain.js" defer></script>
+<script src="./terrain.js?v=snow1" defer></script>
 <style>
   #studio { grid-template-columns: minmax(0, 1fr); gap: 36px }
   .studio-copy { display: grid; grid-template-columns: .88fr 1.12fr; gap: 8% }
@@ -120,6 +120,7 @@
     <div class="terrain">
       <img src="./terrain.webp" width="1440" height="960" alt="" fetchpriority="high">
       <canvas aria-hidden="true"></canvas>
+      <canvas class="snow" aria-hidden="true" hidden></canvas>
       <div class="peaks" role="group" aria-label="Inspect a ranked note">
         <button type="button" class="peak" aria-pressed="true" aria-label="Rank 1, Docker on Fly"><span><b>#1</b> <span>Docker on Fly</span></span></button>
         <button type="button" class="peak" aria-pressed="false" aria-label="Rank 2, SQLite FTS5"><span><b>#2</b> <span>SQLite FTS5</span></span></button>
@@ -129,14 +130,22 @@
       </div>
     </div>
     <figcaption>
-      <label class="prompt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-        <select id="query" aria-label="Choose an example question">
-          <option value="0">How do we ship the backend?</option>
-          <option value="1">What replaced Redis?</option>
-          <option value="2">lunar rover telemetry</option>
-        </select>
-        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-      </label>
+      <div class="terrain-controls">
+        <label class="prompt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+          <select id="query" aria-label="Choose an example question">
+            <option value="0">How do we ship the backend?</option>
+            <option value="1">What replaced Redis?</option>
+            <option value="2">lunar rover telemetry</option>
+          </select>
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </label>
+        <button type="button" class="snow-toggle" aria-label="Pause snowfall" title="Pause snowfall" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+            <path class="play" d="M4 2.5 13 8l-9 5.5Z"/>
+          </svg>
+        </button>
+      </div>
       <span class="peak-note fine" aria-hidden="true">Each peak is a saved note. Select one to read it.</span>
     </figcaption>
   </figure>
