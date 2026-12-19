@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Shokunin</title>
-<meta name="description" content="Open-source AI tools for software engineering. Starting with persistent memory and agent skills, with a broader vision for development, automation and security.">
+<title>Shokunin — Memory and skills for coding agents</title>
+<meta name="description" content="Save project decisions locally and find them again in a new chat. Shokunin is an open-source toolkit with 62 guides for coding agents.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://eliasoulkadi.github.io/shokunin">
-<meta property="og:title" content="Shokunin | Powerful by design. Simple by default.">
-<meta property="og:description" content="Open-source AI tools for software engineering, starting with persistent memory and agent skills.">
+<meta property="og:title" content="Shokunin — Memory and skills for coding agents">
+<meta property="og:description" content="Save project decisions locally and find them again in a new chat. Shokunin is an open-source toolkit with 62 guides for coding agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eliasoulkadi.github.io/shokunin">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shokunin | Powerful by design. Simple by default.">
-<meta name="twitter:description" content="Open-source AI tools for software engineering, starting with persistent memory and agent skills.">
+<meta name="twitter:title" content="Shokunin — Memory and skills for coding agents">
+<meta name="twitter:description" content="Save project decisions locally and find them again in a new chat. Shokunin is an open-source toolkit with 62 guides for coding agents.">
 <meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <script>
@@ -30,9 +30,20 @@
 <script src="./shokunin.js" defer></script>
 <script src="./terrain.js" defer></script>
 <style>
-  #studio { padding-bottom: clamp(32px, 3.2vw, 56px) }
-  /* Keep the app's expanded sidebar on smaller laptops where it already fits. */
-  #studio-preview { margin: 0 max(var(--pad), min(7vw, 50vw - 612px)) clamp(36px, 5vw, 96px) }
+  #studio { grid-template-columns: minmax(0, 1fr); gap: 36px }
+  .studio-copy { display: grid; grid-template-columns: .88fr 1.12fr; gap: 8% }
+  .studio-copy > div:first-child p { font-size: clamp(17px, 1.25vw, 20px); max-width: 39ch }
+  .studio-copy h3 + p { margin-top: 8px; max-width: 48ch }
+  .studio-copy strong { color: var(--ink) }
+  .studio-copy .fine { max-width: 48ch }
+  .studio-copy .text { margin-top: 12px; padding-block: 8px }
+  #studio-preview { margin: 0 auto; width: min(100%, 1100px) }
+  /* Leave room for Studio’s evidence panel, which folds below 931px. */
+  @media (min-width: 1440px) {
+    #studio { grid-template-columns: minmax(0, 1fr) min(66vw, 1260px); gap: 4vw; align-items: center }
+    .studio-copy { grid-template-columns: 1fr; gap: 36px; max-width: 410px }
+    #studio-preview { width: 100% }
+  }
   #studio-preview .studio-window { position: relative; isolation: isolate; border-radius: 12px; box-shadow: 0 8px 48px -16px color-mix(in srgb, var(--ink) 9%, transparent) }
   [data-theme="dark"] #studio-preview .studio-window::before {
     content: ""; pointer-events: none; position: absolute; z-index: 0;
@@ -46,16 +57,16 @@
   @media (max-width: 970px) { [data-theme="dark"] #studio-preview .studio-window::before { top: -8px; height: 24px; filter: blur(22px) } }
   @media (hover: hover) and (pointer: fine) and (min-width: 971px) {
     #studio-preview .studio-window::after {
-      content: ""; position: absolute; inset: 72% -1px -1px; pointer-events: none;
+      content: ""; position: absolute; inset: 82% -1px -1px; pointer-events: none;
       background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--paper) 48%, transparent) 48%, var(--paper) 99%);
       transition: opacity .32s var(--ease);
     }
     #studio-preview .studio-window:is(:hover, :focus-within, .engaged)::after { opacity: 0 }
   }
   @media (prefers-reduced-motion: reduce) { #studio-preview .studio-window::after { transition: none } }
-  #studio-preview iframe { position: relative; display: block; width: 100%; height: clamp(736px, 54vw, 1040px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
+  #studio-preview iframe { position: relative; display: block; width: 100%; height: clamp(712px, 43vw, 800px); border: 1px solid var(--strong); border-radius: 12px; background: var(--soft); color-scheme: inherit }
   #studio-preview iframe:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0 }
-  #studio-preview figcaption { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; color: var(--muted) }
+  #studio-preview figcaption { margin-top: 14px; text-align: center }
   #studio-preview .cooking { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); font-size: 16px; font-weight: 480; letter-spacing: -.02em }
   #studio-preview .cooking svg { color: var(--signal); overflow: visible }
   @media (prefers-reduced-motion: no-preference) {
@@ -64,18 +75,15 @@
     #studio-preview .steam:nth-child(3) { animation-delay: -1.6s }
     @keyframes studio-steam { 0%, 100% { opacity: .6; transform: translateY(1px) } 50% { opacity: 1; transform: translateY(-1px) } }
   }
-  @media (max-width: 860px) {
-    #studio-preview figcaption { grid-template-columns: 1fr auto }
-    #studio-preview .cooking { grid-column: 1 / -1; grid-row: 1; justify-self: center; margin-block: 4px }
-    #studio-preview figcaption > span:first-child, #studio-preview figcaption .text { font-size: 12px }
+  @media (max-width: 1030px) {
+    #studio-preview iframe { height: clamp(460px, 70svh, 680px) }
   }
-  #studio-preview .text { justify-self: end; margin: 0; text-underline-offset: 3px }
-  @media (max-width: 970px) {
-    #studio-preview { margin-inline: 12px }
-    #studio-preview iframe { height: min(840px, 86svh) }
-    #studio-preview figcaption { margin-inline: 8px }
+  @media (max-width: 760px) {
+    #studio { gap: 18px }
+    .studio-copy { grid-template-columns: 1fr; gap: 24px }
+    .studio-copy > div:first-child p { font-size: 16px; margin-top: 12px }
+    #studio-preview { width: calc(100% + var(--pad)); margin-inline: calc(var(--pad) / -2) }
   }
-  @media (max-width: 430px) { #studio-preview { margin-inline: 5px } }
 </style>
 </head>
 <body>
@@ -101,10 +109,10 @@
 <main class="wrap" id="main" tabindex="-1">
 <div class="story">
   <section class="hero" aria-labelledby="name">
-    <h1 id="name">Powerful by design.<br>Simple by default.</h1>
-    <p>Building open-source AI tools for software engineering. Starting with persistent memory and agent skills, with a broader vision for development, automation and security.</p>
+    <h1 id="name">Memory and skills<br>for coding agents.</h1>
+    <p>Shokunin is an open-source toolkit for sharing local project notes between agents. Save a deployment decision in Claude Code and look it up in Codex days later.</p>
     <div class="actions">
-      <a class="primary" href="#install"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="m3 4 6 6-6 6m7 0h8"/></svg> Get started</a>
+      <a class="primary" href="#install"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="m3 4 6 6-6 6m7 0h8"/></svg> Install Shokunin</a>
       <a class="secondary" href="./skills.html">Browse 62 skills <svg viewBox="0 0 20 20" width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
   </section>
@@ -122,18 +130,19 @@
     </div>
     <figcaption>
       <label class="prompt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-        <select id="query" aria-label="Replay a benchmark query">
+        <select id="query" aria-label="Choose an example question">
           <option value="0">How do we ship the backend?</option>
           <option value="1">What replaced Redis?</option>
           <option value="2">lunar rover telemetry</option>
         </select>
         <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </label>
+      <span class="peak-note fine" aria-hidden="true">Each peak is a saved note. Select one to read it.</span>
     </figcaption>
   </figure>
   <section class="example" id="what">
     <h2>What did we decide?</h2>
-    <p>Each peak is a saved note. Higher peaks rank earlier in the search. Choose a query or select a peak to read the original text.</p>
+    <p>In this example, the team saved a note about deploying the backend. The highest peak is the first search result. Try another question to see how the ranking changes.</p>
     <div class="demo">
       <div class="samples" aria-label="Example searches" role="group">
         <button type="button" aria-pressed="true" data-ids="1,16,11,12,14">Deployment</button>
@@ -160,15 +169,26 @@
         </div>
         <code>alpha / case-1</code>
         <div class="alternatives verdict">
-          <p aria-hidden="false">This is the expected note for this query.</p>
-          <p aria-hidden="true">This note was retrieved, but a different note answers the question.</p>
-          <p aria-hidden="true">The project has no answer to this query. Even the top result is unrelated.</p>
+          <p aria-hidden="false">This saved note answers the question.</p>
+          <p aria-hidden="true">This note also came up in the search. Select the highest peak to see the answer.</p>
+          <p aria-hidden="true">The project has no answer to this question. Even the top result is unrelated.</p>
         </div>
       </div>
     </div>
-    <p class="fine">Recorded searches from the <a href="./benchmarks.html">4.3 benchmark</a>. <a href="./memory.html">Try your own note</a>.</p>
+    <p class="fine">Examples from the <a href="./benchmarks.html">4.3 benchmark</a>. <a href="./memory.html">Try saving a note in your browser</a>.</p>
   </section>
 </div>
+<section class="split" id="skills">
+  <div><h2>Skills</h2><p>Memory tells your agent that the team deploys with Docker. A skill gives it instructions for the job, like how to build a smaller container image.</p>
+    <p class="fine">You can install skills without setting up memory.</p>
+    <a class="text" href="./skills.html">Browse all 62 skills</a></div>
+  <div class="shortlist">
+    <a href="./skills.html#docker"><code>docker</code>Build a smaller container image</a>
+    <a href="./skills.html#playwright"><code>playwright</code>Test a browser workflow</a>
+    <a href="./skills.html#impeccable"><code>impeccable</code>Review an interface</a>
+    <a href="./skills.html#memory"><code>memory</code>Save a project decision</a>
+  </div>
+</section>
 <!-- Client marks from @lobehub/icons-static-svg. See fonts/lobe-icons-LICENSE.txt. -->
 <nav class="clients" aria-label="Set up a coding agent">
   <a href="#install" data-client="codex" aria-label="Set up Codex"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Codex</title><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"></path></svg>Codex</a>
@@ -179,23 +199,24 @@
 </nav>
 <section class="split" id="install">
   <div><h2>Get started</h2>
-  <p>Run the 4.2.3 installer from a local checkout. You’ll need Git, Python 3.11+, Node.js 18+ and OpenCode.</p>
+  <p>Clone the <a href="https://github.com/EliasOulkadi/shokunin">repository</a> and run the 4.2.3 installer from its root folder. Then connect your coding agent to the local memory server.</p>
+  <p class="fine">Requires Git, Python 3.11+, Node.js 18+ and OpenCode.</p>
   <a class="text" href="https://github.com/EliasOulkadi/shokunin#readme">Installation guide</a></div>
   <div class="setup">
     <div class="choice"><h3>Install Shokunin</h3><select aria-label="Operating system" id="os"><option value="linux">Linux</option><option value="windows">Windows</option></select></div>
     <div class="command"><code translate="no">bash install.sh</code><button type="button" class="copy" aria-label="Copy command" title="Copy command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
       <span class="feedback" role="status"></span></div>
     <p>Review the installer first. It changes your shell profile and OpenCode configuration.</p>
-    <div class="choice"><h3>MCP setup</h3><select id="client" aria-label="Coding agent"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="cursor">Cursor</option><option value="opencode">OpenCode</option><option value="gemini">Gemini CLI</option><option value="vscode">VS Code</option><option value="claude-desktop">Claude Desktop</option></select></div>
+    <div class="choice"><h3>Connect via MCP</h3><select id="client" aria-label="Coding agent"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="cursor">Cursor</option><option value="opencode">OpenCode</option><option value="gemini">Gemini CLI</option><option value="vscode">VS Code</option><option value="claude-desktop">Claude Desktop</option></select></div>
     <div class="command"><code translate="no">codex mcp add shokunin -- python3 ~/.shokunin/memory/mcp-server.py</code><button type="button" class="copy" aria-label="Copy command" title="Copy command" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
       <span class="feedback" role="status"></span></div>
     <p id="access">Run after installation. Review the server permissions in your client.</p>
   </div>
 </section>
 <section class="split" id="architecture">
-  <div><h2>Architecture</h2><p>The 4.3 development version filters by project before ranking results. <a href="./memory.html">Explore how memory works</a>.</p></div>
+  <div><h2>Architecture</h2><p>Shokunin searches notes by keyword and meaning. The 4.3 development version narrows the search to your project first. <a href="./memory.html">Explore how memory works</a>.</p></div>
   <div class="reference">
-    <details open><summary>How recall works</summary>
+    <details open><summary>How Shokunin ranks notes</summary>
       <p>BM25 matches names and exact terms. A local embedding model finds related text. Reciprocal rank fusion combines the two lists by record ID. Date filters use UTC.</p>
       <p>Save a revision under the same topic to replace an older decision in search results.</p>
     </details>
@@ -245,50 +266,38 @@ memory_forget</pre>
     <p class="fine">Three more queries had no answer. Hybrid search still returned candidates for all three. Check the source before acting on a result.</p>
   </div>
 </section>
-<section class="split" id="skills">
-  <div><h2>Skills</h2><p>Keep a workflow alongside the project. Choose individual guides or install the full collection.</p>
-    <a class="text" href="./skills.html">Browse all 62 skills</a></div>
-  <div class="shortlist">
-    <a href="./skills.html#docker"><code>docker</code>Build a smaller container image</a>
-    <a href="./skills.html#playwright"><code>playwright</code>Test a browser workflow</a>
-    <a href="./skills.html#impeccable"><code>impeccable</code>Review an interface</a>
-    <a href="./skills.html#memory"><code>memory</code>Save a project decision</a>
-  </div>
-</section>
 <section class="split" id="studio" aria-labelledby="studio-title">
-  <div>
-    <p class="fine" style="margin:0 0 14px">Coming soon</p>
-    <h2 id="studio-title">Shokunin Studio</h2>
-    <p>A desktop workspace for AI-powered software engineering. One place to work with your agents, manage project knowledge and extend their capabilities.</p>
-    <p class="fine">Our vision for the next chapter of Shokunin.</p>
+  <div class="studio-copy">
+    <div>
+      <h2 id="studio-title">Shokunin Studio</h2>
+      <p>We’re building a desktop app to manage your agents, project notes and skills in one place.</p>
+    </div>
+    <div>
+      <h3>Try a security review</h3>
+      <p>A customer can see someone else’s invoice. Select <strong>billing-api</strong> on the map to inspect the evidence and review the proposed fix.</p>
+      <p class="fine">This interactive preview uses simulated data. Studio is separate from the memory installer.</p>
+      <a class="text" href="./studio-security.html" target="_blank" rel="noopener">Open full screen ↗</a>
+    </div>
   </div>
-  <div class="reference">
-    <details open><summary>Agents and models</summary><p>Work with different AI models, organize agents and manage projects from a single workspace.</p></details>
-    <details><summary>Memory and skills</summary><p>Explore project knowledge, trace technical decisions, verify memories against code and manage agent skills.</p></details>
-    <details><summary>Security and automation</summary><p>Explore AI-assisted code audits, vulnerability analysis, authorized penetration testing and engineering workflows.</p></details>
-    <p class="fine">Planned capabilities. Studio is not yet available.</p>
-  </div>
+  <figure id="studio-preview">
+    <div class="studio-window">
+      <iframe src="./studio-security.html" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <figcaption class="fine">
+      <span class="cooking">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="steam" d="M7.5 9c2-2-2-3 0-5"/><path class="steam" d="M12 9c2.6-2.5-2.6-4 0-7"/><path class="steam" d="M16.5 9c2-2-2-3 0-5"/>
+          <path d="M2.5 12h19c-.8 4.5-4.3 7.5-9.5 7.5s-8.7-3-9.5-7.5ZM8.5 21h7"/>
+        </svg>
+        We are cooking...
+      </span>
+    </figcaption>
+  </figure>
 </section>
-<figure id="studio-preview">
-  <div class="studio-window">
-    <iframe src="./studio-security.html" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
-  </div>
-  <figcaption class="fine">
-    <span>Security · Concept preview with simulated data</span>
-    <span class="cooking">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="steam" d="M7.5 9c2-2-2-3 0-5"/><path class="steam" d="M12 9c2.6-2.5-2.6-4 0-7"/><path class="steam" d="M16.5 9c2-2-2-3 0-5"/>
-        <path d="M2.5 12h19c-.8 4.5-4.3 7.5-9.5 7.5s-8.7-3-9.5-7.5ZM8.5 21h7"/>
-      </svg>
-      We are cooking...
-    </span>
-    <a class="text" href="./studio-security.html" target="_blank" rel="noopener">Open full screen ↗</a>
-  </figcaption>
-</figure>
 <script>
   (() => {
     const frame = document.querySelector('#studio-preview iframe');
-    const link = document.querySelector('#studio-preview a');
+    const link = document.querySelector('#studio a');
     frame.addEventListener('load', () => {
       const reveal = () => frame.parentElement.classList.add('engaged');
       let preview;

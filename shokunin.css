@@ -72,6 +72,7 @@ main:focus { outline: none }
 h1, h2, h3, p, pre, blockquote, dl { margin: 0 }
 h1, h2 { font-weight: 580; letter-spacing: -.04em; line-height: 1.02 }
 h1 { font-size: clamp(40px, 5.65vw, 96px) }
+.hero h1 { font-size: clamp(38px, 5.32vw, 96px) }
 h2 { font-size: clamp(30px, 3.2vw, 54px); text-wrap: balance; line-height: 1.1 }
 h3 { font-weight: 550; font-size: 16px }
 p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
@@ -110,12 +111,20 @@ p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
 }
 .peak[aria-pressed=true] > span, .peak:focus-visible > span { visibility: visible }
 .peak[aria-pressed=true]::before, .peak:focus-visible::before { opacity: 1 }
-.peak:nth-child(2) > span, .peak:nth-child(4) > span { left: 3px }
-.peak:nth-child(3) > span, .peak:nth-child(5) > span { right: 3px }
-.landscape figcaption { display: flex; justify-content: center; margin-top: -6%; z-index: 1 }
+/* On small screens keep labels centered so nearby peaks remain visible. */
+@media (min-width: 761px) {
+  .peak:nth-child(2) > span, .peak:nth-child(4) > span { left: 3px }
+  .peak:nth-child(3) > span, .peak:nth-child(5) > span { right: 3px }
+}
+.landscape figcaption { display: grid; justify-items: center; gap: 10px; margin-top: -6%; z-index: 1 }
+.peak-note {
+  color: var(--muted); line-height: 1.45; text-align: center; text-wrap: balance;
+  width: min(47ch, 84%); min-height: 3em;
+}
+.peak-note[data-warning] { color: var(--signal) }
 .prompt { display: grid; grid-template-columns: 1fr; position: relative; max-width: 100%; align-items: center }
 .prompt select {
-  appearance: none; background: var(--paper); padding: 12px 42px; width: 100%; border-color: var(--line);
+  appearance: none; background: var(--paper); padding: 12px 42px; width: 100%; border: 1px solid var(--strong);
   font-weight: 450; cursor: pointer; border-radius: 24px; color: var(--ink)
 }
 .prompt select:hover { border-color: var(--muted) }
@@ -216,6 +225,12 @@ footer .brand { margin-right: auto; font-size: 18px }
   .samples button { font-size: 13px }
   .mast nav { margin-left: 12px }
 }
+@media (min-width: 761px) and (max-width: 870px) {
+  .mast { gap: 12px }
+  .mast nav { margin-left: 0; gap: 14px }
+  .repo { padding-inline: 8px }
+  .actions a { padding-inline: 10px; gap: 6px }
+}
 @media (max-width: 760px) {
   :root { --pad: clamp(16px, 5.5vw, 36px) }
   .mast.wrap, footer.wrap { padding-inline: var(--pad) }
@@ -240,16 +255,17 @@ footer .brand { margin-right: auto; font-size: 18px }
     margin: 14px auto 36px; --stem: clamp(24px,6.6vw,36px);
   }
   .landscape figcaption { margin-top: -3% }
+  .peak-note { font-size: 13px; width: min(46ch, 90%); min-height: 4.4em }
   .terrain :is(canvas,img) { mask-image: none }
 
   .prompt select { font-size: 14px; padding-block: 10px }
-  .peak { width: 36px; height: 36px; margin: -18px }
+  .peak { width: 44px; height: 44px; margin: -22px }
   .peak > span { font-size: 12px; padding: 4px 7px; gap: 5px }
   .peak b { font-size: 11px }
   .peak::after { width: 6px; height: 6px }
   .peak[aria-pressed=true]::after { width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--signal) }
   .hero { padding: 42px var(--pad) 0 }
-  h1 { font-size: clamp(30px,10.25vw,60px) }
+  h1, .hero h1 { font-size: clamp(30px,10.25vw,60px) }
   .hero p { font-size: 16px; margin-top: 17px; line-height: 1.48 }
   .actions { margin-top: 21px; gap: 8px; flex-wrap: wrap }
   .actions a { font-size: 14px; min-height: 45px; padding-inline: 13px; gap: 7px }
@@ -271,6 +287,7 @@ footer .brand { margin-right: auto; font-size: 18px }
   footer .brand { width: 100% }
 }
 @media (max-width: 380px) {
+  .peak > span { font-size: 11px; padding-inline: 4px; gap: 3px }
   .actions a { flex: auto; font-size: 13px; padding-inline: 7px }
   .actions svg { display: none }
   .choice, .shortlist a { flex-wrap: wrap }
@@ -287,7 +304,7 @@ footer .brand { margin-right: auto; font-size: 18px }
   *, *::before, *::after { transition: none !important; transform: none !important }
 }
 @media (scripting:none) {
-  .filters, .samples, .peaks, .prompt, .setup select { display: none }
+  .filters, .samples, .peaks, .landscape figcaption, .setup select { display: none }
   .mast nav { display: flex; position: static; flex-wrap: wrap; padding: 0; box-shadow: none; border: 0 }
   .mast { flex-wrap: wrap }
 }

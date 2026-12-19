@@ -6,6 +6,7 @@
   const canvas = stage.querySelector('canvas');
   const peaks = [...stage.querySelectorAll('.peak')];
   const query = document.querySelector('#query');
+  const caption = document.querySelector('.peak-note');
   const trace = document.querySelector('.trace');
   const samples = [...document.querySelectorAll('.samples button')];
   const questions = trace.querySelectorAll('strong');
@@ -26,7 +27,7 @@
 
   // Only selection changes start a sweep. A new selection interrupts the old one.
   let startTime = -Infinity, source = points[0], phase = 1;
-  function choose(index, rank) {
+  function choose(index, rank, initial = false) {
     if (visible && draw && !reduced.matches && (index !== sample || rank !== selected)) {
       const previous = points[selected];
       source = rank === selected ? [0, .93] : [
@@ -44,10 +45,18 @@
       button.setAttribute('aria-pressed', String(i === index));
       questions[i].setAttribute('aria-hidden', String(i !== index));
     });
-    for (const quote of quotes) quote.setAttribute('aria-hidden', String(quote.dataset.id !== ids[rank]));
+    const note = quotes.find(q => q.dataset.id === ids[rank]);
+    for (const quote of quotes) quote.setAttribute('aria-hidden', String(quote !== note));
     trace.querySelector('code').textContent = 'alpha / case-' + ids[rank] + ' · rank ' + (rank+1);
     const status = index === 2 ? 2 : rank === 0 ? 0 : 1;
     verdicts.forEach((p,i) => p.setAttribute('aria-hidden', String(i !== status)));
+    // Keep the result beside the map when the full trace is below the fold.
+    // The trace is already a live region, so the caption stays visual only.
+    if (!initial || index !== 0) {
+      caption.toggleAttribute('data-warning', status === 2);
+      caption.lang = note.lang || document.documentElement.lang;
+      caption.textContent = (status === 2 ? 'Unrelated result · ' : '') + '“' + note.textContent + '”';
+    }
     peaks.forEach((button,i) => {
       const title = quotes.find(q => q.dataset.id === ids[i]).dataset.name;
       button.setAttribute('aria-pressed', String(i === rank));
@@ -59,7 +68,7 @@
   peaks.forEach((button,i) => button.addEventListener('click', () => choose(sample,i)));
   samples.forEach((button,i) => button.addEventListener('click', () => choose(i,0)));
   query.addEventListener('change', () => choose(query.selectedIndex,0));
-  choose(query.selectedIndex,0);
+  choose(query.selectedIndex,0,true);
 
   // Deterministic ridges, built only at initialization. Keep each summit fixed
   // so its DOM control follows the exact same camera projection as the mesh.
