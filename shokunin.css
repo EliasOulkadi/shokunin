@@ -201,10 +201,9 @@ td, th { text-align: right; padding: 16px 0 }
 .score i.miss { background: var(--strong) }
 .report > div:last-child { container-type: inline-size }
 @container (max-width: 510px) {
-  .report .score { display: flex; margin: 8px 0 0; height: 10px; justify-content: flex-end }
+  .report .score { display: flex; margin: 0; height: 10px; position: absolute; bottom: 12px; right: 0 }
   .score i { width: clamp(2px, .82cqw, 4px) }
   .report td { position: relative; padding-bottom: 32px }
-  .report .score { position: absolute; bottom: 12px; right: 0 }
 }
 th { font-weight: 520 }
 thead { font-size: 14px; color: var(--muted) }
@@ -336,12 +335,13 @@ footer .brand { margin-right: auto; font-size: 18px }
   .catalog { padding-block: 36px 28px; display: block }
   .catalog h1 { font-size: clamp(32px, 9.6vw, 52px) }
   .domain details, .domain summary { scroll-margin-top: 132px }
+  /* A direct link to the first guide should also show its category heading. */
+  #catalog details:first-child { scroll-margin-top: 176px }
   .filters { flex-wrap: wrap; gap: 8px; padding-block: 12px }
   .filters .clear { font-size: 13px; padding: 8px 0 }
   .filters select { font-size: 14px; flex: 0 1 auto; min-width: 0 }
   .filters output { font-size: 13px }
-  .filters output { order: 2 }
-  .filters .clear { order: 3 }
+
   .filters input { width: 100% }
   .filters input { font-size: 16px }
   footer { gap: 16px; padding: 24px 0 }
@@ -352,6 +352,11 @@ footer .brand { margin-right: auto; font-size: 18px }
   .actions a { flex: auto; font-size: 13px; padding-inline: 7px }
   .actions svg { display: none }
   .choice { flex-wrap: wrap }
+  .choice select { font-size: 13px; max-width: 46% }
+  .choice h3 { font-size: 14px; gap: 6px }
+  .choice h3::before { font-size: 12px }
+  .filters select { max-width: 100% }
+  .filters:has(.clear:not([hidden])) select { max-width: 51% }
   .clients { column-gap: 10px }
   .clients a { font-size: 13px }
 }

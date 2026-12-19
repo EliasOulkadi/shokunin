@@ -26,8 +26,8 @@
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
   document.documentElement.dataset.theme = themeChoice || 'dark';
 </script>
-<link rel="stylesheet" href="./shokunin.css?v=review1">
-<script src="./shokunin.js?v=review1" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=review2">
+<script src="./shokunin.js?v=review2" defer></script>
 <script src="./terrain.js" defer></script>
 <style>
   #studio { grid-template-columns: minmax(0, 1fr); gap: 32px }
@@ -82,6 +82,10 @@
   }
   @media (max-width: 1042px) {
     #studio-preview iframe { height: clamp(460px, 70svh, 680px) }
+  }
+  @media (max-width: 380px), (min-width: 1400px) and (max-width: 1550px) {
+    .studio-actions { font-size: 13px; column-gap: 12px }
+    .trace-invoice { padding-inline: 12px }
   }
   @media (max-width: 760px) {
     #studio { gap: 20px }
@@ -170,7 +174,7 @@
           <blockquote data-name="Retry-After" data-id="11" aria-hidden="true">For HTTP 429 honor Retry-After, do not immediately retry.</blockquote>
           <blockquote data-name="Release rollback" data-id="12" aria-hidden="true">Rollback uses the last known release bundle from the artifacts store.</blockquote>
           <blockquote data-name="AURORA_87" data-id="14" aria-hidden="true">Alias service AURORA_87 handles webhook deliveries.</blockquote>
-          <blockquote data-name="Brand colors" data-id="8" lang="es" aria-hidden="true">El nuevo logotipo utiliza tinta azul y el sello japonés.</blockquote>
+          <blockquote data-name="Brand colors" data-id="8" aria-hidden="true">The new logo uses blue ink and the Japanese seal.</blockquote>
           <blockquote data-name="Reduced motion" data-id="17" aria-hidden="true">Turn off motion on reduced motion preference.</blockquote>
           <blockquote data-name="Menu overflow" data-id="9" aria-hidden="true">The mobile navigation bug was traced to an overflowing grid column.</blockquote>
         </div>
@@ -284,14 +288,14 @@ memory_forget</pre>
       <h3>Why could a customer see another account’s invoice?</h3>
       <p>Follow the request through the billing service and check the proposed fix in this simulated review.</p>
       <div class="studio-actions">
-        <button type="button" class="trace-invoice" hidden>Trace invoice access <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-        <a href="./studio-security.html?v=review1" target="_blank" rel="noopener">Full screen ↗</a>
+        <button type="button" class="trace-invoice" hidden>Trace invoice <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+        <a href="./studio-security.html?v=review2" target="_blank" rel="noopener">Full screen ↗</a>
       </div>
     </div>
   </div>
   <figure id="studio-preview">
     <div class="studio-window">
-      <iframe src="./studio-security.html?v=review1" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
+      <iframe src="./studio-security.html?v=review2" title="Shokunin Studio Security interactive concept with simulated data" loading="lazy" allowfullscreen></iframe>
     </div>
     <figcaption class="fine">
       <span class="cooking">

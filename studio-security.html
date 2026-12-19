@@ -275,7 +275,7 @@ dialog .compare{margin-block:20px}
 }
 @media(max-width:1210px){
  :root{--side:355px;--g:22px;--pad:25px}
- .concept{display:none}.inspectHead h2{font-size:24px}
+ .inspectHead h2{font-size:24px}
  .brand{font-size:18px;gap:7px}.brand strong{font-size:16px}
  #head{gap:3vw}.name{font-size:13px}
  .fTable td,.fTable th{padding-inline:8px}.fTable{width:calc(100% + 16px);margin:0 -8px}
@@ -517,7 +517,9 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
 .noTip .mapFoot [data-do="legend"] { display: none }
 .noTip .mapFoot { justify-content: flex-end }
 .reviewFix { margin: 8px var(--g) 16px; flex: none }
-.inspector .scroll { min-height: 0; overscroll-behavior: contain }
+.inspector > .inspectHead { flex: none }
+.inspector .scroll .inspectHead { padding-top: 0 }
+.inspector .scroll { position: relative; min-height: 0; overscroll-behavior: contain }
 .inspector .tabs { position: sticky; top: 0; z-index: 2; background: var(--panel) }
 .inspector .tabs button { scroll-margin-block: 8px }
 .inspector .pane { scroll-margin-top: 48px }
@@ -534,6 +536,11 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
   .mapFoot .quiet, .switches .segments button, .tabs button, .tool { min-height: 40px }
   .mapFoot .openFinding { flex: none }
   .inspector.shown { --g: 20px }
+  .inspector.shown .pane { padding-block: 12px }
+  .inspector.shown .tabs { margin-top: 12px }
+  .inspector.shown .facts { margin-block: 12px }
+  .inspector.shown .pane p { margin-top: 8px }
+  .inspector.shown .trail p { margin-top: 0 }
   .inspectHead h2 { font-size: 24px; margin-top: 8px }
   .inspectHead p, .meta { margin-top: 12px }
   .inspectHead { padding-top: 12px }
@@ -552,7 +559,7 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
   .fTable td, .fTable th { padding-inline: 5px }
   .fTable { width: calc(100% + 10px); margin-inline: -5px }
   .fTable td:nth-child(4) { width: 1% }
-  .gcell { font-size: 11px; line-height: 1.2 }
+  .gcell { font-size: 11px; line-height: 1.2; white-space: normal; text-wrap: balance }
   .mapHead h1 { font-size: 20px }
   .switches .segments button { min-height: 34px }
 }
@@ -561,10 +568,29 @@ textarea{min-height:113px;resize:vertical}.editArea{min-height:170px}.noteField{
   .mapHead h1 { font-size: 18px }
   .mapHead .segments button { font-size: 11px; padding-inline: 5px }
   .fTable .severity i, .mapFoot .quiet:first-child svg { display: none }
-  .gcell { font-size: 10px }
+  .gcell { font-size: 10px; min-width: 0; white-space: normal; text-wrap: balance; overflow-wrap: anywhere }
+  .list .line h2 { font-size: 17px; white-space: nowrap }
+  .list .count { margin-left: 2px; font-size: 12px; vertical-align: 1px }
+  .list .line { gap: 4px }
+  .list .line .subtle { padding-inline: 6px; gap: 4px }
+  .list .line .quiet { font-size: 12px; gap: 4px }
+  .list .line .quiet svg { display: none }
   .inspector.shown { --g: 16px }
   .tabs button { font-size: 12px }
   .meta { gap: 8px }
+}
+@media (max-width: 315px) {
+  .brand { font-size: 13px }
+  .brand span { white-space: nowrap }
+  .demo { font-size: 10px; max-width: 52px }
+  .mapHead h1 { font-size: 17px }
+  .mapHead .scope { gap: 3px }
+  .mapHead .scope i { margin: 0 }
+  .mapHead .segments button { padding-inline: 4px }
+  .fTable .status { white-space: normal }
+  .fTable .name { font-size: 12px }
+  .fTable td, .fTable th { padding-inline: 3px }
+  .list .line .subtle svg:first-child { display: none }
 }
 </style>
 </head>
@@ -1294,8 +1320,8 @@ function ai(d){
 }
 function inspector(){
  const d=issues[app.sel];
- return '<aside class="inspector '+(app.open?'shown':'')+'" aria-label="Selected finding"><div class="scroll"><div class="inspectHead"><div class="line">'+code(d.id)+'<div class="row">'+tool('triageJump:'+app.sel,'Assign owner or add note','edit')+tool('previous','Previous finding','up')+tool('next','Next finding','down')+tool('hide','Close finding','close','hideInspector')+'</div></div>'+
- '<h2 tabindex="-1">'+d.name+'</h2><div class="meta">'+sev(d)+mark(d)+code(d.asset)+'</div><p>'+d.impact+'</p></div>'+
+ return '<aside class="inspector '+(app.open?'shown':'')+'" aria-label="Selected finding"><div class="inspectHead"><div class="line">'+code(d.id)+'<div class="row">'+tool('triageJump:'+app.sel,'Assign owner or add note','edit')+tool('previous','Previous finding','up')+tool('next','Next finding','down')+tool('hide','Close finding','close','hideInspector')+'</div></div>'+
+ '</div><div class="scroll"><div class="inspectHead"><h2 tabindex="-1">'+d.name+'</h2><div class="meta">'+sev(d)+mark(d)+code(d.asset)+'</div><p>'+d.impact+'</p></div>'+
  tabs('tab',['Evidence','Proposed fix','Ask Studio'],app.tab,'tabs')+
  [evidence,remediate,ai][app.tab](d)+'</div>'+
  (app.tab===0?btn('review',(fixed(d)?'View recheck':'Review fix')+' '+arrow,'primary reviewFix'):'')+'</aside>'
