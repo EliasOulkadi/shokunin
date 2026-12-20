@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://eliasoulkadi.github.io/shokunin/</loc></url>
   <url><loc>https://eliasoulkadi.github.io/shokunin/memory.html</loc></url>
+  <url><loc>https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html</loc></url>
   <url><loc>https://eliasoulkadi.github.io/shokunin/skills.html</loc></url>
   <url><loc>https://eliasoulkadi.github.io/shokunin/benchmarks.html</loc></url>
+  <url><loc>https://eliasoulkadi.github.io/shokunin/studio-security.html</loc></url>
   <url><loc>https://eliasoulkadi.github.io/shokunin/faq.html</loc></url>
 </urlset>

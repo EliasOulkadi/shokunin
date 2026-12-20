@@ -1,36 +1,21 @@
-# Shokunin AI Ecosystem
+# Shokunin
 
-> 62 skills for AI coding agents. Infrastructure, backend, frontend, mobile, content, quality, productivity, documents, and AI agents. Each skill provides structured workflows, checklists, and domain-specific knowledge for production-grade software engineering.
+> Save project decisions locally and recall them in Claude Code or Codex through MCP. Explore 62 open-source skills for testing, deployment and more.
 
-## Core Resources
+The installer and development examples cover different versions. The browser notebook is temporary. Studio uses simulated data.
 
-- [Skills Directory](https://eliasoulkadi.github.io/shokunin/skills.html): Complete listing of all 62 skills with descriptions
-- [Project Home](https://eliasoulkadi.github.io/shokunin/): Landing page with overview
-- [Architecture](docs/ARCHITECTURE.md): System design and component relationships
-- [MCP API](docs/MCP-API.md): Memory server API documentation
-- [Changelog](CHANGELOG.md): Version history
+## Website
 
-## Skill Categories
+- [Local MCP Memory for Coding Agents | Shokunin](https://eliasoulkadi.github.io/shokunin/memory.html): See how Shokunin stores project notes locally and retrieves them across coding sessions. Try a browser demo and explore the MCP tools.
+- [Share Memory Between Claude Code and Codex | Shokunin](https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html): Connect Claude Code and Codex to the same local Shokunin MCP server. Save a project decision in one tool and verify it in the other.
+- [62 Open-Source Skills for AI Coding Agents | Shokunin](https://eliasoulkadi.github.io/shokunin/skills.html): Search 62 agent skills by task or tool. Read and copy SKILL.md guides for Docker, Playwright, code review, interface design and more.
+- [AI Agent Memory Benchmarks: 21 Searches | Shokunin](https://eliasoulkadi.github.io/shokunin/benchmarks.html): Compare keyword, vector and hybrid retrieval on 22 project notes. Inspect the ranked results for 21 queries and download the original data.
+- [Shokunin Studio — Interactive Security Review Demo](https://eliasoulkadi.github.io/shokunin/studio-security.html): Explore a simulated security review in Shokunin Studio. Trace invoice access across services, inspect the evidence and test a proposed fix.
+- [Shokunin FAQ — Installation, MCP and Local Storage](https://eliasoulkadi.github.io/shokunin/faq.html): Find answers about installing Shokunin, connecting coding agents via MCP, sharing project notes and using skills without the memory server.
 
-- **Infrastructure**: docker, kubernetes, terraform, ci-cd, db-admin
-- **Backend**: api-forge, auth-architect, db-sculptor, error-handler
-- **Frontend**: component-forge, responsive-engine, motion-craft, landing-craft, aesthetic-web, ui-ux-pro-max
-- **Mobile**: flutter, react-native
-- **Quality**: test-commander, performance-profiler, code-review
-- **Content**: content-marketing, translate-craft, communication, documentation
-- **Productivity**: git-workflow, windows-powershell, strategy, finance
-- **Documents**: kami, kagen, portfolio-auto
-- **AI Agents**: agent-browser, agent-tools, skill-creator, memory, chromadb
-- **System**: shokunin-update, init, find-skills, plan
+## Project
 
-## Key Documents
-
-- [Install Guide](install.ps1): Windows PowerShell installation
-- [Install Guide (Unix)](install.sh): Unix shell installation
-- [Contributing](CONTRIBUTING.md): How to contribute
-- [Security](SECURITY.md): Security policy
-- [Code of Conduct](CODE_OF_CONDUCT.md): Community standards
-
-## GitHub
-
-- https://github.com/eliasoulkadi/shokunin
+- [Shokunin](https://eliasoulkadi.github.io/shokunin/)
+- [Source and installation](https://github.com/EliasOulkadi/shokunin)
+- [MCP tools](https://github.com/EliasOulkadi/shokunin/blob/master/docs/MCP-API.md)
+- [Original benchmark data](https://eliasoulkadi.github.io/shokunin/recall-results.json)

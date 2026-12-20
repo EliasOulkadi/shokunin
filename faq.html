@@ -4,21 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>FAQ — Shokunin</title>
-<meta name="description" content="Search setup instructions, storage details and answers about the memory demo.">
+<title>Shokunin FAQ — Installation, MCP and Local Storage</title>
+<meta name="description" content="Find answers about installing Shokunin, connecting coding agents via MCP, sharing project notes and using skills without the memory server.">
+<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/faq.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Shokunin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/faq.html">
+<meta property="og:title" content="Shokunin FAQ — Installation, MCP and Local Storage">
+<meta property="og:description" content="Find answers about installing Shokunin, connecting coding agents via MCP, sharing project notes and using skills without the memory server.">
+<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shokunin seal in blue ink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shokunin FAQ — Installation, MCP and Local Storage">
+<meta name="twitter:description" content="Find answers about installing Shokunin, connecting coding agents via MCP, sharing project notes and using skills without the memory server.">
+<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta name="twitter:image:alt" content="Shokunin seal in blue ink">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://eliasoulkadi.github.io/shokunin/#site",
+      "name": "Shokunin",
+      "url": "https://eliasoulkadi.github.io/shokunin/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://eliasoulkadi.github.io/shokunin/faq.html#page",
+      "url": "https://eliasoulkadi.github.io/shokunin/faq.html",
+      "name": "Shokunin FAQ — Installation, MCP and Local Storage",
+      "description": "Find answers about installing Shokunin, connecting coding agents via MCP, sharing project notes and using skills without the memory server.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://eliasoulkadi.github.io/shokunin/#site"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://eliasoulkadi.github.io/shokunin/#project",
+        "name": "Shokunin",
+        "codeRepository": "https://github.com/EliasOulkadi/shokunin",
+        "url": "https://eliasoulkadi.github.io/shokunin/",
+        "license": "https://opensource.org/license/mit",
+        "programmingLanguage": "Python",
+        "description": "Save project decisions locally and recall them in Claude Code or Codex through MCP. Explore 62 open-source skills for testing, deployment and more."
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Shokunin",
+            "item": "https://eliasoulkadi.github.io/shokunin/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "FAQ",
+            "item": "https://eliasoulkadi.github.io/shokunin/faq.html"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/faq.html">
-<meta property="og:title" content="FAQ — Shokunin">
-<meta property="og:description" content="Search setup instructions, storage details and answers about the memory demo.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/faq.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FAQ — Shokunin">
-<meta name="twitter:description" content="Search setup instructions, storage details and answers about the memory demo.">
-<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
-<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <script>
   // Resolve the palette before the stylesheet paints either page.
   let themeChoice;
@@ -32,12 +90,12 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="mast wrap">
-  <a class="brand" href="./index.html"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
+  <a class="brand" href="./"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
   <nav aria-label="Main" id="nav">
     <a href="./memory.html">Memory</a>
     <a href="./skills.html">Skills</a>
     <a href="./benchmarks.html">Benchmarks</a>
-    <a href="./index.html#studio">Studio</a>
+    <a href="./#studio">Studio</a>
     <a href="./faq.html" aria-current="page">FAQ</a>
   </nav>
   <a class="repo" aria-label="GitHub" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
@@ -50,23 +108,23 @@
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main" tabindex="-1">
-<section class="catalog"><h1>FAQ</h1><p>Search setup instructions, storage details and answers about the memory demo.</p></section>
+<section class="catalog"><h1>FAQ</h1><p>Find answers about installing Shokunin, storing notes locally and connecting your coding agent through MCP.</p></section>
 <div class="filters"><input id="filter" type="search" aria-label="Search questions and answers" placeholder="Search questions and answers"><output id="matches" aria-live="polite"></output></div><section class="domain"><h2>Installation</h2><div><details><summary>Which version can I install?</summary><p>The public installer ships 4.2.3. The project filters, read-only client connections and updated guides shown here are in development for 4.3.</p></details>
 <details><summary>Can I use skills without memory?</summary><p>Yes. Run <code>bash install-skills.sh</code> on Linux or <code>.\install-skills.ps1</code> in PowerShell to install just the OpenCode guides.</p></details>
 <details><summary>How can I check the installation?</summary><p>Restart your shell, then check the MCP server list in your client. For Codex, run <code>codex mcp list</code>. Approve the project and server only if you trust them.</p></details>
-<details><summary>Where are the setup commands?</summary><p>Choose your operating system and client in <a href="./index.html#install">Get started</a>. Desktop clients may need absolute paths to both Python and the server script.</p></details></div></section>
+<details><summary>Where are the setup commands?</summary><p>Choose your operating system and client in <a href="./#install">Get started</a>. Desktop clients may need absolute paths to both Python and the server script.</p></details></div></section>
 <section class="domain"><h2>Memory and privacy</h2><div><details><summary>What stays on my machine?</summary><p>Shokunin stores notes and computes embeddings locally. The installer and the initial model download need a connection. Your agent may send retrieved context to its configured provider.</p></details>
 <details><summary>Does Shokunin save every conversation?</summary><p>No. A client or user has to send a note or message. To save a note on Linux, run</p><pre>python3 ~/.shokunin/scripts/chroma-helper.py save "Use the direct Postgres connection for migrations" db-setup decision</pre></details>
 <details><summary>How can I try memory without installing anything?</summary><p>Use the <a href="./memory.html">temporary notebook</a>. The example runs in this tab and clears when you reload.</p></details>
-<details><summary>What happens if I change agents?</summary><p>Both clients must point to the same local Shokunin installation. A saved decision can be retrieved through MCP if the new agent has access. A chat that was never saved will be missing.</p></details></div></section>
+<details><summary>Can Claude Code and Codex share project memory?</summary><p>Yes. Connect both clients to the same local Shokunin installation. Save the decisions you want to reuse, then follow the <a href="./claude-code-codex-memory.html">Claude Code and Codex setup guide</a> to check that both agents can find the same note.</p></details></div></section>
 <section class="domain"><h2>Search and skills</h2><div><details><summary>What does the mountain represent?</summary><p>Each peak represents one of five notes returned by a recorded search. The highest peak is the first result. Select any peak to see its text and session.</p></details>
 <details><summary>Why does an unrelated question still show results?</summary><p>Nearest neighbors can be irrelevant. Compare the three unanswerable cases in <a href="./benchmarks.html">Benchmarks</a> before relying on a match.</p></details>
 <details><summary>How do I find the right guide?</summary><p>Search the <a href="./skills.html">skills catalogue</a> by task, tool or category. Each entry contains the full guide.</p></details></div></section>
 
 </main>
-<footer class="wrap"><a class="brand" href="./index.html"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
+<footer class="wrap"><a class="brand" href="./"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
   <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
-  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="#main">Back to top</a>
+  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
 </footer>
 </body>
 </html>

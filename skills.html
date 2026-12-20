@@ -3,17 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shokunin — 62 Skills Browser</title>
-<meta name="description" content="Browse all 62 skills in the Shokunin ecosystem.">
-<meta name="theme-color" content="#050505">
-<meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Shokunin — 62 Skills Browser">
-<meta property="og:description" content="Browse all 62 skills in the Shokunin ecosystem for AI coding agents.">
+<title>62 Open-Source Skills for AI Coding Agents | Shokunin</title>
+<meta name="description" content="Search 62 agent skills by task or tool. Read and copy SKILL.md guides for Docker, Playwright, code review, interface design and more.">
+<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/skills.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Shokunin">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/skills.html">
+<meta property="og:title" content="62 Open-Source Skills for AI Coding Agents | Shokunin">
+<meta property="og:description" content="Search 62 agent skills by task or tool. Read and copy SKILL.md guides for Docker, Playwright, code review, interface design and more.">
+<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shokunin seal in blue ink">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shokunin — 62 Skills Browser">
-<meta name="twitter:description" content="Browse all 62 skills in the Shokunin ecosystem for AI coding agents.">
+<meta name="twitter:title" content="62 Open-Source Skills for AI Coding Agents | Shokunin">
+<meta name="twitter:description" content="Search 62 agent skills by task or tool. Read and copy SKILL.md guides for Docker, Playwright, code review, interface design and more.">
+<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta name="twitter:image:alt" content="Shokunin seal in blue ink">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://eliasoulkadi.github.io/shokunin/#site",
+      "name": "Shokunin",
+      "url": "https://eliasoulkadi.github.io/shokunin/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://eliasoulkadi.github.io/shokunin/skills.html#page",
+      "url": "https://eliasoulkadi.github.io/shokunin/skills.html",
+      "name": "62 Open-Source Skills for AI Coding Agents | Shokunin",
+      "description": "Search 62 agent skills by task or tool. Read and copy SKILL.md guides for Docker, Playwright, code review, interface design and more.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://eliasoulkadi.github.io/shokunin/#site"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://eliasoulkadi.github.io/shokunin/#project",
+        "name": "Shokunin",
+        "codeRepository": "https://github.com/EliasOulkadi/shokunin",
+        "url": "https://eliasoulkadi.github.io/shokunin/",
+        "license": "https://opensource.org/license/mit",
+        "programmingLanguage": "Python",
+        "description": "Save project decisions locally and recall them in Claude Code or Codex through MCP. Explore 62 open-source skills for testing, deployment and more."
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Shokunin",
+            "item": "https://eliasoulkadi.github.io/shokunin/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Agent skills",
+            "item": "https://eliasoulkadi.github.io/shokunin/skills.html"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -29,12 +90,12 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="mast wrap">
-  <a class="brand" href="./index.html"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
+  <a class="brand" href="./"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
   <nav aria-label="Main" id="nav">
     <a href="./memory.html">Memory</a>
     <a href="./skills.html" aria-current="page">Skills</a>
     <a href="./benchmarks.html">Benchmarks</a>
-    <a href="./index.html#studio">Studio</a>
+    <a href="./#studio">Studio</a>
     <a href="./faq.html">FAQ</a>
   </nav>
   <a class="repo" aria-label="GitHub" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
@@ -49,7 +110,7 @@
 <main class="wrap" id="main" tabindex="-1">
 <section class="catalog">
   <h1>Skills</h1>
-  <p>Browse 62 task guides for coding agents. This catalogue previews version 4.3, so some instructions differ from the 4.2.3 release.</p>
+  <p>Browse 62 skills for AI coding agents. Each SKILL.md file gives the agent instructions for a specific task. This catalogue previews version 4.3, so some instructions differ from the 4.2.3 release.</p>
 </section>
 <div class="filters">
     <input type="search" id="search" aria-label="Search skills" placeholder="Search skills, tools or tasks" autocomplete="off">
@@ -15708,9 +15769,9 @@ Before finalizing, verify:
 <!-- end guides -->
 </div>
 </main>
-<footer class="wrap"><a class="brand" href="./index.html"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
+<footer class="wrap"><a class="brand" href="./"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
   <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
-  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="#main">Back to top</a>
+  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
 </footer>
 </body>
 </html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Share Memory Between Claude Code and Codex | Shokunin</title>
+<meta name="description" content="Connect Claude Code and Codex to the same local Shokunin MCP server. Save a project decision in one tool and verify it in the other.">
+<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Shokunin">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html">
+<meta property="og:title" content="Share Memory Between Claude Code and Codex | Shokunin">
+<meta property="og:description" content="Connect Claude Code and Codex to the same local Shokunin MCP server. Save a project decision in one tool and verify it in the other.">
+<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shokunin seal in blue ink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Share Memory Between Claude Code and Codex | Shokunin">
+<meta name="twitter:description" content="Connect Claude Code and Codex to the same local Shokunin MCP server. Save a project decision in one tool and verify it in the other.">
+<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta name="twitter:image:alt" content="Shokunin seal in blue ink">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://eliasoulkadi.github.io/shokunin/#site",
+      "name": "Shokunin",
+      "url": "https://eliasoulkadi.github.io/shokunin/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html#page",
+      "url": "https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html",
+      "name": "Share Memory Between Claude Code and Codex | Shokunin",
+      "description": "Connect Claude Code and Codex to the same local Shokunin MCP server. Save a project decision in one tool and verify it in the other.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://eliasoulkadi.github.io/shokunin/#site"
+      },
+      "mainEntity": {
+        "@type": "TechArticle",
+        "headline": "Share memory between Claude Code and Codex",
+        "description": "Connect Claude Code and Codex to the same local Shokunin MCP server. Save a project decision in one tool and verify it in the other.",
+        "url": "https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html",
+        "inLanguage": "en",
+        "about": {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://eliasoulkadi.github.io/shokunin/#project",
+          "name": "Shokunin",
+          "codeRepository": "https://github.com/EliasOulkadi/shokunin",
+          "url": "https://eliasoulkadi.github.io/shokunin/",
+          "license": "https://opensource.org/license/mit",
+          "programmingLanguage": "Python",
+          "description": "Save project decisions locally and recall them in Claude Code or Codex through MCP. Explore 62 open-source skills for testing, deployment and more."
+        }
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Shokunin",
+            "item": "https://eliasoulkadi.github.io/shokunin/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Project memory",
+            "item": "https://eliasoulkadi.github.io/shokunin/memory.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Claude Code and Codex",
+            "item": "https://eliasoulkadi.github.io/shokunin/claude-code-codex-memory.html"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="./seal.svg">
+<link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Resolve the palette before the stylesheet paints either page.
+  let themeChoice;
+  try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
+  if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
+  document.documentElement.dataset.theme = themeChoice || 'dark';
+</script>
+<link rel="stylesheet" href="./shokunin.css?v=review2">
+<script src="./shokunin.js?v=review2" defer></script>
+<style>
+  .walkthrough { padding-inline: var(--pad); max-width: 1490px; margin: auto; counter-reset: step }
+  .walkthrough header { padding-block: clamp(36px,5vw,80px) }
+  .walkthrough header a { color: var(--muted) }
+  .walkthrough header a:hover { color: var(--ink) }
+  .walkthrough h1 { font-size: clamp(34px,5vw,76px); max-width: 21ch; text-wrap: balance; margin-top: 24px }
+  .walkthrough header p { font-size: clamp(17px,1.5vw,21px); max-width: 60ch; margin-top: 24px }
+  .walkthrough section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8%; border-top: 1px solid var(--line); padding-block: clamp(36px,4vw,68px); counter-increment: step }
+  .walkthrough h2 { font-size: clamp(25px,2.3vw,34px); letter-spacing: -.03em }
+  .walkthrough h2::before { content: counter(step, decimal-leading-zero); display: block; font: 14px 'Geist Mono',monospace; color: var(--signal); margin-bottom: 12px }
+  .walkthrough section p:first-child { margin-top: 0 }
+  .walkthrough h3 { margin-top: 24px }
+  .walkthrough .command { margin-top: 12px; gap: 12px }
+  .walkthrough .command code { min-width: 0; font-size: 14px; line-height: 1.6; letter-spacing: 0 }
+  .walkthrough #connect details { margin-top: 8px }
+  .walkthrough details .command:first-of-type { margin-top: 0 }
+  @media (max-width: 760px) {
+    .walkthrough section { grid-template-columns: minmax(0,1fr); gap: 20px }
+    .walkthrough .command code { font-size: 13px }
+    .walkthrough .command { padding-left: 12px; gap: 4px }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="mast wrap">
+  <a class="brand" href="./"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
+  <nav aria-label="Main" id="nav">
+    <a href="./memory.html">Memory</a>
+    <a href="./skills.html">Skills</a>
+    <a href="./benchmarks.html">Benchmarks</a>
+    <a href="./#studio">Studio</a>
+    <a href="./faq.html">FAQ</a>
+  </nav>
+  <a class="repo" aria-label="GitHub" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
+    <button class="theme-switch" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <g class="moon"><path d="M20.8 14.7A9.2 9.2 0 0 1 9.3 3.2a9.2 9.2 0 1 0 11.5 11.5Z"/><path d="M17 3v5m-2.5-2.5h5"/></g>
+        <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
+      </svg>
+    </button>
+  <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
+</div></header>
+<main class="wrap guide" id="main" tabindex="-1">
+<article class="walkthrough">
+  <header>
+    <a class="fine" href="./memory.html">← Project memory</a>
+    <h1>Share memory between Claude Code and Codex</h1>
+    <p>Connect both tools to one local Shokunin installation through the Model Context Protocol (MCP). Save a deployment decision in Claude Code, then ask Codex to find it in a new session.</p>
+  </header>
+  <section id="connect">
+    <h2>Connect both clients</h2>
+    <div>
+      <p>Start with <a href="./#install">Shokunin installed</a> and both command-line tools on the same machine, under the same user account. Open the project folder in your terminal. Each client starts its own server process and reads the same local notes.</p>
+      <p>Run <code>claude mcp list</code> and <code>codex mcp list</code> first. Add only the connections you’re missing.</p>
+      <h3>Linux</h3>
+      <div class="command"><code translate="no">claude mcp add --transport stdio shokunin -- python3 "$HOME/.shokunin/memory/mcp-server.py"</code><button type="button" class="copy" aria-label="Copy Claude Code command for Linux" title="Copy Claude Code command for Linux" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+      <div class="command"><code translate="no">codex mcp add shokunin -- python3 "$HOME/.shokunin/memory/mcp-server.py"</code><button type="button" class="copy" aria-label="Copy Codex command for Linux" title="Copy Codex command for Linux" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+      <details>
+        <summary>Windows PowerShell</summary>
+        <div class="command"><code translate="no">claude mcp add --transport stdio shokunin -- python "$HOME\.shokunin\memory\mcp-server.py"</code><button type="button" class="copy" aria-label="Copy Claude Code command for Windows" title="Copy Claude Code command for Windows" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+        <div class="command"><code translate="no">codex mcp add shokunin -- python "$HOME\.shokunin\memory\mcp-server.py"</code><button type="button" class="copy" aria-label="Copy Codex command for Windows" title="Copy Codex command for Windows" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+      </details>
+      <p>Reopen both clients and confirm that <code>shokunin</code> appears in each server list. Review the tools each client can use. Saving a decision requires write access.</p>
+    </div>
+  </section>
+  <section id="save">
+    <h2>Save a decision in Claude Code</h2>
+    <div>
+      <p>Use a sample project name so the test is easy to find. Send this prompt in Claude Code.</p>
+      <div class="command"><code translate="no">Use Shokunin’s store_context tool to save “Deploy the backend with Docker on Fly.io” as a decision. Set project to orbit-demo and session_id to deploy-01. Show me the stored flag.</code><button type="button" class="copy" aria-label="Copy save prompt" title="Copy save prompt" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+      <p>Check that the tool returned <code>stored: true</code>. A message in the chat alone does not save a searchable decision.</p>
+    </div>
+  </section>
+  <section id="recall">
+    <h2>Recall it in Codex</h2>
+    <div>
+      <p>Start a fresh Codex session. Ask for the decision without including its answer in the question.</p>
+      <div class="command"><code translate="no">Use Shokunin’s search_context tool with project orbit-demo and query “How do we deploy the backend?” Quote the matching note and show its session_id. If no note answers the question, say so.</code><button type="button" class="copy" aria-label="Copy recall prompt" title="Copy recall prompt" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM15 5V3H4v12h1"/></svg></button>
+      <span class="feedback" role="status"></span></div>
+      <p>Look for “Deploy the backend with Docker on Fly.io” and the session ID <code>deploy-01</code>. Together they identify the decision from the first session.</p>
+    </div>
+  </section>
+  <section id="checks">
+    <h2>If the note is missing</h2>
+    <div class="reference">
+      <details open><summary>The server is missing from one client</summary>
+        <p>Check the configured Python executable and script path in that client. If one tool runs inside a container or WSL, its home directory may differ from the other tool’s. Both processes need access to the same <code>~/.shokunin/memory/</code> directory.</p>
+      </details>
+      <details><summary>The search returned a different note</summary>
+        <p>Check the project name and the stored flag. Try the exact phrase “Docker on Fly.io” with <code>multi_search_context</code>. It combines keyword and semantic search. The <a href="./benchmarks.html">search benchmark</a> shows why a high rank alone is not proof of a match.</p>
+      </details>
+      <details><summary>What data do the clients share?</summary>
+        <p>This example saves a single decision. Each client can send retrieved text to its configured model provider. Keep secrets out of your test notes. See the <a href="./faq.html">memory and privacy FAQ</a>.</p>
+      </details>
+      <p class="fine">Command references for <a href="https://code.claude.com/docs/en/mcp">Claude Code</a> and <a href="https://developers.openai.com/codex/mcp/">Codex</a>.</p>
+    </div>
+  </section>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
+  <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
+  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
+</footer>
+</body>
+</html>

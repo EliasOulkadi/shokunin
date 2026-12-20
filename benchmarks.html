@@ -4,21 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Benchmarks — Shokunin</title>
-<meta name="description" content="Compare three search methods in the 4.3 development version. Spanish queries and notes are shown in English. The download preserves the original wording.">
+<title>AI Agent Memory Benchmarks: 21 Searches | Shokunin</title>
+<meta name="description" content="Compare keyword, vector and hybrid retrieval on 22 project notes. Inspect the ranked results for 21 queries and download the original data.">
+<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/benchmarks.html">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Shokunin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/benchmarks.html">
+<meta property="og:title" content="AI Agent Memory Benchmarks: 21 Searches | Shokunin">
+<meta property="og:description" content="Compare keyword, vector and hybrid retrieval on 22 project notes. Inspect the ranked results for 21 queries and download the original data.">
+<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shokunin seal in blue ink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Memory Benchmarks: 21 Searches | Shokunin">
+<meta name="twitter:description" content="Compare keyword, vector and hybrid retrieval on 22 project notes. Inspect the ranked results for 21 queries and download the original data.">
+<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
+<meta name="twitter:image:alt" content="Shokunin seal in blue ink">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://eliasoulkadi.github.io/shokunin/#site",
+      "name": "Shokunin",
+      "url": "https://eliasoulkadi.github.io/shokunin/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://eliasoulkadi.github.io/shokunin/benchmarks.html#page",
+      "url": "https://eliasoulkadi.github.io/shokunin/benchmarks.html",
+      "name": "AI Agent Memory Benchmarks: 21 Searches | Shokunin",
+      "description": "Compare keyword, vector and hybrid retrieval on 22 project notes. Inspect the ranked results for 21 queries and download the original data.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://eliasoulkadi.github.io/shokunin/#site"
+      },
+      "mainEntity": {
+        "@type": "Dataset",
+        "name": "Shokunin memory retrieval benchmark",
+        "description": "Ranked results for 21 queries against 22 sample project notes using lexical, vector and hybrid search.",
+        "url": "https://eliasoulkadi.github.io/shokunin/benchmarks.html",
+        "distribution": {
+          "@type": "DataDownload",
+          "contentUrl": "https://eliasoulkadi.github.io/shokunin/recall-results.json",
+          "encodingFormat": "application/json"
+        }
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Shokunin",
+            "item": "https://eliasoulkadi.github.io/shokunin/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Memory benchmarks",
+            "item": "https://eliasoulkadi.github.io/shokunin/benchmarks.html"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="canonical" href="https://eliasoulkadi.github.io/shokunin/benchmarks.html">
-<meta property="og:title" content="Benchmarks — Shokunin">
-<meta property="og:description" content="Compare three search methods in the 4.3 development version. Spanish queries and notes are shown in English. The download preserves the original wording.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://eliasoulkadi.github.io/shokunin/benchmarks.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Benchmarks — Shokunin">
-<meta name="twitter:description" content="Compare three search methods in the 4.3 development version. Spanish queries and notes are shown in English. The download preserves the original wording.">
-<meta property="og:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
-<meta name="twitter:image" content="https://eliasoulkadi.github.io/shokunin/og.png">
 <script>
   // Resolve the palette before the stylesheet paints either page.
   let themeChoice;
@@ -32,12 +91,12 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="mast wrap">
-  <a class="brand" href="./index.html"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
+  <a class="brand" href="./"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
   <nav aria-label="Main" id="nav">
     <a href="./memory.html">Memory</a>
     <a href="./skills.html">Skills</a>
     <a href="./benchmarks.html" aria-current="page">Benchmarks</a>
-    <a href="./index.html#studio">Studio</a>
+    <a href="./#studio">Studio</a>
     <a href="./faq.html">FAQ</a>
   </nav>
   <a class="repo" aria-label="GitHub" href="https://github.com/EliasOulkadi/shokunin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span>GitHub</span></a>
@@ -50,7 +109,7 @@
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main" tabindex="-1">
-<section class="catalog"><h1>Benchmarks</h1><p>Compare three search methods in the 4.3 development version. Spanish queries and notes are shown in English. The download preserves the original wording.</p></section>
+<section class="catalog"><h1>Benchmarks</h1><p>Compare keyword, vector and hybrid search for project notes in Shokunin 4.3 (in development). Spanish queries and notes are shown in English. The download preserves the original wording.</p></section>
 <section class="split report"><div><h2>Search accuracy</h2><p>Of 21 questions, 18 had an answer among the 22 sample notes. Hybrid search ranked the right note first 16 times.</p><a class="text" download href="./recall-results.json">Download original results (JSON)</a></div><div><table aria-label="Correct notes found in 18 searches">
     <thead><tr><th scope="col">Search</th><th scope="col">First result</th><th scope="col">Top five</th></tr></thead>
     <tbody>
@@ -80,9 +139,9 @@
 <details data-outcome="none"><summary><span>E7721<small>Hybrid · No answer</small></span></summary><p>No matching note in this project.</p><dl><dt>Hybrid</dt><dd>case-4 → case-14 → case-5 → case-11 → case-8</dd><dt>Vector</dt><dd>case-4 → case-14 → case-5 → case-11 → case-8</dd><dt>Lexical</dt><dd>No candidates</dd></dl><h3>Hybrid results in order</h3><ol><li><code>case-4</code> The date filter includes both endpoints in UTC. The error code is TZ908.</li><li><code>case-14</code> Alias service AURORA_87 handles webhook deliveries.</li><li><code>case-5</code> Catalogue search ignores accents and letter case.</li><li><code>case-11</code> For HTTP 429 honor Retry-After, do not immediately retry.</li><li><code>case-8</code> The new logo uses blue ink and the Japanese seal.</li></ol></details>
 </div></section>
 </main>
-<footer class="wrap"><a class="brand" href="./index.html"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
+<footer class="wrap"><a class="brand" href="./"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
   <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
-  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="#main">Back to top</a>
+  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
 </footer>
 </body>
 </html>
