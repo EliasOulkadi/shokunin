@@ -285,9 +285,9 @@
   }
   function measure() {
     if (!visible || reduced.matches || !draw) return;
-    const story = stage.closest('.story').getBoundingClientRect();
-    target = clamp((mobile.matches ? -stage.getBoundingClientRect().top+innerHeight*.45 : -story.top+76) /
-      max(1, mobile.matches ? stage.offsetHeight : story.height-stage.parentElement.offsetHeight));
+    const bounds = stage.getBoundingClientRect();
+    // The map follows the search example now, independent of the cover height.
+    target = clamp((innerHeight*.47 - bounds.top) / max(1, bounds.height*.85));
     schedule();
   }
   function resize() {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,7 +74,7 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -82,12 +82,12 @@
   let themeChoice;
   try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
-  document.documentElement.dataset.theme = themeChoice || 'dark';
+  document.documentElement.dataset.theme = themeChoice || 'light';
 </script>
-<link rel="stylesheet" href="./shokunin.css?v=review2">
-<script src="./shokunin.js?v=review2" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=print2">
+<script src="./shokunin.js?v=print2" defer></script>
 </head>
-<body>
+<body class="page-memory">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="mast wrap">
   <a class="brand" href="./"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
@@ -105,10 +105,14 @@
         <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
       </svg>
     </button>
+  <a class="get" href="./#install">Get started <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main" tabindex="-1">
-<section class="catalog"><h1>Project memory</h1><p>Shokunin gives coding agents access to saved decisions through a local MCP server. <a href="./claude-code-codex-memory.html">Share notes between Claude Code and Codex</a> or try the temporary notebook below.</p></section>
+<section class="catalog">
+  <div><h1>Project memory</h1><p>Shokunin gives coding agents access to saved decisions through a local MCP server. <a href="./claude-code-codex-memory.html">Share notes between Claude Code and Codex</a> or try the temporary notebook below.</p></div>
+  <svg class="print" data-print="memory" viewBox="-150 -125 300 250" fill="none" stroke="currentColor" aria-hidden="true"></svg>
+</section>
 
 <section class="split notebook">
   <div>
@@ -135,7 +139,20 @@
 </section>
 <noscript>Enable JavaScript to try the temporary notebook.</noscript>
 <section class="split" id="architecture">
-  <div><h2>Architecture</h2><p>The 4.3 development version filters by project before ranking results.</p></div>
+  <div><h2>Architecture</h2><p>The 4.3 development version filters by project before ranking results.</p>
+    <svg class="routing" viewBox="0 0 390 128" role="img" aria-label="Keyword and vector search merge into a single list of ranked notes">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path id="keyword" d="M13 64H42C89 64 66 25 110 25H227C274 25 257 64 302 64H375"/>
+        <path id="vector" d="M13 64H42C89 64 66 103 110 103H227C274 103 257 64 302 64H375"/>
+      </g>
+      <g class="track" fill="none" stroke-width="3" stroke-linecap="round">
+        <use href="#keyword"/><use href="#vector"/>
+      </g>
+      <g fill="currentColor"><circle cx="13" cy="64" r="5"/><circle cx="375" cy="64" r="5"/></g>
+      <text x="169" y="46">BM25</text><text x="169" y="93">Vector</text>
+      <text x="22" y="89">Query</text><text x="357" y="89">Ranked</text>
+    </svg>
+  </div>
   <div class="reference">
     <details open><summary>How recall works</summary>
       <p>BM25 matches names and exact terms. A local embedding model finds related text. Reciprocal rank fusion combines the two lists by record ID. Date filters use UTC.</p>
@@ -176,9 +193,20 @@ memory_forget</pre>
 </section>
 <section class="split"><h2>Try a ranked search</h2><div><p>The installed engine also finds related wording. Compare its results for questions about deployment and databases.</p><a class="text" href="./benchmarks.html">Explore 21 recorded searches</a></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="./"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
-  <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
-  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
+<footer class="wrap">
+  <div class="colophon-links">
+    <a class="brand" href="./"><img src="./seal.svg" alt="" width="26" height="26">Shokunin</a>
+    <nav aria-label="Resources">
+      <a href="./memory.html">Memory</a><a href="./skills.html">Skills</a><a href="./benchmarks.html">Benchmarks</a><a href="./faq.html">FAQ</a>
+      <a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
+      <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a>
+    </nav>
+    <a class="back" href="#main">Back to top <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="endpaper" aria-hidden="true">
+    <span>Shokunin</span>
+    <img alt="" src="./grove.webp" loading="lazy" width="1942" height="809">
+  </div>
 </footer>
 </body>
 </html>

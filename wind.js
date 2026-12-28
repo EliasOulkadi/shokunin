@@ -1,5 +1,4 @@
-// Streamlines in the negative space above the ranked peaks. The terrain can
-// stay idle while the breeze moves, including on machines without WebGL.
+// The cover is independent of the interactive WebGL demonstration below it.
 (() => {
   'use strict';
   const sky = document.querySelector('.wind');
@@ -9,7 +8,16 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 760px)');
   const {sin, cos, min, PI} = Math;
+  const cover = sky.parentElement;
   let width, height, ink, ember, rows;
+  let pull = 0, targetPull = 0, bend = 0, targetBend = 0;
+  cover.addEventListener('pointermove', event => {
+    if (paused || reduced.matches || event.pointerType !== 'mouse') return;
+    const rect = cover.getBoundingClientRect();
+    targetPull = (event.clientX - rect.left) / rect.width - .5;
+    targetBend = (event.clientY - rect.top) / rect.height - .5;
+  });
+  cover.addEventListener('pointerleave', () => { targetPull = targetBend = 0; });
   let visible = false, paused = false, frame = 0, last = 0, time = 0;
   try { paused = localStorage.getItem('shokunin:wind') === 'off'; } catch {}
 
@@ -33,14 +41,14 @@
     // The canvas covers only the upper 58% of the scene.
     const scene = height / .58;
     // Map the same pass to the full phone width when the text moves above it.
-    const span = narrow.matches ? width / .5537 : width;
+    const span = narrow.matches ? width * 1.73 : width;
     const left = width - span;
     const drift = time * .37;
     for (let i = 0; i < rows; i++) {
       const t = i / (rows - 1);
       const breeze = sin(drift + 4*t);
-      const lift = .038 * breeze;
-      const crest = .75 + .075*t + .024*cos(drift*.7);
+      const lift = .038 * breeze + .055*bend;
+      const crest = .75 + .075*t + .024*cos(drift*.7) + .12*pull;
       const warm = i % 13 === 4;
       const speed = 16 + 9*sin(i*8.2) + (warm ? 12 : 0);
       ctx.strokeStyle = warm ? ember : ink;
@@ -72,7 +80,11 @@
   function tick(now) {
     frame = 0;
     if (now - last >= 1000/30 - 1) {
-      time += min(now - last, 80) / 1000;
+      const dt = min(now - last, 80) / 1000;
+      const response = 1 - Math.exp(-dt * 5);
+      pull += (targetPull - pull) * response;
+      bend += (targetBend - bend) * response;
+      time += dt;
       last = now;
       draw();
     }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,7 +87,7 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -95,10 +95,10 @@
   let themeChoice;
   try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
-  document.documentElement.dataset.theme = themeChoice || 'dark';
+  document.documentElement.dataset.theme = themeChoice || 'light';
 </script>
-<link rel="stylesheet" href="./shokunin.css?v=review2">
-<script src="./shokunin.js?v=review2" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=print2">
+<script src="./shokunin.js?v=print2" defer></script>
 <style>
   .walkthrough { padding-inline: var(--pad); max-width: 1490px; margin: auto; counter-reset: step }
   .walkthrough header { padding-block: clamp(36px,5vw,80px) }
@@ -122,7 +122,7 @@
   }
 </style>
 </head>
-<body>
+<body class="page-claude-code-codex-memory">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="mast wrap">
   <a class="brand" href="./"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
@@ -140,6 +140,7 @@
         <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
       </svg>
     </button>
+  <a class="get" href="./#install">Get started <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap guide" id="main" tabindex="-1">
@@ -204,9 +205,20 @@
   </section>
 </article>
 </main>
-<footer class="wrap"><a class="brand" href="./"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
-  <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
-  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
+<footer class="wrap">
+  <div class="colophon-links">
+    <a class="brand" href="./"><img src="./seal.svg" alt="" width="26" height="26">Shokunin</a>
+    <nav aria-label="Resources">
+      <a href="./memory.html">Memory</a><a href="./skills.html">Skills</a><a href="./benchmarks.html">Benchmarks</a><a href="./faq.html">FAQ</a>
+      <a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
+      <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a>
+    </nav>
+    <a class="back" href="#main">Back to top <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="endpaper" aria-hidden="true">
+    <span>Shokunin</span>
+    <img alt="" src="./grove.webp" loading="lazy" width="1942" height="809">
+  </div>
 </footer>
 </body>
 </html>

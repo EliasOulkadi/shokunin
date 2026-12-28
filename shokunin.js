@@ -5,7 +5,7 @@ if (themeSwitch) {
   const root = document.documentElement;
   const chromeColor = document.querySelector('meta[name="theme-color"]');
   function applyTheme() {
-    const theme = themeChoice || 'dark';
+    const theme = themeChoice || 'light';
     const changed = theme !== root.dataset.theme;
     root.dataset.theme = theme;
     themeSwitch.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -139,7 +139,7 @@ if (client) {
   const [install, connect] = document.querySelectorAll('.command code');
   const access = document.querySelector('#access');
   const help = access.textContent;
-  function refreshSetup() {
+  function refreshSetup(event) {
     install.textContent = os.value === 'windows' ? '.\\install.ps1' : 'bash install.sh';
     const windows = os.value === 'windows';
     const python = windows ? 'python' : 'python3';
@@ -170,6 +170,7 @@ if (client) {
       example.textContent = args;
       access.append(document.createElement('br'),example,document.createElement('br'),'Use absolute paths to Python and the script in desktop settings.');
     }
+    if (event) replay((event.target === os ? install : connect).parentElement, 'changed');
     for (const msg of document.querySelectorAll('.feedback')) msg.textContent = '';
   }
   if (/Windows/i.test(navigator.userAgent)) os.value = 'windows';
@@ -183,18 +184,143 @@ if (client) {
   refreshSetup();
 }
 
-// Keep the numbers in the table as the single source for the visual comparison.
-for (const cell of document.querySelectorAll('.report tbody td')) {
-  const [hits, total] = cell.textContent.split('/').map(Number);
-  const score = document.createElement('span');
-  score.className = 'score';
-  score.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < total; i++) {
-    const tick = document.createElement('i');
-    if (i >= hits) tick.className = 'miss';
-    score.append(tick);
+// The same source table serves as the no-script version and the chart data.
+function replay(element, name = 'play') {
+  element.classList.remove(name);
+  // A second choice can interrupt the previous transition.
+  void element.offsetWidth;
+  element.classList.add(name);
+}
+
+for (const table of document.querySelectorAll('.report table')) {
+  const tabs = document.createElement('div');
+  tabs.className = 'metric';
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', 'Compare search results');
+  const headings = [...table.tHead.rows[0].cells].slice(1);
+  const report = table.closest('.report');
+  const cells = [...table.querySelectorAll('td')];
+
+  function compare(column) {
+    for (const [i, tab] of [...tabs.children].entries()) {
+      tab.setAttribute('aria-pressed', String(i === column));
+      headings[i].hidden = i !== column;
+    }
+    for (const cell of cells) cell.hidden = cell.cellIndex !== column + 1;
+    replay(report);
   }
-  cell.prepend(score);
+
+  headings.forEach((heading, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = heading.textContent;
+    button.addEventListener('click', () => compare(i));
+    tabs.append(button);
+  });
+  for (const cell of cells) {
+    const [hits, total] = cell.textContent.split('/').map(Number);
+    const stat = document.createElement('span');
+    stat.className = 'stat';
+    const score = document.createElement('span');
+    score.className = 'score';
+    score.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < total; i++) {
+      const tick = document.createElement('i');
+      tick.style.setProperty('--i', i);
+      if (i >= hits) tick.className = 'miss';
+      score.append(tick);
+    }
+    stat.append(score, cell.textContent);
+    cell.replaceChildren(stat);
+  }
+  table.before(tabs);
+  table.classList.add('comparing');
+  compare(0);
+  report.classList.remove('play');
+}
+
+// The four engraved patterns are shared by the library and the chapter openings.
+function printCover(art, id) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < 32; i++) {
+    const t = i / 31;
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    shape.style.setProperty('--i', i);
+    if (id === 'docker') {
+      shape.setAttribute('d', 'M-119 0 0 -49 119 0 0 49Z');
+      shape.setAttribute('transform', 'translate(0 ' + (66 - 132*t) + ')');
+      shape.setAttribute('fill', i >= 13 && i < 18 ? 'var(--accent)' : 'var(--panel)');
+      if (i >= 13 && i < 18) shape.setAttribute('stroke', 'var(--accent)');
+    } else if (id === 'playwright') {
+      shape.setAttribute('d', 'M-85 -63h170v126h-170Z');
+      shape.setAttribute('transform', 'rotate(' + (90*t) + ') scale(' + (1.13-.84*t) + ')');
+      if (i > 24) shape.setAttribute('stroke', 'var(--accent)');
+    } else if (id === 'impeccable') {
+      shape.setAttribute('d', 'M-111 0a111 36 0 1 0 222 0a111 36 0 1 0 -222 0');
+      shape.setAttribute('transform', 'rotate(' + (i*180/32) + ')');
+      if (i % 8 === 0) shape.setAttribute('stroke', 'var(--accent)');
+    } else {
+      const y = 44 - 104*t;
+      shape.setAttribute('d', 'M-132 '+y+'c56 0 61 113 132 21s77 -21 132 -21');
+      if (i >= 12 && i < 18) shape.setAttribute('stroke', 'var(--accent)');
+    }
+    fragment.append(shape);
+  }
+  art.replaceChildren(fragment);
+}
+
+const plate = document.querySelector('.catalog .print');
+if (plate) printCover(plate, plate.dataset.print);
+
+const editions = document.querySelector('.editions');
+if (editions) {
+  const book = editions.querySelector('.book');
+  const art = book.querySelector('svg');
+  const open = book.querySelector('.open-guide');
+  const guides = [...document.querySelectorAll('.shortlist a')];
+  const count = editions.querySelector('.book-nav span');
+  let current = -1;
+
+  function show(index) {
+    if (current === index) return;
+    current = index;
+    const guide = guides[index];
+    const id = guide.hash.slice(1);
+    guides.forEach((link, i) => link.toggleAttribute('data-active', i === index));
+    open.href = guide.getAttribute('href');
+    open.firstElementChild.textContent = id;
+    open.setAttribute('aria-label', 'Read the ' + id + ' guide');
+    count.textContent = (index + 1) + ' / ' + guides.length;
+    printCover(art, id);
+    replay(book, 'turn');
+  }
+
+  guides.forEach((link,i) => {
+    link.addEventListener('focus', () => show(i));
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show(i);
+    });
+  });
+  editions.querySelectorAll('button').forEach((button, i) => {
+    button.addEventListener('click', () => show((current + (i ? 1 : -1) + guides.length) % guides.length));
+  });
+  editions.hidden = false;
+  show(0);
+  book.classList.remove('turn');
+}
+
+// Play each demonstration when it is first readable, even after a deep link.
+const demonstrations = document.querySelectorAll('.routing, .report, .book');
+if ('IntersectionObserver' in window && demonstrations.length) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = entry.target;
+      item.classList.add(item.matches('.book') ? 'turn' : 'play');
+      observer.unobserve(item);
+    }
+  }, {threshold: .18});
+  demonstrations.forEach(item => observer.observe(item));
 }
 
 // Display the instructions first. The source view and clipboard retain the
@@ -281,6 +407,14 @@ if (filters) {
       window.scrollTo({top, behavior: 'instant'});
     }
   }
+  search.setAttribute('aria-keyshortcuts', '/');
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
+        event.target.closest('input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    search.focus();
+    search.select();
+  });
   search.addEventListener('input', filter);
   select?.addEventListener('change', filter);
   reset.addEventListener('click', event => {

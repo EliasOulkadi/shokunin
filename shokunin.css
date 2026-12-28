@@ -17,23 +17,25 @@
   --panel: #fffefa;
   --ink: #141413;
   --muted: #585854;
-  --blue: #263345;
+  --blue: #292925;
   --line: #deddd5;
   --strong: #c9c8c0;
   --signal: #ae310c;
   --stem: clamp(32px, 3.9vw, 72px);
   --pad: clamp(34px, 5.25vw, 128px);
+  --section: clamp(72px, 7.6vw, 144px);
+  --accent: #ec471a;
   --ease: cubic-bezier(.16,1,.3,1);
 }
 [data-theme=dark] {
   color-scheme: dark;
-  --paper: #050505;
-  --soft: #090909;
-  --panel: #0b0b0b;
+  --paper: #10100f;
+  --soft: #191918;
+  --panel: #161615;
   --ink: #f5f4ed;
   --muted: #ababab;
   --blue: #efefee;
-  --line: #242424;
+  --line: #30302d;
   --strong: #363636;
   --signal: #ff7148;
 }
@@ -63,42 +65,16 @@ body > header { border-bottom: 1px solid var(--line) }
 .menu { display: none }
 main.wrap { padding-inline: 0 }
 main:focus { outline: none }
-.story {
-  --frame: clamp(550px, 45vw, 880px);
-  display: grid; grid-template-columns: minmax(0,51fr) minmax(0,49fr);
-  align-items: center; position: relative; overflow: clip;
-}
-.hero { padding: 64px 0 64px var(--pad); min-height: var(--frame); z-index: 1; display: grid; align-content: center; justify-items: start }
 h1, h2, h3, p, pre, blockquote, dl { margin: 0 }
-h1, h2 { font-weight: 580; letter-spacing: -.04em; line-height: 1.02 }
+h1, h2 { font-weight: 545; letter-spacing: -.04em; line-height: 1.02 }
 h1 { font-size: clamp(40px, 5.65vw, 96px) }
-.hero h1 { font-size: clamp(38px, 5.32vw, 96px) }
-h2 { font-size: clamp(30px, 3.2vw, 54px); text-wrap: balance; line-height: 1.1 }
+h2 { font-size: clamp(34px, 4.25vw, 78px); text-wrap: balance; line-height: 1.03 }
 h3 { font-weight: 550; font-size: 16px }
 p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
-.hero p { font-size: clamp(17px, 1.46vw, 22px); max-width: 42ch; margin-top: 24px; line-height: 1.5 }
 .actions { margin-top: 32px; gap: 12px }
-.actions a { padding: 0 21px; justify-content: center; gap: 10px; min-height: 48px; font-size: 15px; border-radius: 8px; font-weight: 540; transition: transform .24s var(--ease) }
+.actions a { padding: 0 21px; justify-content: center; gap: 10px; min-height: 50px; font-size: 15px; border-radius: 4px; font-weight: 540; transition: background .24s, color .24s }
 .primary { background: var(--ink); color: var(--paper) }
 .secondary { border: 1px solid var(--strong); background: var(--panel) }
-.landscape {
-  margin: 0; position: sticky; top: clamp(0px, (100svh - var(--frame)) / 2 - 40px, 76px);
-  height: var(--frame); align-self: start; grid-row: 1 / 3; grid-column: 2;
-  margin-left: -13%; margin-right: 0; display: grid; align-content: center;
-}
-/* Extend the sky across the story, keeping the canvas above the fold. */
-.wind {
-  position: absolute; top: 0; right: 0; height: 58%; width: min(100vw, 1920px);
-  pointer-events: none; user-select: none;
-  mask-image: linear-gradient(transparent, black 12%, black 66%, transparent);
-}
-.wind-control {
-  position: absolute; right: clamp(8px, 3vw, 56px); top: 1px;
-  width: 44px; height: 44px; display: grid; place-items: center;
-  border-radius: 50%; color: var(--muted);
-}
-.wind-control svg { width: 30px; height: 30px; padding: 6px; border: 1px solid var(--strong); border-radius: 50%; background: var(--paper) }
-.wind-control:is(:hover, :focus-visible) svg { color: var(--ink); border-color: currentColor }
 .wind-control:not(.paused) .play, .wind-control.paused .pause { display: none }
 .terrain { position: relative; aspect-ratio: 1.5; width: 100%; touch-action: pan-y pinch-zoom }
 .terrain > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none }
@@ -144,8 +120,6 @@ p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
 .prompt select:hover { border-color: var(--muted) }
 .prompt svg { position: absolute; left: 16px; pointer-events: none; color: var(--muted); width: 16px }
 .prompt svg:last-child { left: auto; right: 16px }
-.example { grid-column: 1; padding: 56px 0 72px var(--pad); margin-right: 6%; z-index: 1; position: relative }
-.example::before { content: ''; height: 1px; background: var(--line); position: absolute; inset: 0 0 auto var(--pad) }
 .example > p { max-width: 51ch }
 .example-links { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline }
 .example-links a + a { color: var(--muted) }
@@ -165,12 +139,12 @@ p { color: var(--muted); margin-top: 18px; max-width: 62ch; text-wrap: pretty }
 .clients [aria-current]::after { background: var(--signal) }
 .clients a { position: relative }
 .clients a::after { content: ''; position: absolute; inset: auto 0 0; height: 2px }
-.split, .domain { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 8%; padding: clamp(56px, 5vw, 96px) var(--pad) }
+.split, .domain { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 8%; padding: var(--section) var(--pad) }
 .split > div:not(.setup) > p:not(.fine) { font-size: clamp(17px,1.25vw,20px); max-width: 43ch }
 .text, p a, .reference a { text-decoration: underline; color: var(--blue) }
 .text { display: inline-block; margin-top: 22px }
 
-.demo { border: 1px solid var(--line); border-radius: 12px; background: var(--panel) }
+.demo { border: 1px solid var(--line); border-radius: 4px; background: var(--panel) }
 .samples { display: flex; gap: 24px; border-bottom: 1px solid var(--line); padding-inline: 24px }
 .samples button { min-height: 48px; border-bottom: 2px solid transparent; font-size: 14px; color: var(--muted); font-weight: 500 }
 .samples [aria-pressed=true] { border-color: var(--signal); color: var(--ink) }
@@ -202,7 +176,7 @@ summary::-webkit-details-marker { display: none }
 summary::after { content: ''; width: 14px; height: 14px; flex: none; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat }
 details[open] > summary::after { background-size: 100% 1.5px,0 0 }
 details, .shortlist a, tr { border-bottom: 1px solid var(--line) }
-.reference details:first-child summary, .shortlist a:first-child, thead th { padding-top: 0 }
+.reference details:first-child summary, thead th { padding-top: 0 }
 details[open] { padding-bottom: 20px }
 summary + p { margin: 0 }
 details pre, details h3 + pre { margin: 14px 0 }
@@ -210,15 +184,6 @@ dd { color: var(--muted); margin: 0 0 10px; overflow-wrap: anywhere }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
 td, th { text-align: right; padding: 16px 0 }
 .report td { font: 500 14px 'Geist Mono', monospace; vertical-align: middle }
-.report .score { display: inline-flex; gap: 2px; margin-right: 12px; vertical-align: middle; height: 16px }
-.score i { width: clamp(3px, .34vw, 6px); background: var(--ink) }
-.score i.miss { background: var(--strong) }
-.report > div:last-child { container-type: inline-size }
-@container (max-width: 510px) {
-  .report .score { display: flex; margin: 0; height: 10px; position: absolute; bottom: 12px; right: 0 }
-  .score i { width: clamp(2px, .82cqw, 4px) }
-  .report td { position: relative; padding-bottom: 32px }
-}
 th { font-weight: 520 }
 thead { font-size: 14px; color: var(--muted) }
 th:first-child { text-align: left }
@@ -226,9 +191,7 @@ th:first-child { text-align: left }
 .shortlist code { color: var(--blue); min-width: 12ch }
 .shortlist a::after { content: ''; width: 7px; height: 7px; border: solid var(--muted); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin: 0 4px 0 auto; flex: none }
 .shortlist a:hover::after { border-color: var(--signal) }
-footer { border-top: 1px solid var(--line); gap: 24px; padding-block: 36px; flex-wrap: wrap }
-footer .brand { margin-right: auto; font-size: 18px }
-.catalog { padding: clamp(44px, 5vw, 80px) var(--pad); display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: 8%; align-items: center }
+.catalog { padding-inline: var(--pad); display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); gap: 8%; align-items: center }
 .catalog h1 { font-size: clamp(40px, 4.8vw, 80px) }
 .catalog p { font-size: clamp(17px, 1.3vw, 20px); margin: 0; max-width: 48ch }
 .filters { position: sticky; top: 0; z-index: 1; background: var(--paper); padding: 16px var(--pad); gap: 12px; box-shadow: 0 1px var(--line); overflow-anchor: none }
@@ -271,13 +234,10 @@ footer .brand { margin-right: auto; font-size: 18px }
   .theme-switch:hover, .menu:hover, .secondary:hover, .copy:hover { background: var(--soft) }
   .primary:hover { background: var(--blue) }
   .shortlist a:hover { color: var(--ink) }
-  summary:hover, footer a:hover, .repo:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px }
+  footer nav a:hover, .repo:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px }
 }
 @media (max-width: 970px) {
-  .story { --frame: 485px }
-  .hero p { padding-right: 12px }
   .peak > span { font-size: 12px; gap: 5px }
-  .hero { padding-block: 35px }
   .actions { gap: 8px }
   .actions a { font-size: 14px }
   .actions a { padding-inline: 14px }
@@ -294,7 +254,7 @@ footer .brand { margin-right: auto; font-size: 18px }
 }
 @media (max-width: 760px) {
   :root { --pad: clamp(16px, 5.5vw, 36px) }
-  .mast.wrap, footer.wrap { padding-inline: var(--pad) }
+  .mast.wrap { padding-inline: var(--pad) }
   .mast { min-height: 62px; gap: 4px }
   .brand { font-size: 19px; gap: 7px }
   .brand img { width: 26px; height: 26px }
@@ -305,18 +265,7 @@ footer .brand { margin-right: auto; font-size: 18px }
   .mast nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--paper); margin: 0; padding: 8px 20px 18px; border-block: 1px solid var(--line); box-shadow: 0 10px 24px -16px #14141336 }
   .mast.open nav { display: grid; gap: 0 }
   .mast nav a { padding: 12px 0 }
-  .story, .split, .domain { grid-template-columns: minmax(0,1fr) }
-  .story { gap: 0 }
-  .hero { min-height: auto }
-  .hero p { padding-right: 0 }
-  .example { padding: 36px var(--pad); margin: 0 }
-  .example::before { left: 0 }
-  .landscape {
-    position: relative; top: auto; height: auto; grid-column: 1; grid-row: 2; width: min(100%,560px);
-    margin: 16px auto 20px; --stem: clamp(24px,6.6vw,36px);
-  }
-  .wind { width: 100vw; height: min(43vw, 241px); top: -16px; right: 50%; transform: translateX(50%) }
-  .wind-control { right: 2px; top: -12px }
+  .split, .domain { grid-template-columns: minmax(0,1fr) }
   .landscape figcaption { position: static; margin-top: -3% }
   .peak-note { font-size: 13px; width: min(46ch, 90%); min-height: 4.4em }
   .terrain :is(canvas,img) { mask-image: none }
@@ -327,16 +276,14 @@ footer .brand { margin-right: auto; font-size: 18px }
   .peak b { font-size: 11px }
   .peak::after { width: 6px; height: 6px }
   .peak[aria-pressed=true]::after { width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--signal) }
-  .hero { padding: 42px var(--pad) 0 }
-  h1, .hero h1 { font-size: clamp(30px,10.25vw,60px) }
-  .hero p { font-size: 16px; margin-top: 17px; line-height: 1.48 }
+  h1 { font-size: clamp(30px,10.25vw,60px) }
   .actions { margin-top: 21px; gap: 8px; flex-wrap: wrap }
   .actions a { font-size: 14px; min-height: 45px; padding-inline: 13px; gap: 7px }
   .clients { padding: 14px var(--pad); display: flex; justify-content: center; flex-wrap: wrap; column-gap: 16px }
   .clients a { font-size: 14px; min-height: 40px; gap: 5px }
-  .split, .domain { padding-block: 36px; gap: 26px }
+  .split, .domain { padding-block: 44px; gap: 26px }
   .split > div:not(.setup) > p:not(.fine), .catalog p { font-size: 16px; margin-top: 12px }
-  .hero p, .split p { max-width: 50ch }
+  .split p { max-width: 50ch }
   .trace { padding: 18px }
   blockquote { font-size: 21px }
   .samples { justify-content: space-around; padding-inline: 7px; gap: 5px }
@@ -359,8 +306,6 @@ footer .brand { margin-right: auto; font-size: 18px }
 
   .filters input { width: 100% }
   .filters input { font-size: 16px }
-  footer { gap: 16px; padding: 24px 0 }
-  footer .brand { width: 100% }
 }
 @media (max-width: 380px) {
   .peak > span { font-size: 11px; padding-inline: 4px; gap: 3px }
@@ -399,7 +344,6 @@ footer .brand { margin-right: auto; font-size: 18px }
   .mast { flex-wrap: wrap }
 }
 
-.mast nav [aria-current=page] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .52em }
 .guide { min-height: 85vh }
 
 .guide .filters output { min-width: 0 }
@@ -431,3 +375,284 @@ footer .brand { margin-right: auto; font-size: 18px }
   .guide .filters { justify-content: space-between }
 }
 @media (scripting:none) { .notebook form, .notebook button, .notebook label, .notebook input { display:none } }
+
+/* The mast and the cover share one margin, including on the guide pages. */
+body > header { position: relative; z-index: 4; background: var(--paper) }
+.mast { min-height: 76px }
+.mast .brand { font-size: 24px; gap: 10px }
+.mast nav { margin-left: auto; color: var(--ink) }
+.mast nav a { position: relative }
+.mast nav a::after {
+  content: ''; position: absolute; inset: auto 0 -5px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .26s var(--ease);
+}
+.mast nav :is(a:hover, [aria-current])::after { transform: scaleX(1) }
+.get {
+  display: inline-flex; align-items: center; padding: 0 16px; height: 40px; gap: 16px;
+  background: var(--ink); color: var(--paper); border-radius: 4px; font-size: 14px; font-weight: 520;
+}
+.get svg, .back svg, .open-guide > svg, .text::after { transition: transform .25s var(--ease) }
+.get:hover svg { transform: translateX(3px) }
+.mast :is(.theme-switch, .menu):hover { background: var(--line) }
+.mast .get:hover, .actions .primary:hover { background: var(--signal); color: var(--paper) }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0,1fr); align-items: center; min-height: min(51vw, 980px);
+  padding: clamp(60px, 5.4vw, 104px) var(--pad);
+}
+.summit, .endpaper img {
+  pointer-events: none; position: absolute; right: 0; bottom: 0; width: 100%; height: auto;
+  mix-blend-mode: multiply; filter: contrast(1.11) brightness(1.055);
+}
+.summit {
+  mask-image: linear-gradient(90deg, transparent 10%, #0001 34%, black 65%), linear-gradient(transparent, black 6%);
+  mask-composite: intersect;
+}
+[data-theme=dark] :is(.summit, .endpaper img) {
+  mix-blend-mode: screen;
+  filter: contrast(1.13) brightness(1.065) invert(1) hue-rotate(180deg);
+}
+.wind {
+  position: absolute; inset: 0; width: 100%; height: 58%; pointer-events: none;
+  mask-image: linear-gradient(105deg, #0001 20%, #0003 44%, #000b 65%, #0009);
+}
+.wind-control {
+  position: absolute; bottom: 20px; right: var(--pad); width: 44px; height: 44px;
+  display: grid; place-items: center; border: 1px solid #ffffff85; color: white;
+  background: #10100f99; border-radius: 50%;
+}
+.wind-control:is(:hover, :focus-visible) { background: #10100f; outline-color: white }
+.opening { position: relative; min-width: 0 }
+.hero h1 { font-size: min(7.25vw, 139px); line-height: .96; font-weight: 540 }
+.hero h1 span { display: block }
+.hero p { font-size: clamp(16px, 1.37vw, 23px); line-height: 1.5; max-width: min(42ch, 39vw); margin-top: 26px; color: var(--blue) }
+.clients { padding-block: clamp(16px,1.9vw,36px) }
+.clients a { color: var(--ink); font-weight: 540; transition: color .22s }
+.clients a:hover { color: var(--signal) }
+.clients a::after { transform: scaleX(0); transition: transform .32s var(--ease) }
+.clients [aria-current]::after { transform: scaleX(1) }
+.clients a:hover::after { background: var(--signal); transform: scaleX(1) }
+
+/* A search result and its topographic projection. */
+.story {
+  display: grid; grid-template-columns: minmax(0,46fr) minmax(0,54fr);
+  border-top: 1px solid var(--line); align-items: center; position: relative; overflow: clip;
+  padding-block: var(--section);
+}
+.example { grid-area: 1 / 1; padding-inline: var(--pad) 1vw; z-index: 1 }
+.example > p:not(.fine) { font-size: clamp(17px,1.25vw,20px); max-width: 44ch }
+.landscape { grid-area: 1 / 2; margin: 0; min-width: 0; display: grid; align-content: center; position: relative }
+.demo blockquote { font-family: Geist, sans-serif; font-weight: 465; letter-spacing: -.026em; line-height: 1.28 }
+.example-links a { text-decoration-color: var(--strong) }
+.example-links a:hover, p a:hover { text-decoration-color: var(--accent) }
+.actions .secondary { background: var(--paper); border-color: color-mix(in srgb, var(--ink) 34%, transparent) }
+.actions .secondary:hover { background: var(--soft); border-color: var(--ink) }
+.text { font-weight: 520; font-size: 15px; text-decoration-color: var(--strong) }
+a.text::after { content: '↗'; display: inline-block; margin-left: .5em; color: var(--signal) }
+a.text:hover::after { transform: translate(2px,-2px) }
+a.text:hover { text-decoration-color: var(--signal) }
+
+/* Four covers from the skills library. */
+#skills { background: var(--soft); align-items: center }
+.shortlist { margin-top: 36px; border-top: 1px solid var(--line) }
+.shortlist a { transition: color .2s }
+.shortlist a[data-active], .shortlist a[data-active] code { color: var(--signal) }
+.shortlist a::after { transition: transform .22s var(--ease) }
+.shortlist a[data-active]::after { border-color: var(--signal); transform: translateX(3px) rotate(45deg) }
+.skill-copy .fine { margin-top: 10px }
+.editions { width: min(83%, 404px); justify-self: center; perspective: 1300px }
+.book {
+  aspect-ratio: .86; display: grid; grid-template-rows: auto 1fr auto;
+  padding: 6% 6% 6% 9%; background: var(--panel); color: var(--ink); position: relative;
+  box-shadow: 1px 2px 3px #1a170e1a, 6px 12px 24px -8px #19160924, 16px 38px 42px -26px #1a170e38;
+  border: 1px solid var(--line); border-radius: 2px 5px 5px 2px;
+}
+.book::before { content: ''; position: absolute; inset: 0 auto 0 4.5%; width: 1px; background: var(--line) }
+.colophon, .open-guide, .book-nav { display: flex; align-items: center; justify-content: space-between }
+.colophon { font-size: clamp(14px,1.3vw,20px); letter-spacing: -.035em; font-weight: 600 }
+.colophon span, .book-nav span { font: 12px 'Geist Mono',monospace; color: var(--muted) }
+.book > svg { width: 100%; align-self: center; stroke-width: 1.4 }
+.open-guide { font-size: clamp(24px,2.4vw,38px); line-height: 1.1; font-weight: 540; letter-spacing: -.04em; border-top: 1px solid var(--line); padding-top: 5% }
+.open-guide svg { height: 24px; width: 24px; transform: rotate(-45deg) }
+.open-guide::after { content: ''; position: absolute; inset: 0 }
+.open-guide:hover svg { transform: translate(2px,-2px) rotate(-45deg) }
+.book-nav { margin: 26px auto 0; width: 164px }
+.book-nav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--strong) }
+.book-nav button:first-child { transform: rotate(180deg) }
+.book-nav button:hover { border-color: var(--ink) }
+
+/* Installation and the technical chapters. */
+#install {
+  --ink: #f7f6f2; --paper: #141412; --panel: #20201e; --muted: #bdbdb7; --blue: var(--ink);
+  --line: #393936; --strong: #53534e; --soft: #20201e; --signal: #ff744f;
+  color-scheme: dark; color: var(--ink); background: var(--paper); border-top: 0;
+}
+.setup { align-self: center }
+.choice h3::before { color: var(--signal) }
+.choice select { border-radius: 4px; padding-inline: 12px }
+.command { padding-block: 12px; border-radius: 4px }
+.command code { min-width: 0 }
+.setup .command::before { content: '$'; color: var(--signal); font: 14px 'Geist Mono',monospace }
+.setup .command code { flex: 1 }
+.copy:hover { color: var(--signal) }
+.routing { width: min(100%, 410px); margin-top: 36px; display: block; overflow: visible }
+.routing text { text-anchor: middle; font: 13px 'Geist Mono',monospace; fill: var(--muted) }
+.routing .track { stroke: var(--accent); stroke-dasharray: 26 440; stroke-dashoffset: 30 }
+#architecture > div:first-child { align-self: start }
+.reference summary, .domain summary { transition: color .2s }
+summary::after { transition: transform .25s var(--ease) }
+details[open] > summary::after { transform: rotate(180deg) }
+summary:hover, details[open] > summary { color: var(--signal) }
+.reference summary { font-size: clamp(18px, 1.55vw, 25px); letter-spacing: -.025em; font-weight: 500; line-height: 1.3; padding-block: 24px }
+.report { align-items: center; background: var(--soft) }
+.report > div:last-child { min-width: 0 }
+.report .score { display: flex; gap: 3px; flex: 1; height: 24px }
+.score i { background: var(--ink); flex: 1; transform-origin: bottom }
+.report tr:last-child .score i { background: var(--accent) }
+.report .score i.miss { background: var(--strong) }
+.report .metric { display: flex; border-bottom: 1px solid var(--line); gap: 26px }
+.metric button { padding: 0 0 12px; font-size: 15px; border-bottom: 2px solid transparent; color: var(--muted) }
+.metric button[aria-pressed=true] { border-color: var(--accent); color: var(--ink) }
+.comparing thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.report .comparing .stat { display: flex; align-items: center; gap: 16px }
+.report .comparing th { width: 23%; padding-right: 12px; font-size: 16px }
+.report .comparing :is(th,td) { padding-block: 22px }
+.report .fine { line-height: 1.6 }
+#studio h2 { font-size: clamp(36px,4.1vw,68px) }
+#studio .studio-window, #studio .studio-window iframe { border-radius: 5px }
+#studio .trace-invoice { border-radius: 4px }
+#faq h2 { font-size: clamp(64px, 8.5vw, 140px) }
+
+/* Guides, search and colophon. */
+.catalog { position: relative; isolation: isolate; padding-block: clamp(42px,4.7vw,80px); overflow: clip }
+.catalog .print { width: min(100%, 360px); justify-self: center; display: block; stroke-width: 1.4 }
+.catalog .print:empty { visibility: hidden }
+.catalog::before, .walkthrough header::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(./grove.webp) center bottom / cover no-repeat;
+  mix-blend-mode: multiply; opacity: .17; mask-image: linear-gradient(115deg,black,transparent 58%);
+}
+[data-theme=dark] :is(.catalog,.walkthrough header)::before { filter: invert(1); mix-blend-mode: screen }
+.catalog h1 { font-size: clamp(52px,6.3vw,112px); line-height: 1; text-wrap: balance; overflow-wrap: anywhere }
+.catalog p { font-size: clamp(17px,1.45vw,22px); line-height: 1.45; margin-top: 20px; max-width: 52ch }
+.walkthrough header { position: relative; isolation: isolate }
+.walkthrough header::before { transform: scaleX(-1) }
+.domain h2 { font-size: clamp(22px,2.2vw,38px) }
+.domain .guide-tools { background: var(--soft) }
+.domain details pre { background: var(--panel) }
+.filters input, .filters select, .notebook input, .notebook textarea { border-radius: 4px }
+.filters input { padding: 10px 14px }
+.filters input:focus, .notebook :is(textarea,input):focus { outline-color: var(--signal) }
+footer.wrap { padding: 0; gap: 0; display: block }
+.colophon-links { display: flex; justify-content: space-between; align-items: baseline; gap: 28px; padding: 40px var(--pad) 18px }
+.colophon-links nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 24px; color: var(--muted) }
+.colophon-links .brand { flex: none; margin: 0; font-size: 20px }
+.back { display: inline-flex; flex: none; gap: 10px; align-items: center }
+.back svg { transform: rotate(-90deg) }
+.back:hover svg { transform: translateY(-4px) rotate(-90deg) }
+.endpaper { position: relative; isolation: isolate; aspect-ratio: 2.45; overflow: hidden; text-align: center; user-select: none }
+.endpaper span { display: block; font-size: min(21vw,403px); font-weight: 540; line-height: 1; letter-spacing: -.04em }
+.endpaper img { mask-image: linear-gradient(transparent 27%,black 61%) }
+
+@media (min-width: 971px) and (max-width: 1110px) {
+  .mast { gap: 14px }
+  .mast nav { gap: 20px }
+  .repo { padding-inline: 8px }
+}
+@media (max-width: 970px) {
+  .mast .get { display: none }
+  .mast { min-height: 68px }
+  .mast .brand { font-size: 21px }
+  .hero { padding-block: 48px }
+  .hero p { max-width: 43vw }
+  .editions { width: 90% }
+  .catalog h1 { font-size: 6vw }
+  .report .score { gap: 2px }
+  .report .comparing .stat { gap: 10px }
+  .report .comparing th { font-size: 14px }
+  .shortlist a { font-size: 14px; gap: 8px }
+  .shortlist code { min-width: 10ch }
+  .colophon-links { display: grid; grid-template-columns: 1fr auto; align-items: center }
+  .colophon-links nav { grid-row: 2; grid-column: 1/-1; justify-content: start }
+}
+@media (max-width: 760px) {
+  :root { --section: 54px }
+  .mast { min-height: 62px }
+  .mast nav a { font-size: 19px }
+  .mast nav a::after { display: none }
+  .mast nav a[aria-current] { color: var(--signal) }
+  .hero { padding: clamp(36px,7vw,50px) var(--pad) min(71vw,390px); align-items: start; min-height: 0 }
+  .hero h1 { font-size: min(13.45vw,82px); line-height: .98 }
+  .hero p { max-width: 44ch; margin-top: 20px; font-size: 16px }
+  .summit { width: min(173%, 990px); max-width: none; mask-image: linear-gradient(transparent, black 6%) }
+  .wind { top: auto; bottom: 0; height: min(43vw,245px); transform: translateY(-65%); mask-image: linear-gradient(transparent,#0008 40%,transparent) }
+  .wind-control { bottom: 12px }
+  .actions { margin-top: 24px max-width: 425px }
+  .actions a { flex: 1 1 auto; padding-inline: 11px }
+  .clients { padding-block: 14px; column-gap: 22px }
+  .clients a { font-size: 14px }
+  .story { grid-template-columns: minmax(0,1fr); gap: 28px }
+  .landscape { grid-area: 2 / 1; width: min(100%,560px); margin: 0 auto; --stem: clamp(24px,6.6vw,36px) }
+  .example { padding-inline: var(--pad) }
+  .example > p:not(.fine) { font-size: 16px }
+  h2 { font-size: clamp(32px, 8.4vw, 48px) }
+  .split { padding-block: var(--section) }
+  .colophon-links nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px }
+  .colophon-links nav a:nth-child(5) { grid-row: 4; grid-column: 1/-1 }
+  .colophon-links .brand { width: auto }
+  .endpaper { aspect-ratio: 1.94; padding-top: 5vw }
+  .endpaper img { width: 114% }
+  .editions { width: min(83%,344px) }
+  .book-nav { margin-top: 16px }
+  .shortlist { margin-top: 24px }
+  .routing { margin-top: 24px }
+  .reference summary { font-size: 17px; padding-block: 19px }
+  .catalog h1 { font-size: min(12vw,76px); max-width: 78% }
+  .catalog .print { position: absolute; width: min(19vw,108px); right: var(--pad); top: 38px }
+  .page-memory .catalog .print { top: 55px }
+  .catalog { padding-block: 48px 40px }
+  .catalog p { font-size: 16px; max-width: 45ch; margin-top: 28px }
+  .catalog::before { opacity: .09 }
+  .domain h2 { font-size: 26px }
+  .report .score { height: 20px }
+  .report td { font-size: 13px }
+  .report .comparing :is(th,td) { padding-block: 17px }
+  #faq h2 { font-size: 52px }
+  .text { margin-top: 16px }
+}
+@media (max-width: 380px) {
+  .actions a { font-size: 13px; padding-inline: 6px }
+  .clients { column-gap: 14px }
+  .clients a { font-size: 13px }
+  .shortlist a { font-size: 13px; gap: 5px }
+  .samples { gap: 12px; padding-inline: 10px; justify-content: space-around }
+  .report .comparing th { padding-right: 7px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening h1 span { animation: typeset .76s var(--ease) backwards }
+  .opening h1 span:nth-child(2) { animation-delay: 80ms }
+  .opening h1 span:last-child { animation-delay: 160ms }
+  @keyframes typeset {
+    from { clip-path: inset(-8% -3% 95%); transform: translateY(.32em) }
+    to { clip-path: inset(-8% -3% -24%); transform: none }
+  }
+  .mast.open nav { animation: unfold .25s var(--ease) }
+  @keyframes unfold { from { clip-path: inset(0 0 100%) } to { clip-path: inset(0) } }
+  .routing.play .track { animation: merge 1.65s ease-in-out 2 }
+  @keyframes merge { to { stroke-dashoffset: -436 } }
+  .book.turn { transform-origin: left center; animation: turn .52s var(--ease) }
+  @keyframes turn { from { transform: rotateY(-16deg) } }
+  .book.turn > svg > *, .catalog .print > * { animation: print .52s var(--ease) backwards; animation-delay: calc(var(--i) * 8ms) }
+  @keyframes print { from { opacity: 0; translate: 0 12px } }
+  .score i { transition: transform .38s var(--ease), background-color .32s; transition-delay: calc(var(--i)*18ms) }
+  .report.play .score i { animation: mark .58s var(--ease) backwards; animation-delay: calc(var(--i)*25ms) }
+  @keyframes mark { from { transform: scaleY(.02) } }
+  details[open] > :is(p, dl, pre, .guide-tools) { animation: recall .25s var(--ease) }
+  .command.changed code, .saved { animation: recall .25s var(--ease) }
+  @supports (animation-timeline: view()) {
+    .endpaper span { animation: emerge linear both; animation-timeline: view(); animation-range: entry 0% entry 100% }
+    @keyframes emerge { from { transform: translateY(36%) } to { transform: translateY(0) } }
+  }
+  @view-transition { navigation: auto }
+}

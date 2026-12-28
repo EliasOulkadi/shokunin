@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,7 +57,7 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="./seal.svg">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -65,12 +65,12 @@
   let themeChoice;
   try { themeChoice = localStorage.getItem('shokunin:theme'); } catch {}
   if (themeChoice !== 'dark' && themeChoice !== 'light') themeChoice = null;
-  document.documentElement.dataset.theme = themeChoice || 'dark';
+  document.documentElement.dataset.theme = themeChoice || 'light';
 </script>
-<link rel="stylesheet" href="./shokunin.css?v=wind1">
-<script src="./shokunin.js?v=review2" defer></script>
-<script src="./terrain.js?v=wind1" defer></script>
-<script src="./wind.js" defer></script>
+<link rel="stylesheet" href="./shokunin.css?v=print2">
+<script src="./shokunin.js?v=print2" defer></script>
+<script src="./terrain.js?v=print2" defer></script>
+<script src="./wind.js?v=print2" defer></script>
 <style>
   #studio { grid-template-columns: minmax(0, 1fr); gap: 32px }
   .studio-copy { display: grid; grid-template-columns: .88fr 1.12fr; gap: 8%; width: min(100%, 1100px); margin-inline: auto }
@@ -139,7 +139,7 @@
   }
 </style>
 </head>
-<body>
+<body class="page-index">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="mast wrap">
   <a class="brand" href="#main"><img src="./seal.svg" width="30" height="30" alt="">Shokunin</a>
@@ -157,22 +157,40 @@
         <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></g>
       </svg>
     </button>
+  <a class="get" href="#install">Get started <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
   <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h18M1 14h18"/></svg></button>
 </div></header>
 <main class="wrap" id="main" tabindex="-1">
-<div class="story">
-  <section class="hero" aria-labelledby="name">
-    <h1 id="name">Memory and skills<br>for coding agents.</h1>
-    <p>Save a decision in Claude Code and recall it in Codex. Shokunin is an open-source toolkit for local project notes and reusable guides for testing and deployment.</p>
+<section class="hero" aria-labelledby="name">
+  <img class="summit" alt="" width="1935" height="812" src="./summit.webp" fetchpriority="high">
+  <canvas class="wind" aria-hidden="true"></canvas>
+  <div class="opening">
+    <h1 id="name"><span>Memory</span> <span>and skills for</span> <span>coding agents.</span></h1>
+    <p>Save a decision in Claude Code and recall it in Codex. Shokunin keeps your project notes and reusable guides on your machine.</p>
     <div class="actions">
       <a class="primary" href="#install"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="m3 4 6 6-6 6"/><path d="M10 16h8"/></svg> Install Shokunin</a>
       <a class="secondary" href="./skills.html">Browse 62 skills <svg viewBox="0 0 20 20" width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-  </section>
+  </div>
+      <button class="wind-control" type="button" aria-label="Pause wind animation" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+          <path class="play" d="M4.5 2.5 13 8l-8.5 5.5z"/>
+        </svg>
+      </button>
+</section>
+<!-- Client marks from @lobehub/icons-static-svg. See fonts/lobe-icons-LICENSE.txt. -->
+<nav class="clients" aria-label="Set up a coding agent">
+  <a href="#install" data-client="codex" aria-label="Set up Codex"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Codex</title><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"></path></svg>Codex</a>
+  <a href="#install" data-client="claude" aria-label="Set up Claude Code"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg>Claude Code</a>
+  <a href="#install" data-client="cursor" aria-label="Set up Cursor"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Cursor</title><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"></path></svg>Cursor</a>
+  <a href="#install" data-client="opencode" aria-label="Set up OpenCode"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>opencode</title><path d="M16 6H8v12h8V6zm4 16H4V2h16v20z"></path></svg>OpenCode</a>
+  <a href="#install" data-client="gemini" aria-label="Set up Gemini CLI"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path></svg>Gemini CLI</a>
+</nav>
+<div class="story">
   <figure class="landscape" aria-label="Five search results, ranked from the highest peak to the lowest">
-    <canvas class="wind" aria-hidden="true"></canvas>
     <div class="terrain">
-      <img src="./terrain.webp" width="1440" height="960" alt="" fetchpriority="high">
+      <img src="./terrain.webp" width="1440" height="960" alt="" loading="lazy">
       <canvas aria-hidden="true"></canvas>
       <div class="peaks" role="group" aria-label="Inspect a ranked note">
         <button type="button" class="peak" aria-pressed="true" aria-label="Rank 1, Docker on Fly"><span><b>#1</b> <span>Docker on Fly</span></span></button>
@@ -191,18 +209,12 @@
         </select>
         <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </label>
-      <button class="wind-control" type="button" aria-label="Pause wind animation" hidden>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path class="pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
-          <path class="play" d="M4.5 2.5 13 8l-8.5 5.5z"/>
-        </svg>
-      </button>
       <span class="peak-note fine" aria-hidden="true">Select a peak to read the saved note.</span>
     </figcaption>
   </figure>
   <section class="example" id="what">
     <h2>What did we decide?</h2>
-    <p>Each peak represents a note from the project. The highest peak is the first search result. Switch questions to see which note comes up first.</p>
+    <p>Each peak is a saved project note. Try a question, then select a peak to see what the agent would recall.</p>
     <div class="demo">
       <div class="samples" aria-label="Example searches" role="group">
         <button type="button" aria-pressed="true" data-ids="1,16,11,12,14">Deployment</button>
@@ -239,27 +251,34 @@
   </section>
 </div>
 <section class="split" id="skills">
-  <div><h2>Skills</h2><p>Your project notes tell the agent that you deploy with Docker. The Docker skill explains how to build a smaller image.</p>
+  <div class="skill-copy">
+    <h2>Skills</h2>
+    <p>A project note tells your agent you use Docker. A skill shows it how to build a smaller image.</p>
+    <div class="shortlist">
+      <a href="./skills.html#docker"><code>docker</code>Build a smaller image</a>
+      <a href="./skills.html#playwright"><code>playwright</code>Test a browser workflow</a>
+      <a href="./skills.html#impeccable"><code>impeccable</code>Review an interface</a>
+      <a href="./skills.html#memory"><code>memory</code>Save a project decision</a>
+    </div>
+    <a class="text" href="./skills.html">Browse all 62 skills</a>
     <p class="fine">You can install the guides on their own.</p>
-    <a class="text" href="./skills.html">Browse all 62 skills</a></div>
-  <div class="shortlist">
-    <a href="./skills.html#docker"><code>docker</code>Build a smaller container image</a>
-    <a href="./skills.html#playwright"><code>playwright</code>Test a browser workflow</a>
-    <a href="./skills.html#impeccable"><code>impeccable</code>Review an interface</a>
-    <a href="./skills.html#memory"><code>memory</code>Save a project decision</a>
+  </div>
+  <div class="editions" hidden>
+    <div class="book" aria-live="polite">
+      <div class="colophon">Shokunin <span>SKILL.md</span></div>
+      <svg viewBox="-150 -125 300 250" aria-hidden="true" fill="none" stroke="currentColor"></svg>
+      <a class="open-guide" href="./skills.html#docker"><span>docker</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="book-nav">
+      <button type="button" aria-label="Previous skill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button>
+      <span></span>
+      <button type="button" aria-label="Next skill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button>
+    </div>
   </div>
 </section>
-<!-- Client marks from @lobehub/icons-static-svg. See fonts/lobe-icons-LICENSE.txt. -->
-<nav class="clients" aria-label="Set up a coding agent">
-  <a href="#install" data-client="codex" aria-label="Set up Codex"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Codex</title><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"></path></svg>Codex</a>
-  <a href="#install" data-client="claude" aria-label="Set up Claude Code"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg>Claude Code</a>
-  <a href="#install" data-client="cursor" aria-label="Set up Cursor"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Cursor</title><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"></path></svg>Cursor</a>
-  <a href="#install" data-client="opencode" aria-label="Set up OpenCode"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>opencode</title><path d="M16 6H8v12h8V6zm4 16H4V2h16v20z"></path></svg>OpenCode</a>
-  <a href="#install" data-client="gemini" aria-label="Set up Gemini CLI"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path></svg>Gemini CLI</a>
-</nav>
 <section class="split" id="install">
   <div><h2>Get started</h2>
-  <p>Clone the <a href="https://github.com/EliasOulkadi/shokunin">repository</a> and open its folder in your terminal. Choose your operating system and agent to see the commands for version 4.2.3.</p>
+  <p>Shokunin is open source. Clone the <a href="https://github.com/EliasOulkadi/shokunin">repository</a>, open its folder in your terminal and choose your setup for version 4.2.3.</p>
   <p class="fine">Requires Git, Python 3.11+, Node.js 18+ and OpenCode.</p>
   <p class="fine example-links"><a href="https://github.com/EliasOulkadi/shokunin#readme">Installation guide</a><a href="./claude-code-codex-memory.html">Share memory between Claude Code and Codex</a></p></div>
   <div class="setup">
@@ -274,7 +293,20 @@
   </div>
 </section>
 <section class="split" id="architecture">
-  <div><h2>Architecture</h2><p>Shokunin searches notes by keyword and meaning. The 4.3 development version narrows the search to your project first. <a href="./memory.html">Explore how memory works</a>.</p></div>
+  <div><h2>Architecture</h2><p>Shokunin searches notes by keyword and meaning. The 4.3 development version narrows the search to your project first. <a href="./memory.html">Explore how memory works</a>.</p>
+    <svg class="routing" viewBox="0 0 390 128" role="img" aria-label="Keyword and vector search merge into a single list of ranked notes">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path id="keyword" d="M13 64H42C89 64 66 25 110 25H227C274 25 257 64 302 64H375"/>
+        <path id="vector" d="M13 64H42C89 64 66 103 110 103H227C274 103 257 64 302 64H375"/>
+      </g>
+      <g class="track" fill="none" stroke-width="3" stroke-linecap="round">
+        <use href="#keyword"/><use href="#vector"/>
+      </g>
+      <g fill="currentColor"><circle cx="13" cy="64" r="5"/><circle cx="375" cy="64" r="5"/></g>
+      <text x="169" y="46">BM25</text><text x="169" y="93">Vector</text>
+      <text x="22" y="89">Query</text><text x="357" y="89">Ranked</text>
+    </svg>
+  </div>
   <div class="reference">
     <details open><summary>How Shokunin ranks notes</summary>
       <p>BM25 matches names and exact terms. A local embedding model finds related text. Reciprocal rank fusion combines the two lists by record ID. Date filters use UTC.</p>
@@ -352,9 +384,9 @@ memory_forget</pre>
           <path class="steam" d="M7.5 9c2-2-2-3 0-5"/><path class="steam" d="M12 9c2.6-2.5-2.6-4 0-7"/><path class="steam" d="M16.5 9c2-2-2-3 0-5"/>
           <path d="M2.5 12h19c-.8 4.5-4.3 7.5-9.5 7.5s-8.7-3-9.5-7.5ZM8.5 21h7"/>
         </svg>
-        We’re cooking…
+        Studio preview
       </span>
-      <span>Studio is a preview, separate from the memory installer.</span>
+      <span>Simulated data. Separate from the memory installer.</span>
     </figcaption>
   </figure>
 </section>
@@ -398,9 +430,20 @@ memory_forget</pre>
   </div>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#main"><img src="./seal.svg" alt="" width="24" height="24">Shokunin</a>
-  <a href="./skills.html">Skills</a><a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
-  <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a><a href="#main">Back to top</a>
+<footer class="wrap">
+  <div class="colophon-links">
+    <a class="brand" href="#main"><img src="./seal.svg" alt="" width="26" height="26">Shokunin</a>
+    <nav aria-label="Resources">
+      <a href="./memory.html">Memory</a><a href="./skills.html">Skills</a><a href="./benchmarks.html">Benchmarks</a><a href="./faq.html">FAQ</a>
+      <a href="https://github.com/EliasOulkadi/shokunin/raw/master/docs/Shokunin-Technical-Overview-v4.2.3.pdf">Technical overview (4.2.3, PDF)</a>
+      <a href="https://github.com/EliasOulkadi/shokunin">GitHub</a><a href="./sitemap.xml">Sitemap</a>
+    </nav>
+    <a class="back" href="#main">Back to top <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="endpaper" aria-hidden="true">
+    <span>Shokunin</span>
+    <img alt="" src="./grove.webp" loading="lazy" width="1942" height="809">
+  </div>
 </footer>
 </body>
 </html>
