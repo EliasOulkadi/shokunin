@@ -163,7 +163,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 | arm64 → amd64 | QEMU user | Intel/AMD EPYC | ~2× slower |
 | arm/v7 | QEMU user | Raspberry Pi 4/5 | ~3–5× slower |
 
-**Recommendation:** Use native builders in CI (GitHub Actions matrix, GitLab runner tags, etc.).
+**Recommendation:** Use native builders in CI (GitHub Actions matrix, GitLab runner tags, etc.), or a hosted service with native amd64 and arm64 builders, such as [Depot](https://depot.dev/docs/container-builds/how-to-guides/arm-containers).
 
 ### BuildKit cache across platforms
 
@@ -179,14 +179,17 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ### Parallel builds
 
-BuildKit builds all platforms in parallel by default. Control concurrency:
+BuildKit builds all platforms in parallel by default. To limit how many build steps run at once, set `max-parallelism` in the builder's BuildKit config (`--set` is a `docker buildx bake` flag, not a `build` one):
+
+```toml
+# buildkitd.toml
+[worker.oci]
+  max-parallelism = 2
+```
 
 ```bash
-# Limit to 2 concurrent platform builds
-docker buildx build --platform linux/amd64,linux/arm64 \
-  --set *.platform-timeout=30m \
-  --provenance=true \
-  .
+docker buildx create --name limited --driver docker-container \
+  --buildkitd-config ./buildkitd.toml --use
 ```
 
 ## CI/CD Integration
@@ -257,7 +260,7 @@ docker run --platform linux/arm64 --rm registry.example.com/app:latest uname -m
 |---------|-------|-----|
 | `exec format error` | Wrong arch for host | Set `--platform` explicitly or rebuild |
 | `binfmt_misc` not registered | QEMU not installed | Run `tonistiigi/binfmt --install all` |
-| Build hangs on emulated step | QEMU slow + large compile | Use native builder or add `--set *.timeout=60m` |
+| Build hangs on emulated step | QEMU slow + large compile | Use a native builder |
 | `no matching manifest` | Image doesn't exist for platform | Check `docker buildx imagetools inspect` |
 | Layer cache miss every build | Cross-platform builds invalidate cache | Use registry cache with `mode=max` |
 
