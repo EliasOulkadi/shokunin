@@ -25,8 +25,8 @@
   let sample = 0, selected = 0, visible = false, draw, frame = 0, last = 0;
   let pan = 0, tilt = 0, yaw = 0, pitch = 0, current = 0, target = 0;
 
-  // Only selection changes start a sweep. A new selection interrupts the old one.
-  let startTime = -Infinity, source = points[0], phase = 1;
+  // Track the travelling spot separately from the contour it releases on arrival.
+  let startTime = -Infinity, source = points[0], phase = 1, echo = 1;
   function choose(index, rank, initial = false) {
     if (visible && draw && !reduced.matches && (index !== sample || rank !== selected)) {
       const previous = points[selected];
@@ -35,7 +35,7 @@
         lerp(source[1], previous[1], smooth(phase))
       ];
       startTime = performance.now();
-      phase = 0;
+      phase = echo = 0;
     }
     sample = index;
     selected = rank;
@@ -143,7 +143,8 @@
       uniform vec4 camera;
       uniform vec3 lens;
       uniform vec3 focus;
-      varying vec3 tint;
+      uniform float echo;
+      varying vec4 tint;
       varying vec3 surface;
       uniform mediump vec4 sweep;
       void main() {
@@ -156,7 +157,11 @@
         float slope=detail.x;
         float fade = 1.-smoothstep(.72,1.35,length(pos.xz));
         fade *= 1.-smoothstep(.27,.615,y);
-        float hot = 1.-smoothstep(.012,.115,length(pos.xz-focus.xy));
+        float radius = length(pos.xz-focus.xy);
+        float hot = 1.-smoothstep(.012,.115,radius);
+        // A wave on the mesh, so foreground ridges hide the part behind them.
+        float ring = 1.-smoothstep(.0,.07,abs(radius-.94*echo));
+        ring *= smoothstep(.0,.15,echo)*(1.-smoothstep(.19,1.,echo))*fade;
         // Follow the ridge in model space so the pulse stays attached during a turn.
         float distanceToPulse = length(pos.xz-sweep.xy);
         float beam = exp(-distanceToPulse*distanceToPulse*75.) * sweep.z;
@@ -164,7 +169,7 @@
         float light = .08+.69*slope+.49*pos.y;
         float tone = fade*light*(.71+.46*detail.y)*(1.-sweep.w*.3)+beam*.42;
         gl_PointSize = max(1.,lens.z*(.66+.77*slope+.45*detail.y+.24*pos.y+.57*beam)*zoom);
-        tint = vec3(tone, hot, fade);
+        tint = vec4(tone + .16*ring, max(hot,.52*ring), fade, ring);
       }`);
     const gradient = derivatives ? 'max(.002, fwidth(surface.y))' : '.007';
     attach(gl.FRAGMENT_SHADER, `${derivatives ? '#extension GL_OES_standard_derivatives : enable' : ''}
@@ -173,7 +178,7 @@
       uniform float solid;
       uniform mediump vec4 sweep;
       varying vec3 surface;
-      varying vec3 tint;
+      varying vec4 tint;
       void main() {
         float dotAlpha = 1.-smoothstep(.27,.5,length(gl_PointCoord-.5));
         vec3 ink = mix(vec3(.08,.09,.11),vec3(.97,.975,1.),dark);
@@ -188,8 +193,8 @@
           float intensity = reveal*tint.z*(.13+.38*sweep.w)*smoothstep(.012,.13,surface.y);
           float distanceToPulse = length(surface.xz-sweep.xy);
           float pulse = exp(-distanceToPulse*distanceToPulse*52.)*sweep.z;
-          float a = min(1.,contour*intensity + pulse*(.15+.52*contour));
-          gl_FragColor = vec4(mix(ink,accent,max(pulse,tint.y*.86))*a,a);
+          float a = min(1.,contour*(intensity + tint.w*.68) + pulse*(.15+.52*contour));
+          gl_FragColor = vec4(mix(ink,accent,max(max(pulse,tint.w),tint.y*.86))*a,a);
           return;
         }
         float a = min(1.,tint.x+tint.y*.5)*dotAlpha;
@@ -214,6 +219,7 @@
     const [camera,lens,focus,dark] = ['camera','lens','focus','dark'].map(name=>gl.getUniformLocation(program,name));
     const solid = gl.getUniformLocation(program, 'solid');
     const sweep = gl.getUniformLocation(program, 'sweep');
+    const wave = gl.getUniformLocation(program, 'echo');
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
     return (view,scale,shift,t) => {
@@ -223,6 +229,7 @@
       gl.uniform3f(lens,scale,shift,canvas.width/size*.62);
       const peak = points[selected], u = smooth(phase);
       gl.uniform3fv(focus,peak);
+      gl.uniform1f(wave,echo);
       gl.uniform4f(sweep,lerp(source[0],peak[0],u),lerp(source[1],peak[1],u),min(1,phase*9,(1-phase)*4),t);
       gl.uniform1f(dark,night ? 1 : 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -266,10 +273,12 @@
     yaw += (dest-yaw)*factor;
     pitch += (tilt-pitch)*factor;
     const still = reduced.matches || !draw;
-    phase = still ? 1 : clamp((now-startTime)/820);
+    const elapsed = now - startTime;
+    phase = still ? 1 : clamp(elapsed/780);
+    echo = still ? 1 : clamp((elapsed-550)/920);
     project(still ? 0 : smooth(current),still ? 0 : yaw,still ? 0 : pitch);
     if(draw) stage.classList.add('rendered');
-    if(!still && (phase<1 || abs(current-target)+abs(dest-yaw)+abs(tilt-pitch)>.0005)) schedule();
+    if(!still && (echo<1 || abs(current-target)+abs(dest-yaw)+abs(tilt-pitch)>.0005)) schedule();
   }
   function schedule() {
     if(!frame && visible && !document.hidden) frame=requestAnimationFrame(paint);
@@ -294,6 +303,10 @@
   function start() {
     if(draw === undefined) {
       try { draw=renderer(); } catch { draw=null; }
+      if(draw && !reduced.matches && !document.hidden) {
+        source = [0, .93];
+        startTime = performance.now();
+      }
     }
     resize();
   }
